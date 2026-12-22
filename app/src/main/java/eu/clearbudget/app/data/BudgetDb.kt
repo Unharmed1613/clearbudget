@@ -1,6 +1,7 @@
 package eu.clearbudget.app.data
 
 import android.content.Context
+import androidx.annotation.VisibleForTesting
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -205,7 +206,9 @@ abstract class BudgetDb : RoomDatabase() {
     }
 
     companion object {
-        @Volatile private var instance: BudgetDb? = null
+        /** Tests put a database in memory here, so they never touch the stored one. */
+        @VisibleForTesting
+        @Volatile internal var instance: BudgetDb? = null
 
         /** The one database of the process, so Room flows see every write. */
         fun shared(context: Context): BudgetDb =

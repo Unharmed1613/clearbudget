@@ -53,6 +53,7 @@ import eu.clearbudget.app.ui.categories.EditCategoryScreen
 import eu.clearbudget.app.ui.entries.EditEntryScreen
 import eu.clearbudget.app.ui.entries.EntriesScreen
 import eu.clearbudget.app.ui.quick.QuickEntryScreen
+import eu.clearbudget.app.ui.settings.SettingsScreen
 import eu.clearbudget.app.ui.theme.clearColors
 import kotlinx.serialization.Serializable
 
@@ -71,6 +72,8 @@ sealed interface Route {
 
     /** One category; [id] 0 adds a new one. No enum here: a minified build could not find it by name. */
     @Serializable data class EditCategory(val id: Long, val income: Boolean) : Route
+
+    @Serializable data object Settings : Route
 }
 
 private class Tab(val route: Route, val label: Int, val icon: ImageVector)
@@ -89,6 +92,7 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
         MainMenu(
             listOf(
                 R.string.menu_categories to { navController.navigate(Route.Categories) { launchSingleTop = true } },
+                R.string.menu_settings to { navController.navigate(Route.Settings) { launchSingleTop = true } },
             ),
         )
     }
@@ -125,6 +129,9 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                 composable<Route.EditCategory> { entry ->
                     val route = entry.toRoute<Route.EditCategory>()
                     EditCategoryScreen(route.id, if (route.income) Kind.INCOME else Kind.EXPENSE, onBack = { navController.from(entry) { popBackStack() } })
+                }
+                composable<Route.Settings> { entry ->
+                    SettingsScreen(onBack = { navController.from(entry) { popBackStack() } })
                 }
             }
             // On top while typing, so that "Undo" never covers the number pad.

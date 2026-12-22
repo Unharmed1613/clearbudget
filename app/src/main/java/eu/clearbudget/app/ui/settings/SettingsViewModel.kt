@@ -1,0 +1,64 @@
+package eu.clearbudget.app.ui.settings
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import eu.clearbudget.app.data.Appearance
+import eu.clearbudget.app.data.BudgetDb
+import eu.clearbudget.app.data.BudgetRepository
+import eu.clearbudget.app.data.Settings
+import java.util.Currency
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+data class SettingsData(
+    val saveWithButton: Boolean,
+    /** Null while the currency follows the region of the phone. */
+    val chosenCurrency: String?,
+    /** With an Entry the currency is fixed (ADR 0001). */
+    val currencyFixed: Boolean,
+    val appearance: Appearance,
+)
+
+class SettingsViewModel(application: Application) : AndroidViewModel(application) {
+    private val repository = BudgetRepository(BudgetDb.shared(application))
+    private val settings = Settings(application)
+
+    /** Null until read. */
+    val data: StateFlow<SettingsData?> =
+        combine(settings.saveWithButton, settings.chosenCurrency, repository.hasEntries, settings.appearance, ::SettingsData)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private val _currencies = MutableStateFlow<List<CurrencyOption>>(emptyList())
+    val currencies: StateFlow<List<CurrencyOption>> = _currencies.asStateFlow()
+
+    fun setSaveWithButton(on: Boolean) { viewModelScope.launch { settings.setSaveWithButton(on) } }
+
+    fun setAppearance(value: Appearance) { viewModelScope.launch { settings.setAppearance(value) } }
+
+    /** Checks again that there is no Entry, whatever the screen showed. */
+    fun setCurrency(code: String) {
+        viewModelScope.launch { if (!repository.hasEntries.first()) settings.setCurrency(code) }
+    }
+
+    /** Prepares the list off the main thread; sorting some 200 names by language takes a moment. */
+    fun loadCurrencies(selected: String, locale: Locale) {
+        viewModelScope.launch(Dispatchers.Default) {
+            _currencies.value = currencyOptions(
+                codes = Currency.getAvailableCurrencies().map { it.currencyCode },
+                selected = selected,
+                locale = locale,
+                isInUse = ::isMoneyCode,
+                nameOf = { currencyName(it, locale) },
+            )
+        }
+    }
+}

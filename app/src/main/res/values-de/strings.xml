@@ -93,6 +93,22 @@
     <string name="entry_deleted">Buchung gelöscht</string>
     <string name="edit_entry">Buchung ändern</string>
 
+    <!-- Search and filter -->
+    <string name="search">Suchen</string>
+    <string name="clear_search">Suche leeren</string>
+    <string name="filter">Filter</string>
+    <string name="filter_active">Filter aktiv</string>
+    <string name="reset">Zurücksetzen</string>
+    <string name="nothing_found">Nichts gefunden</string>
+    <string name="period">Zeitraum</string>
+    <string name="period_all">Alle</string>
+    <string name="period_this_month">Dieser Monat</string>
+    <string name="period_last_month">Letzter Monat</string>
+    <string name="period_range">Eigener Zeitraum</string>
+    <string name="sum_expenses">Ausgaben: %s</string>
+    <string name="sum_income">Einnahmen: %s</string>
+    <string name="done">Fertig</string>
+
     <!-- Overview -->
     <string name="previous_month">Voriger Monat</string>
     <string name="next_month">Nächster Monat</string>

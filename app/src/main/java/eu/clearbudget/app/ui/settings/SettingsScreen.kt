@@ -137,8 +137,9 @@ private fun Group(modifier: Modifier = Modifier, content: @Composable ColumnScop
     )
 }
 
+/** One of several options, with a radio button. */
 @Composable
-private fun ChoiceRow(title: String, selected: Boolean, detail: String? = null, onSelect: () -> Unit) {
+internal fun ChoiceRow(title: String, selected: Boolean, detail: String? = null, onSelect: () -> Unit) {
     val c = clearColors
     Row(
         Modifier

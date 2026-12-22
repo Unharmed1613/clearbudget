@@ -20,6 +20,11 @@ class AmountInputTest {
     @Test fun backspaceRemovesOneCharacter() = assertEquals("12.", type("12.5", 2).press(PadKey.Backspace, 2).text)
     @Test fun backspaceOnEmptyStaysEmpty() = assertEquals("", AmountInput().press(PadKey.Backspace, 2).text)
 
+    @Test fun keyAfterACurrencyWithoutCentsDropsThem() {
+        assertEquals("1", type("12.50", 2).press(PadKey.Backspace, 0).text)
+        assertEquals("123", type("12.50", 2).press(PadKey.Digit(3), 0).text)
+    }
+
     @Test fun fromMinorRoundTrips() {
         assertEquals("12.50", AmountInput.fromMinor(1250, 2).text)
         assertEquals("12", AmountInput.fromMinor(1200, 2).text)

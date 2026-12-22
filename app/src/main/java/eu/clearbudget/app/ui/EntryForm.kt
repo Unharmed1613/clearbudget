@@ -72,6 +72,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -143,11 +144,12 @@ fun EntryForm(
                     header()
                     DetailButtons(date, today, kind, note, actions)
                     grid(Modifier.weight(1f))
+                    // Not below the number pad: its keys need the height.
+                    actions.onSave?.let { SaveButton(it) }
                 }
                 Column(Modifier.weight(0.8f).fillMaxHeight()) {
-                    AmountLine(amount, input, missing)
+                    AmountLine(amount, input, missing, height = 48.dp)
                     NumberPad(money, actions.onKey, actions.onClear, Modifier.weight(1f).fillMaxWidth())
-                    actions.onSave?.let { SaveButton(it) }
                 }
             }
         } else {
@@ -166,7 +168,7 @@ fun EntryForm(
 
 /** The amount, or what is missing. The hint stands here so that it never pushes "Undo" away. */
 @Composable
-private fun AmountLine(amount: String, input: AmountInput, missing: Missing?) {
+private fun AmountLine(amount: String, input: AmountInput, missing: Missing?, height: Dp = 56.dp) {
     val c = clearColors
     val hint = when (missing) {
         Missing.AMOUNT -> stringResource(R.string.enter_amount_first)
@@ -174,7 +176,7 @@ private fun AmountLine(amount: String, input: AmountInput, missing: Missing?) {
         null -> null
     }
     Column(
-        Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 16.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        Modifier.fillMaxWidth().height(height).padding(horizontal = 16.dp).semantics { liveRegion = LiveRegionMode.Polite },
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

@@ -50,7 +50,10 @@ class BudgetRepository(private val db: BudgetDb) {
 
     suspend fun add(entry: Entry): Long = dao.insertEntry(entry.toEntity())
 
-    suspend fun update(entry: Entry) = dao.updateEntry(entry.toEntity())
+    /** Changes an Entry; fails if it is gone, instead of looking saved. */
+    suspend fun update(entry: Entry) {
+        check(dao.updateEntry(entry.toEntity()) == 1) { "No entry ${entry.id}" }
+    }
 
     /** Deletes an Entry and returns it, so that it can be [restore]d. */
     suspend fun delete(id: Long): Entry? = db.withTransaction {

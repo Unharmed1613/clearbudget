@@ -1,6 +1,7 @@
 package eu.clearbudget.app.data
 
 import android.content.Context
+import androidx.annotation.VisibleForTesting
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
@@ -50,6 +51,9 @@ class Settings(private val store: DataStore<Preferences>) {
     }
 
     suspend fun setCurrency(code: String) { store.edit { it[CURRENCY] = code } }
+
+    /** Only for tests: as on a new phone. */
+    @VisibleForTesting internal suspend fun clearCurrency() { store.edit { it -= CURRENCY } }
 
     suspend fun setSaveWithButton(on: Boolean) { store.edit { it[SAVE_WITH_BUTTON] = on } }
 

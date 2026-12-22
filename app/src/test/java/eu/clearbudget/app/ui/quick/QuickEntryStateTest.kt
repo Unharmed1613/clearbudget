@@ -29,7 +29,14 @@ class QuickEntryStateTest {
     @Test fun undoKeepsNewInput() = assertEquals(next, stateAfterUndo(next, typed))
     @Test fun undoBringsInputBackWhenOnlyACategoryIsMarked() =
         assertEquals(typed, stateAfterUndo(QuickEntryState(selectedCategoryId = 3), typed))
-    @Test fun doubleTapIsIgnored() { val g = TapGuard(); assertTrue(g.accept(1000)); assertFalse(g.accept(1300)); assertTrue(g.accept(1600)) }
+    @Test fun tapRightAfterSavingIsARepeat() {
+        val guard = TapGuard()
+        assertFalse(guard.isRepeat(1000))
+        assertFalse("only saving counts", guard.isRepeat(1100))
+        guard.saved(1100)
+        assertTrue(guard.isRepeat(1400))
+        assertFalse(guard.isRepeat(1600))
+    }
 
     @Test fun entryTakesEverythingOver() {
         val entry = typed.withKind(Kind.INCOME).withNote(" Bonus ").toEntry(11, 2, today, 99)!!

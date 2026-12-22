@@ -7,6 +7,7 @@ import eu.clearbudget.app.data.Appearance
 import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
 import eu.clearbudget.app.data.Settings
+import eu.clearbudget.app.ui.Messages
 import java.util.Currency
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -44,8 +45,12 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun setAppearance(value: Appearance) { viewModelScope.launch { settings.setAppearance(value) } }
 
-    /** Checks again that there is no Entry, whatever the screen showed. */
+    /**
+     * Checks again that there is no Entry, whatever the screen showed. A pending "Undo" is dropped first:
+     * it would bring an amount back in the wrong currency (ADR 0001).
+     */
     fun setCurrency(code: String) {
+        Messages.clear()
         viewModelScope.launch { if (!repository.hasEntries.first()) settings.setCurrency(code) }
     }
 

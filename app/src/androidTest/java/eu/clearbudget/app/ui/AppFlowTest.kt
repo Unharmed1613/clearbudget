@@ -1,13 +1,18 @@
 package eu.clearbudget.app.ui
 
+import android.content.res.Resources
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import eu.clearbudget.app.core.AmountInput
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.Appearance
 import eu.clearbudget.app.data.Entry
+import eu.clearbudget.app.data.defaultCurrencyCode
 import java.time.LocalDate
+import java.util.Locale
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -22,6 +27,7 @@ import org.junit.runner.RunWith
 class AppFlowTest : AppTest() {
     @Before fun german() = show(override = germanPhone)
 
+    private val regionCurrency = defaultCurrencyCode(Resources.getSystem().configuration.locales[0])
     private fun entries() = runBlocking { repository.entries.first() }
     private fun spent() = runBlocking { repository.spentIn(budgetMonthOf(LocalDate.now(), 1)).first() }
 
@@ -194,6 +200,68 @@ class AppFlowTest : AppTest() {
             repository.add(Entry(kind = Kind.EXPENSE, amount = 1, categoryId = category.id, date = LocalDate.now(), createdAt = 1))
         }
         waitFor("Fest seit der ersten Buchung")
+    }
+
+    /** Its "Undo" would lie over "Save" and delete the very Entry that is open. */
+    @Test fun openingAnEntryTakesBackTheOfferToUndo() {
+        add("12,50", "Lebensmittel")
+        tap("Buchungen")
+        waitFor("Rückgängig")
+        tap("Lebensmittel")
+        waitFor("Buchung ändern")
+        waitGone("Rückgängig")
+        assertEquals(1, entries().size)
+    }
+
+    /** Otherwise 12.50 euros would come back as 1250 yen (ADR 0001). */
+    @Test fun anotherCurrencyTakesBackTheOfferToUndo() {
+        add("12,50", "Lebensmittel")
+        tap("Buchungen")
+        tap("Lebensmittel")
+        tap("Löschen")
+        waitFor("Rückgängig")
+        openMenu("Einstellungen")
+        tap("Euro (EUR)")
+        enterText("JPY")
+        tap("Japanischer Yen")
+        rule.waitUntil(5_000) { runBlocking { settings.chosenCurrency.first() } == "JPY" }
+        waitGone("Rückgängig")
+        assertTrue(entries().isEmpty())
+    }
+
+    @Test fun doubleTapOnSaveShowsNoHint() {
+        runBlocking { settings.setSaveWithButton(true) }
+        waitFor("Speichern")
+        type("3")
+        tap("Verkehr")
+        val node = rule.onAllNodes(hasText("Speichern")).fetchSemanticsNodes().single()
+        val click = node.config[SemanticsActions.OnClick].action!!
+        rule.runOnUiThread { click(); click() }
+        waitFor("Rückgängig")
+        assertEquals(1, entries().size)
+        assertFalse(isShown("Erst den Betrag eingeben"))
+    }
+
+    @Test fun theFirstEntryFixesTheCurrencyOfTheRegion() {
+        runBlocking { settings.clearCurrency() }
+        type("5")
+        val tile = rule.onAllNodes(hasContentDescription("als Verkehr speichern", substring = true))
+        rule.waitUntil(5_000) { tile.fetchSemanticsNodes().isNotEmpty() }
+        rule.runOnUiThread { tile.fetchSemanticsNodes().single().config[SemanticsActions.OnClick].action!!() }
+        waitFor("Rückgängig")
+        assertEquals(regionCurrency, runBlocking { settings.chosenCurrency.first() })
+    }
+
+    @Test fun aStoredCurrencyWinsOverTheRegion() {
+        val other = if (regionCurrency == "USD") "CHF" else "USD"
+        val money = MoneyFormat(other, Locale.GERMANY)
+        runBlocking { settings.setCurrency(other) }
+        type("5")
+        tap("${money.typed(AmountInput("5"))} als Verkehr speichern")
+        waitFor("Rückgängig")
+        assertEquals(other, runBlocking { settings.chosenCurrency.first() })
+        tap("Buchungen")
+        waitFor(money.format(500))
     }
 
     @Test fun appearanceIsStored() {

@@ -17,8 +17,17 @@ sealed interface PadKey {
  * "12" means 12 whole units, cents come after the decimal point.
  */
 data class AmountInput(val text: String = "") {
+    /** The input as a currency with [fractionDigits] can hold it; the currency can change while an amount is typed. */
+    fun fitting(fractionDigits: Int): AmountInput = when {
+        '.' !in text -> this
+        fractionDigits == 0 -> AmountInput(text.substringBefore('.'))
+        else -> AmountInput(text.substringBefore('.') + "." + text.substringAfter('.').take(fractionDigits))
+    }
+
     /** The input after [key]; keys that make no sense right now change nothing. */
-    fun press(key: PadKey, fractionDigits: Int): AmountInput = when (key) {
+    fun press(key: PadKey, fractionDigits: Int): AmountInput = fitting(fractionDigits).pressed(key, fractionDigits)
+
+    private fun pressed(key: PadKey, fractionDigits: Int): AmountInput = when (key) {
         is PadKey.Digit -> digit(key.value, fractionDigits)
         PadKey.Decimal -> when {
             fractionDigits == 0 || '.' in text -> this

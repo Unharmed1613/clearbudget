@@ -19,5 +19,12 @@ class FormatTest {
         assertEquals("12,50\u00a0€", euro.typed(type("12.50", 2)))
     }
 
+    /** The currency can change while an amount is typed; what is shown must be what is saved. */
+    @Test fun typedAmountNeverShowsMoreDecimalsThanAreSaved() {
+        val input = type("12.50", 2)
+        val yen = MoneyFormat("JPY", Locale.GERMANY)
+        assertEquals(yen.format(input.toMinor(0)), yen.typed(input))
+    }
+
     @Test fun nothingTypedShowsZero() = assertEquals("0\u00a0€", euro.typed(type("", 2)))
 }

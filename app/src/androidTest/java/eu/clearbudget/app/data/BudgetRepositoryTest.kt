@@ -174,4 +174,11 @@ class BudgetRepositoryTest {
         repository.reorder(Kind.INCOME, ids.reversed())
         assertEquals(ids.reversed(), categories(Kind.INCOME).map { it.id })
     }
+
+    @Test fun changingADeletedEntryFails() = runBlocking {
+        val id = repository.add(entry(category("groceries").id, 100))
+        val entry = repository.delete(id)!!
+        assertTrue(runCatching { repository.update(entry) }.isFailure)
+        assertTrue(repository.entries.first().isEmpty())
+    }
 }

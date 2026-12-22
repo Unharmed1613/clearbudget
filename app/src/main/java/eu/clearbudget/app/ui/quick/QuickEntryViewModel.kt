@@ -84,10 +84,11 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
 
     /** Saves with [category], or only marks it if the user prefers the save button. */
     fun onCategory(category: Category, money: MoneyFormat) {
-        if (data.value?.saveWithButton == true) change { it.copy(selectedCategoryId = category.id) } else save(category, money)
+        if (data.value?.saveWithButton == true) change { it.copy(selectedCategoryId = category.id) } else if (!isRepeatedTap()) save(category, money)
     }
 
     fun onSave(money: MoneyFormat) {
+        if (isRepeatedTap()) return
         val state = _state.value
         val category = data.value?.categories?.firstOrNull { it.id == state.selectedCategoryId && it.kind == state.kind }
         when {
@@ -97,14 +98,17 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
         }
     }
 
+    /** The second tap of a double tap does nothing at all, not even show a hint. */
+    private fun isRepeatedTap() = taps.isRepeat(SystemClock.elapsedRealtime())
+
     private fun save(category: Category, money: MoneyFormat) {
-        if (!taps.accept(SystemClock.elapsedRealtime())) return
         val typed = _state.value
         val entry = typed.toEntry(category.id, money.fractionDigits, LocalDate.now(), System.currentTimeMillis())
         if (entry == null) {
             _missing.value = Missing.AMOUNT
             return
         }
+        taps.saved(SystemClock.elapsedRealtime())
         // Cleared before writing: the next amount can be typed at once.
         change { QuickEntryState() }
         viewModelScope.launch {

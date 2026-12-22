@@ -46,13 +46,11 @@ data class QuickEntryState(
 fun stateAfterUndo(current: QuickEntryState, saved: QuickEntryState): QuickEntryState =
     if (current.isUntouched) saved else current
 
-/** Lets only the first of two quick taps through, so a double tap saves once. */
+/** Tells the second tap of a double tap, so that it saves once. Only a tap that saved starts the time. */
 class TapGuard(val windowMillis: Long = 500) {
-    private var last: Long? = null
+    private var savedAt: Long? = null
 
-    fun accept(now: Long): Boolean {
-        if (last?.let { now - it in 0 until windowMillis } == true) return false
-        last = now
-        return true
-    }
+    fun saved(now: Long) { savedAt = now }
+
+    fun isRepeat(now: Long): Boolean = savedAt?.let { now - it in 0 until windowMillis } == true
 }

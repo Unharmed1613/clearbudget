@@ -140,7 +140,8 @@ interface BudgetDao {
     @Query("SELECT * FROM entry WHERE id = :id") suspend fun entry(id: Long): EntryEntity?
     @Insert suspend fun insertEntry(entry: EntryEntity): Long
     @Insert suspend fun insertEntries(entries: List<EntryEntity>)
-    @Update suspend fun updateEntry(entry: EntryEntity)
+    /** Returns how many rows were changed. */
+    @Update suspend fun updateEntry(entry: EntryEntity): Int
     @Query("DELETE FROM entry WHERE id = :id") suspend fun deleteEntry(id: Long)
 
     @Insert suspend fun insertRecurring(recurring: RecurringEntity): Long

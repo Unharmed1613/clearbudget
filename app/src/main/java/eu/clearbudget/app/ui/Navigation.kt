@@ -114,7 +114,7 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                 }
                 composable<Route.Entries> { entry ->
                     EntriesScreen(
-                        onOpen = { id -> navController.from(entry) { navigate(Route.EditEntry(id)) } },
+                        onOpen = { id -> navController.from(entry) { openForm(Route.EditEntry(id)) } },
                         menu = menu,
                     )
                 }
@@ -122,8 +122,8 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                 composable<Route.Categories> { entry ->
                     CategoriesScreen(
                         onBack = { navController.from(entry) { popBackStack() } },
-                        onOpen = { navController.from(entry) { navigate(Route.EditCategory(it.id, it.kind == Kind.INCOME)) } },
-                        onNew = { navController.from(entry) { navigate(Route.EditCategory(0, it == Kind.INCOME)) } },
+                        onOpen = { navController.from(entry) { openForm(Route.EditCategory(it.id, it.kind == Kind.INCOME)) } },
+                        onNew = { navController.from(entry) { openForm(Route.EditCategory(0, it == Kind.INCOME)) } },
                     )
                 }
                 composable<Route.EditCategory> { entry ->
@@ -182,6 +182,15 @@ private fun MessageHost(modifier: Modifier) {
         if (result == SnackbarResult.ActionPerformed) Messages.undo(shown) else Messages.dismiss(shown)
     }
     SnackbarHost(host, modifier)
+}
+
+/**
+ * Opens a form with "Save" at the bottom. A pending message goes away: it would lie over that button,
+ * and its "Undo" could delete the very Entry that is being changed.
+ */
+private fun NavHostController.openForm(route: Route) {
+    Messages.clear()
+    navigate(route)
 }
 
 /** Runs [action] only while [entry] is the current screen, so a double tap neither opens nor closes two. */

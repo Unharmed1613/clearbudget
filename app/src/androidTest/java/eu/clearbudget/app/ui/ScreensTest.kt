@@ -30,10 +30,15 @@ import org.junit.runner.RunWith
 /** Checks the layout on other phones and saves pictures to files/screens for a look by eye. */
 @RunWith(AndroidJUnit4::class)
 class ScreensTest : AppTest() {
+    /** A forced size is scaled to fit, so a dp has fewer pixels than usual. */
+    private fun pixelsPerDp(width: Int, height: Int): Float {
+        val metrics = InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics
+        return minOf(metrics.widthPixels / width.toFloat(), metrics.heightPixels / height.toFloat())
+    }
+
     /** A screen of [width] x [height] dp with bars of 24 dp each, scaled into the real one. */
     private fun phone(width: Int, height: Int): DeviceConfigurationOverride {
-        val metrics = InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics
-        val bar = (24 * minOf(metrics.widthPixels / width.toFloat(), metrics.heightPixels / height.toFloat())).toInt()
+        val bar = (24 * pixelsPerDp(width, height)).toInt()
         val insets = WindowInsetsCompat.Builder()
             .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, bar, 0, 0))
             .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, bar))
@@ -71,6 +76,14 @@ class ScreensTest : AppTest() {
         assertTrue("$secondRow is cut off", secondRow.bottom <= bounds("1").top && secondRow.height > 0)
         val first = bounds("Lebensmittel")
         assertTrue("Second row is cut: $secondRow, first: $first", secondRow.height >= first.height - 1)
+    }
+
+    /** Every key of the number pad is at least 48 dp high. */
+    private fun assertKeysLargeEnough(pixelsPerDp: Float) {
+        for (key in listOf("1", "4", "7", "0")) {
+            val height = bounds(key).height / pixelsPerDp
+            assertTrue("Key $key is only $height dp high", height >= 48)
+        }
     }
 
     private fun allScreens(name: String) {
@@ -125,11 +138,19 @@ class ScreensTest : AppTest() {
     @Test fun landscape() {
         show(override = germanPhone then phone(800, 360))
         assertTrue(bounds("Lebensmittel").right <= bounds("1").left)
+        assertKeysLargeEnough(pixelsPerDp(800, 360))
         screenshot("land-add")
         tap("Buchungen")
         tap("Wochenmarkt")
         waitFor("Buchung ändern")
+        assertKeysLargeEnough(pixelsPerDp(800, 360))
         screenshot("land-edit")
+        tap("Zurück")
+        runBlocking { settings.setSaveWithButton(true) }
+        tap("Eintragen")
+        waitFor("Speichern")
+        assertKeysLargeEnough(pixelsPerDp(800, 360))
+        screenshot("land-add-button")
     }
 
     @Test fun rightToLeftKeepsTheNumberPad() {

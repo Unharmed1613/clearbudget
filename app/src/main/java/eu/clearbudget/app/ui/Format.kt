@@ -48,7 +48,8 @@ class MoneyFormat(val currencyCode: String, private val locale: Locale) {
     fun format(minor: Long): String = format.format(BigDecimal.valueOf(minor, fractionDigits))
 
     /** An amount while it is typed: "12," stays "12, €" instead of jumping to "12,00 €". */
-    fun typed(input: AmountInput): String {
+    fun typed(typed: AmountInput): String {
+        val input = typed.fitting(fractionDigits)
         val decimals = input.text.substringAfter('.', "").length
         val format = currencyFormat(decimals)
         (format as? DecimalFormat)?.isDecimalSeparatorAlwaysShown = '.' in input.text

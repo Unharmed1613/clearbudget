@@ -1,0 +1,93 @@
+package eu.clearbudget.app.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.dp
+import eu.clearbudget.app.R
+import eu.clearbudget.app.ui.theme.clearColors
+
+/** Back arrow for top bars; mirrors itself in right-to-left languages. */
+@Composable
+fun BackButton(onBack: () -> Unit) {
+    IconButton(onClick = onBack) {
+        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+    }
+}
+
+/** Top bar in the app's colours. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ClearTopBar(
+    title: String,
+    navigationIcon: @Composable () -> Unit = {},
+    actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {},
+) {
+    val c = clearColors
+    TopAppBar(
+        title = { Text(title, modifier = Modifier.semantics { heading() }) },
+        navigationIcon = navigationIcon,
+        actions = actions,
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = c.page,
+            scrolledContainerColor = c.page,
+            titleContentColor = c.heading,
+            navigationIconContentColor = c.heading,
+            actionIconContentColor = c.heading,
+        ),
+    )
+}
+
+/** Rounded top on the first and bottom on the last row of a group, so the rows read as one card. */
+fun groupShape(index: Int, size: Int): Shape {
+    val r = 16.dp
+    return RoundedCornerShape(
+        topStart = if (index == 0) r else 0.dp,
+        topEnd = if (index == 0) r else 0.dp,
+        bottomStart = if (index == size - 1) r else 0.dp,
+        bottomEnd = if (index == size - 1) r else 0.dp,
+    )
+}
+
+/** For names and notes: sentences start with a capital, the action key finishes. */
+val sentenceKeyboard = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done)
+
+/** The menu (three dots) of the main screens. */
+@Composable
+fun MainMenu(items: List<Pair<Int, () -> Unit>>) {
+    if (items.isEmpty()) return
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) {
+            Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.menu_more), tint = clearColors.heading)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for ((label, onClick) in items) {
+                DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = { open = false; onClick() })
+            }
+        }
+    }
+}

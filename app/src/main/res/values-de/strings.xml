@@ -1,3 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="menu_more">Weitere Optionen</string>
+    <string name="back">Zurück</string>
+    <string name="save">Speichern</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete">Löschen</string>
+    <string name="undo">Rückgängig</string>
+    <string name="save_failed">Speichern nicht möglich. Es wurde nichts geändert.</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">Eintragen</string>
+    <string name="tab_entries">Buchungen</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">Diesen Monat %s ausgegeben</string>
+    <string name="enter_amount_first">Erst den Betrag eingeben</string>
+    <string name="choose_category">Kategorie wählen</string>
+    <string name="saved_as">%1$s als %2$s gespeichert</string>
+    <string name="save_as_spoken">%1$s als %2$s speichern</string>
+    <string name="today">Heute</string>
+    <string name="yesterday">Gestern</string>
+    <string name="expense">Ausgabe</string>
+    <string name="income">Einnahme</string>
+    <string name="note">Notiz</string>
+    <string name="change_date">Datum ändern</string>
+    <string name="change_note">Notiz ändern</string>
+    <string name="switch_to_income">Zu Einnahme wechseln</string>
+    <string name="switch_to_expense">Zu Ausgabe wechseln</string>
+    <string name="key_decimal">Komma</string>
+    <string name="key_backspace">Letzte Ziffer löschen</string>
+    <string name="key_clear">Betrag leeren</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">Lebensmittel</string>
+    <string name="category_eating_out">Essen gehen</string>
+    <string name="category_housing">Wohnen</string>
+    <string name="category_transport">Verkehr</string>
+    <string name="category_shopping">Einkaufen</string>
+    <string name="category_leisure">Freizeit</string>
+    <string name="category_health">Gesundheit</string>
+    <string name="category_insurance">Versicherung</string>
+    <string name="category_subscriptions">Abos</string>
+    <string name="category_expense_other">Sonstiges</string>
+    <string name="category_salary">Gehalt</string>
+    <string name="category_gift">Geschenk</string>
+    <string name="category_income_other">Sonstiges</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">Grün</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_teal">Türkis</string>
+    <string name="color_violet">Violett</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_red">Rot</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_ochre">Ocker</string>
+    <string name="color_grey">Grau</string>
+    <string name="color_olive">Oliv</string>
+    <string name="color_brown">Braun</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">Einkaufskorb</string>
+    <string name="symbol_cutlery">Besteck</string>
+    <string name="symbol_home">Haus</string>
+    <string name="symbol_bus">Bus</string>
+    <string name="symbol_bag">Einkaufstasche</string>
+    <string name="symbol_ticket">Eintrittskarte</string>
+    <string name="symbol_heart">Herz</string>
+    <string name="symbol_umbrella">Schirm</string>
+    <string name="symbol_cycle">Kreislauf</string>
+    <string name="symbol_dots">Drei Punkte</string>
+    <string name="symbol_banknote">Geldschein</string>
+    <string name="symbol_gift">Geschenk</string>
+    <string name="symbol_car">Auto</string>
+    <string name="symbol_fuel">Zapfsäule</string>
+    <string name="symbol_phone">Handy</string>
+    <string name="symbol_book">Buch</string>
+    <string name="symbol_child">Kind</string>
+    <string name="symbol_pet">Pfote</string>
+    <string name="symbol_plane">Flugzeug</string>
+    <string name="symbol_sport">Hantel</string>
+    <string name="symbol_music">Musiknote</string>
+    <string name="symbol_tools">Schraubenschlüssel</string>
+    <string name="symbol_coffee">Kaffeetasse</string>
+    <string name="symbol_bank">Bank</string>
 </resources>

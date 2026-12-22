@@ -1,10 +1,22 @@
 package eu.clearbudget.app.ui
 
+import android.app.LocaleManager
+import android.content.res.Resources
+import android.os.Build
 import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import eu.clearbudget.app.R
 import eu.clearbudget.app.core.AmountInput
+import eu.clearbudget.app.data.defaultCurrencyCode
 import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
@@ -14,9 +26,10 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Currency
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 /** Formats amounts in the app's one currency [currencyCode] the way [locale] writes them. */
-class MoneyFormat(currencyCode: String, private val locale: Locale) {
+class MoneyFormat(val currencyCode: String, private val locale: Locale) {
     private val appCurrency: Currency? = runCatching { Currency.getInstance(currencyCode) }.getOrNull()
 
     /** Fraction digits of the currency; 2 if it has none defined. */
@@ -77,4 +90,57 @@ fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 fun rememberDateFormats(): DateFormats {
     val locale = currentLocale()
     return remember(locale) { DateFormats(locale) }
+}
+
+/**
+ * The phone's own locale, also when the app is set to another language: the currency follows the
+ * region of the phone, not the language of the app.
+ */
+@Composable
+fun phoneLocale(): Locale {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    return remember(configuration) {
+        val locales = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.getSystemService(LocaleManager::class.java).systemLocales
+        } else {
+            Resources.getSystem().configuration.locales
+        }
+        if (locales.isEmpty) configuration.locales[0] else locales[0]
+    }
+}
+
+/** The stored currency, or the one of the phone's region while none is stored. */
+@Composable
+fun currencyFor(chosen: String?): String = chosen ?: defaultCurrencyCode(phoneLocale())
+
+/** Formats amounts in the current currency; its code is what gets fixed with the first Entry. */
+@Composable
+fun rememberMoneyFormat(chosenCurrency: String?): MoneyFormat {
+    val locale = currentLocale()
+    val code = currencyFor(chosenCurrency)
+    return remember(code, locale) { MoneyFormat(code, locale) }
+}
+
+/** Today, kept right while the app stays open past midnight or comes back the next day. */
+@Composable
+fun rememberToday(): LocalDate {
+    var today by remember { mutableStateOf(LocalDate.now()) }
+    LifecycleResumeEffect(Unit) {
+        today = LocalDate.now()
+        onPauseOrDispose { }
+    }
+    LaunchedEffect(today) {
+        while (LocalDate.now() == today) delay(20_000)
+        today = LocalDate.now()
+    }
+    return today
+}
+
+/** "Today", "Yesterday" or the date. */
+@Composable
+fun dayName(date: LocalDate, today: LocalDate): String = when (date) {
+    today -> stringResource(R.string.today)
+    today.minusDays(1) -> stringResource(R.string.yesterday)
+    else -> rememberDateFormats().short(date, today)
 }

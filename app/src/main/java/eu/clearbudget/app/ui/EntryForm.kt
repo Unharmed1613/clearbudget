@@ -1,0 +1,392 @@
+package eu.clearbudget.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DisplayMode
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import eu.clearbudget.app.R
+import eu.clearbudget.app.core.AmountInput
+import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.core.PadKey
+import eu.clearbudget.app.data.Category
+import eu.clearbudget.app.ui.quick.Missing
+import eu.clearbudget.app.ui.quick.NumberPad
+import eu.clearbudget.app.ui.quick.noteText
+import eu.clearbudget.app.ui.theme.clearColors
+import eu.clearbudget.app.ui.theme.tabular
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+
+/** What the user can do on an [EntryForm]. */
+class EntryFormActions(
+    val onKey: (PadKey) -> Unit,
+    val onClear: () -> Unit,
+    val onDate: (LocalDate) -> Unit,
+    val onKind: (Kind) -> Unit,
+    val onNote: (String) -> Unit,
+    val onCategory: (Category) -> Unit,
+    /** Shows the save button if not null. */
+    val onSave: (() -> Unit)?,
+)
+
+/**
+ * Amount, small buttons, categories and number pad: used for a new Entry and for changing one.
+ * Only the categories scroll. In landscape the number pad stands next to the categories.
+ *
+ * @param date null means today
+ * @param tapSaves tapping a category saves at once, which is what it then says to TalkBack
+ */
+@Composable
+fun EntryForm(
+    money: MoneyFormat,
+    input: AmountInput,
+    date: LocalDate?,
+    today: LocalDate,
+    kind: Kind,
+    note: String,
+    categories: List<Category>,
+    selectedCategoryId: Long?,
+    missing: Missing?,
+    tapSaves: Boolean,
+    actions: EntryFormActions,
+    modifier: Modifier = Modifier,
+    header: @Composable () -> Unit = {},
+) {
+    val amount = money.typed(input)
+    val shown = remember(categories, kind) { categories.filter { it.kind == kind } }
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val landscape = maxWidth > maxHeight
+        val grid: @Composable (Modifier) -> Unit = { gridModifier ->
+            CategoryGrid(
+                categories = shown,
+                selectedCategoryId = selectedCategoryId,
+                spokenAmount = amount.takeIf { tapSaves && input.text.isNotEmpty() },
+                onCategory = actions.onCategory,
+                modifier = gridModifier,
+            )
+        }
+        if (landscape) {
+            Row(Modifier.fillMaxSize()) {
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    header()
+                    DetailButtons(date, today, kind, note, actions)
+                    grid(Modifier.weight(1f))
+                }
+                Column(Modifier.weight(0.8f).fillMaxHeight()) {
+                    AmountLine(amount, input, missing)
+                    NumberPad(money, actions.onKey, actions.onClear, Modifier.weight(1f).fillMaxWidth())
+                    actions.onSave?.let { SaveButton(it) }
+                }
+            }
+        } else {
+            val padHeight = (maxHeight * 0.4f).coerceIn(192.dp, 300.dp)
+            Column(Modifier.fillMaxSize()) {
+                header()
+                AmountLine(amount, input, missing)
+                DetailButtons(date, today, kind, note, actions)
+                grid(Modifier.weight(1f))
+                NumberPad(money, actions.onKey, actions.onClear, Modifier.height(padHeight).fillMaxWidth())
+                actions.onSave?.let { SaveButton(it) }
+            }
+        }
+    }
+}
+
+/** The amount, or what is missing. The hint stands here so that it never pushes "Undo" away. */
+@Composable
+private fun AmountLine(amount: String, input: AmountInput, missing: Missing?) {
+    val c = clearColors
+    val hint = when (missing) {
+        Missing.AMOUNT -> stringResource(R.string.enter_amount_first)
+        Missing.CATEGORY -> stringResource(R.string.choose_category)
+        null -> null
+    }
+    Column(
+        Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 16.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // With an amount typed, a missing category must not hide it.
+        val both = hint != null && missing == Missing.CATEGORY
+        if (hint == null || both) {
+            BasicText(
+                amount,
+                modifier = Modifier.weight(1f, fill = false),
+                style = MaterialTheme.typography.displaySmall.tabular()
+                    .copy(color = if (input.text.isEmpty()) c.body else c.heading, textAlign = TextAlign.Center),
+                maxLines = 1,
+                softWrap = false,
+                autoSize = TextAutoSize.StepBased(12.sp, 40.sp, 1.sp),
+            )
+        }
+        if (hint != null) {
+            BasicText(
+                hint,
+                style = MaterialTheme.typography.titleMedium.copy(color = c.error, textAlign = TextAlign.Center),
+                maxLines = 1,
+                softWrap = false,
+                autoSize = TextAutoSize.StepBased(10.sp, if (both) 14.sp else 22.sp, 1.sp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DetailButtons(date: LocalDate?, today: LocalDate, kind: Kind, note: String, actions: EntryFormActions) {
+    var dateDialog by rememberSaveable { mutableStateOf(false) }
+    var noteDialog by rememberSaveable { mutableStateOf(false) }
+    val income = kind == Kind.INCOME
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DetailButton(
+            icon = Icons.Outlined.CalendarToday,
+            text = dayName(date ?: today, today),
+            filled = date != null && date != today,
+            action = stringResource(R.string.change_date),
+            onClick = { dateDialog = true },
+        )
+        DetailButton(
+            icon = if (income) Icons.Outlined.Add else Icons.Outlined.Remove,
+            text = stringResource(if (income) R.string.income else R.string.expense),
+            filled = income,
+            action = stringResource(if (income) R.string.switch_to_expense else R.string.switch_to_income),
+            onClick = { actions.onKind(if (income) Kind.EXPENSE else Kind.INCOME) },
+        )
+        DetailButton(
+            icon = Icons.Outlined.Edit,
+            text = stringResource(R.string.note),
+            filled = note.isNotBlank(),
+            action = stringResource(R.string.change_note),
+            spokenValue = note.ifBlank { null },
+            onClick = { noteDialog = true },
+        )
+    }
+    if (dateDialog) {
+        DateDialog(date ?: today, onPick = { dateDialog = false; actions.onDate(it) }, onDismiss = { dateDialog = false })
+    }
+    if (noteDialog) {
+        NoteDialog(note, onDone = { noteDialog = false; actions.onNote(it) }, onDismiss = { noteDialog = false })
+    }
+}
+
+/** A small button; [filled] when it holds something other than the usual. */
+@Composable
+private fun DetailButton(
+    icon: ImageVector,
+    text: String,
+    filled: Boolean,
+    action: String,
+    onClick: () -> Unit,
+    spokenValue: String? = null,
+) {
+    val c = clearColors
+    val content = if (filled) c.onAction else c.heading
+    val spoken = if (spokenValue == null) text else "$text: $spokenValue"
+    Box(
+        Modifier
+            .heightIn(min = 48.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClickLabel = action, onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = spoken },
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            Modifier
+                .heightIn(min = 36.dp)
+                .background(if (filled) c.action else c.raised, CircleShape)
+                .padding(horizontal = 14.dp, vertical = 6.dp)
+                .clearAndSetSemantics { },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(text, color = content, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun CategoryGrid(
+    categories: List<Category>,
+    selectedCategoryId: Long?,
+    spokenAmount: String?,
+    onCategory: (Category) -> Unit,
+    modifier: Modifier,
+) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(3),
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        items(categories, key = { it.id }) { category ->
+            CategoryTile(category, category.id == selectedCategoryId, spokenAmount) { onCategory(category) }
+        }
+    }
+}
+
+@Composable
+private fun CategoryTile(category: Category, marked: Boolean, spokenAmount: String?, onClick: () -> Unit) {
+    val c = clearColors
+    val shape = RoundedCornerShape(14.dp)
+    val name = categoryName(category)
+    val spoken = if (spokenAmount != null) stringResource(R.string.save_as_spoken, spokenAmount, name) else name
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(if (marked) c.tint else c.raised)
+            .then(if (marked) Modifier.border(2.dp, c.action, shape) else Modifier)
+            .clickable(onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = spoken
+                role = Role.Button
+                if (marked) selected = true
+                onClick { onClick(); true }
+            }
+            .padding(horizontal = 4.dp, vertical = 5.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        CategoryBadge(category.color, category.symbol, 32.dp)
+        Spacer(Modifier.height(2.dp))
+        Text(
+            name,
+            style = MaterialTheme.typography.labelMedium,
+            color = c.heading,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun SaveButton(onSave: () -> Unit) {
+    Button(onClick = onSave, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 48.dp)) {
+        Text(stringResource(R.string.save), style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DateDialog(initial: LocalDate, onPick: (LocalDate) -> Unit, onDismiss: () -> Unit) {
+    // The calendar does not fit in landscape or on very small screens; typing the date does.
+    val small = LocalConfiguration.current.screenHeightDp < 560
+    val state = rememberDatePickerState(
+        initialSelectedDateMillis = initial.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
+        initialDisplayMode = if (small) DisplayMode.Input else DisplayMode.Picker,
+    )
+    DatePickerDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(
+                enabled = state.selectedDateMillis != null,
+                onClick = {
+                    state.selectedDateMillis?.let { onPick(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) }
+                },
+            ) { Text(stringResource(R.string.ok)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    ) {
+        DatePicker(state = state, showModeToggle = !small)
+    }
+}
+
+@Composable
+private fun NoteDialog(initial: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {
+    var text by rememberSaveable { mutableStateOf(initial) }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.note)) },
+        text = {
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = noteText(it) },
+                singleLine = true,
+                keyboardOptions = sentenceKeyboard,
+                keyboardActions = KeyboardActions(onDone = { onDone(text) }),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            )
+        },
+        confirmButton = { TextButton(onClick = { onDone(text) }) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}

@@ -1,0 +1,139 @@
+package eu.clearbudget.app.ui
+
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.List
+import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ShortNavigationBar
+import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import eu.clearbudget.app.R
+import eu.clearbudget.app.ui.quick.QuickEntryScreen
+import eu.clearbudget.app.ui.theme.clearColors
+import kotlinx.serialization.Serializable
+
+/** The screens of the app. */
+sealed interface Route {
+    /** Quick entry, the start screen. */
+    @Serializable data object Add : Route
+
+    /** The list of Entries. */
+    @Serializable data object Entries : Route
+}
+
+private class Tab(val route: Route, val label: Int, val icon: ImageVector)
+
+private val tabs = listOf(
+    Tab(Route.Add, R.string.tab_add, Icons.Outlined.AddCircleOutline),
+    Tab(Route.Entries, R.string.tab_entries, Icons.AutoMirrored.Outlined.List),
+)
+
+/** The whole app: screens, the bar at the bottom and one place for messages with "Undo". */
+@Composable
+fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val current = tabs.firstOrNull { tab -> backStackEntry?.destination?.hasRoute(tab.route::class) == true }
+    val sides = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    Column(Modifier.fillMaxSize().background(clearColors.page)) {
+        Box(
+            Modifier
+                .weight(1f)
+                .then(if (current != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier),
+        ) {
+            NavHost(
+                navController = navController,
+                startDestination = Route.Add,
+                enterTransition = { fadeIn(tween(150)) },
+                exitTransition = { fadeOut(tween(100)) },
+            ) {
+                composable<Route.Add> {
+                    QuickEntryScreen(menu = {}, modifier = Modifier.windowInsetsPadding(sides))
+                }
+                composable<Route.Entries> { Box(Modifier.fillMaxSize()) }
+            }
+            // On top while typing, so that "Undo" never covers the number pad.
+            val onTop = current?.route == Route.Add
+            MessageHost(
+                Modifier.align(if (onTop) Alignment.TopCenter else Alignment.BottomCenter).windowInsetsPadding(sides)
+                    // Takes back most of the margin of the snackbar, so it stays clear of the amount.
+                    .then(if (onTop) Modifier.offset(y = (-10).dp) else Modifier),
+            )
+        }
+        if (current != null) {
+            ShortNavigationBar(containerColor = clearColors.soft) {
+                for (tab in tabs) {
+                    ShortNavigationBarItem(
+                        selected = tab == current,
+                        onClick = {
+                            navController.navigate(tab.route) {
+                                popUpTo<Route.Add> { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(tab.icon, contentDescription = null) },
+                        label = { Text(stringResource(tab.label)) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MessageHost(modifier: Modifier) {
+    val message by Messages.current.collectAsStateWithLifecycle()
+    val host = remember { SnackbarHostState() }
+    val text = message?.text?.invoke()
+    val undo = stringResource(R.string.undo)
+    LaunchedEffect(message) {
+        val shown = message
+        if (shown == null || text == null) return@LaunchedEffect
+        val canUndo = shown.undo != null
+        // Material keeps it longer by itself while TalkBack is on.
+        val result = host.showSnackbar(
+            message = text,
+            actionLabel = undo.takeIf { canUndo },
+            duration = if (canUndo) SnackbarDuration.Long else SnackbarDuration.Short,
+        )
+        if (result == SnackbarResult.ActionPerformed) Messages.undo(shown) else Messages.dismiss(shown)
+    }
+    SnackbarHost(host, modifier)
+}

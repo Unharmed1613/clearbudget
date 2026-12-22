@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -45,6 +46,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import eu.clearbudget.app.R
+import eu.clearbudget.app.ui.entries.EditEntryScreen
+import eu.clearbudget.app.ui.entries.EntriesScreen
 import eu.clearbudget.app.ui.quick.QuickEntryScreen
 import eu.clearbudget.app.ui.theme.clearColors
 import kotlinx.serialization.Serializable
@@ -56,6 +59,9 @@ sealed interface Route {
 
     /** The list of Entries. */
     @Serializable data object Entries : Route
+
+    /** One Entry to change or delete. */
+    @Serializable data class EditEntry(val id: Long) : Route
 }
 
 private class Tab(val route: Route, val label: Int, val icon: ImageVector)
@@ -86,7 +92,13 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                 composable<Route.Add> {
                     QuickEntryScreen(menu = {}, modifier = Modifier.windowInsetsPadding(sides))
                 }
-                composable<Route.Entries> { Box(Modifier.fillMaxSize()) }
+                composable<Route.Entries> { entry ->
+                    EntriesScreen(
+                        onOpen = { id -> navController.from(entry) { navigate(Route.EditEntry(id)) } },
+                        menu = {},
+                    )
+                }
+                composable<Route.EditEntry> { entry -> EditEntryScreen(onBack = { navController.from(entry) { popBackStack() } }) }
             }
             // On top while typing, so that "Undo" never covers the number pad.
             val onTop = current?.route == Route.Add
@@ -136,4 +148,9 @@ private fun MessageHost(modifier: Modifier) {
         if (result == SnackbarResult.ActionPerformed) Messages.undo(shown) else Messages.dismiss(shown)
     }
     SnackbarHost(host, modifier)
+}
+
+/** Runs [action] only while [entry] is the current screen, so a double tap neither opens nor closes two. */
+private fun NavHostController.from(entry: NavBackStackEntry, action: NavHostController.() -> Unit) {
+    if (currentBackStackEntry?.id == entry.id) action()
 }

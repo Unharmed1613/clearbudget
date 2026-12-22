@@ -59,6 +59,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -71,6 +72,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import eu.clearbudget.app.R
@@ -178,24 +180,32 @@ private fun AmountLine(amount: String, input: AmountInput, missing: Missing?) {
     ) {
         // With an amount typed, a missing category must not hide it.
         val both = hint != null && missing == Missing.CATEGORY
+        // Sized by the room there is: a large system font must not make the amount smaller.
+        val largest = with(LocalDensity.current) { 40.dp.toSp() }
         if (hint == null || both) {
             BasicText(
                 amount,
                 modifier = Modifier.weight(1f, fill = false),
                 style = MaterialTheme.typography.displaySmall.tabular()
-                    .copy(color = if (input.text.isEmpty()) c.body else c.heading, textAlign = TextAlign.Center),
+                    .copy(
+                        color = if (input.text.isEmpty()) c.body else c.heading,
+                        textAlign = TextAlign.Center,
+                        lineHeight = TextUnit.Unspecified,
+                    ),
                 maxLines = 1,
                 softWrap = false,
-                autoSize = TextAutoSize.StepBased(12.sp, 40.sp, 1.sp),
+                autoSize = TextAutoSize.StepBased(largest * 0.3f, largest, largest * 0.025f),
             )
         }
         if (hint != null) {
             BasicText(
                 hint,
-                style = MaterialTheme.typography.titleMedium.copy(color = c.error, textAlign = TextAlign.Center),
+                style = MaterialTheme.typography.titleMedium.copy(
+                    color = c.error, textAlign = TextAlign.Center, lineHeight = TextUnit.Unspecified,
+                ),
                 maxLines = 1,
                 softWrap = false,
-                autoSize = TextAutoSize.StepBased(10.sp, if (both) 14.sp else 22.sp, 1.sp),
+                autoSize = TextAutoSize.StepBased(largest * 0.25f, largest * (if (both) 0.35f else 0.55f), largest * 0.025f),
             )
         }
     }
@@ -325,13 +335,13 @@ private fun CategoryTile(category: Category, marked: Boolean, spokenAmount: Stri
     ) {
         CategoryBadge(category.color, category.symbol, 32.dp)
         Spacer(Modifier.height(2.dp))
-        Text(
+        // A bit smaller rather than cut off, for long names and large system fonts.
+        BasicText(
             name,
-            style = MaterialTheme.typography.labelMedium,
-            color = c.heading,
+            style = MaterialTheme.typography.labelMedium.copy(color = c.heading, textAlign = TextAlign.Center),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
+            autoSize = TextAutoSize.StepBased(9.sp, MaterialTheme.typography.labelMedium.fontSize, 0.5.sp),
         )
     }
 }

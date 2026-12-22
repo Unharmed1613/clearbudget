@@ -87,4 +87,43 @@
     <string name="symbol_tools">Wrench</string>
     <string name="symbol_coffee">Coffee cup</string>
     <string name="symbol_bank">Bank</string>
+
+    <!-- Entries -->
+    <string name="no_entries">No entries yet</string>
+    <string name="entry_deleted">Entry deleted</string>
+    <string name="edit_entry">Edit entry</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">Categories</string>
+    <string name="expenses">Expenses</string>
+    <string name="incomes">Income</string>
+    <string name="new_category">New category</string>
+    <string name="edit_category">Edit category</string>
+    <string name="category_name">Name</string>
+    <string name="enter_name">Enter a name</string>
+    <string name="color">Colour</string>
+    <string name="symbol">Symbol</string>
+    <string name="move_up">Move %s up</string>
+    <string name="move_down">Move %s down</string>
+    <string name="move_entries_to">Move its entries to</string>
+    <string name="last_category">At least one category must remain</string>
+
+    <!-- Settings -->
+    <string name="menu_settings">Settings</string>
+    <string name="settings_saving">Saving an entry</string>
+    <string name="save_on_tap">At once when tapping a category</string>
+    <string name="save_with_button">Choose a category, then tap Save</string>
+    <string name="settings_currency">Currency</string>
+    <string name="currency_fixed">Fixed since your first entry</string>
+    <string name="search_currency">Search currency</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="appearance_system">Same as the phone</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="settings_info">About</string>
+    <string name="info_version">Version %1$s</string>
+    <string name="info_license">Source available, not open source. The code is public to read and review; any other use requires written permission.</string>
+    <string name="info_rights">© 2026 Timo Genzen. All rights reserved.</string>
+    <string name="info_libraries">Contains AndroidX and Kotlin libraries, licensed under the Apache License 2.0.</string>
+    <string name="info_privacy">No ads, no account, no internet access.</string>
 </resources>

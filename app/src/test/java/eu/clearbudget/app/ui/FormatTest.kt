@@ -1,5 +1,7 @@
 package eu.clearbudget.app.ui
 
+import eu.clearbudget.app.core.budgetMonthOf
+import eu.clearbudget.app.d
 import eu.clearbudget.app.type
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -27,4 +29,10 @@ class FormatTest {
     }
 
     @Test fun nothingTypedShowsZero() = assertEquals("0\u00a0€", euro.typed(type("", 2)))
+
+    @Test fun monthIsNamedAfterItsFirstDay() {
+        val month = budgetMonthOf(d("2026-12-24"), 1)
+        assertEquals("Dezember 2026", monthName(month, Locale.GERMANY))
+        assertEquals("December 2026", monthName(month, Locale.US))
+    }
 }

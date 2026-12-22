@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.List
 import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
@@ -54,6 +55,8 @@ import eu.clearbudget.app.ui.categories.CategoriesScreen
 import eu.clearbudget.app.ui.categories.EditCategoryScreen
 import eu.clearbudget.app.ui.entries.EditEntryScreen
 import eu.clearbudget.app.ui.entries.EntriesScreen
+import eu.clearbudget.app.ui.overview.CategoryEntriesScreen
+import eu.clearbudget.app.ui.overview.OverviewScreen
 import eu.clearbudget.app.ui.quick.QuickEntryScreen
 import eu.clearbudget.app.ui.settings.SettingsScreen
 import eu.clearbudget.app.ui.theme.clearColors
@@ -66,6 +69,12 @@ sealed interface Route {
 
     /** The list of Entries. */
     @Serializable data object Entries : Route
+
+    /** The sums of a month. */
+    @Serializable data object Overview : Route
+
+    /** The Entries of one category in the month that begins on [monthStart], an ISO date. */
+    @Serializable data class CategoryEntries(val categoryId: Long, val monthStart: String) : Route
 
     /** One Entry to change or delete. */
     @Serializable data class EditEntry(val id: Long) : Route
@@ -89,6 +98,7 @@ private class Tab(val route: Route, val label: Int, val icon: ImageVector)
 private val tabs = listOf(
     Tab(Route.Add, R.string.tab_add, Icons.Outlined.AddCircleOutline),
     Tab(Route.Entries, R.string.tab_entries, Icons.AutoMirrored.Outlined.List),
+    Tab(Route.Overview, R.string.tab_overview, Icons.Outlined.BarChart),
 )
 
 /** The whole app: screens, the bar at the bottom and one place for messages with "Undo". */
@@ -125,6 +135,20 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                     EntriesScreen(
                         onOpen = { id -> navController.from(entry) { openForm(Route.EditEntry(id)) } },
                         menu = menu,
+                    )
+                }
+                composable<Route.Overview> { entry ->
+                    OverviewScreen(
+                        onOpen = { id, month ->
+                            navController.from(entry) { navigate(Route.CategoryEntries(id, month.start.toString())) }
+                        },
+                        menu = menu,
+                    )
+                }
+                composable<Route.CategoryEntries> { entry ->
+                    CategoryEntriesScreen(
+                        onBack = { navController.from(entry) { popBackStack() } },
+                        onOpen = { id -> navController.from(entry) { openForm(Route.EditEntry(id)) } },
                     )
                 }
                 composable<Route.EditEntry> { entry -> EditEntryScreen(onBack = { navController.from(entry) { popBackStack() } }) }

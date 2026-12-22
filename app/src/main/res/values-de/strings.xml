@@ -12,6 +12,7 @@
     <!-- Main screens -->
     <string name="tab_add">Eintragen</string>
     <string name="tab_entries">Buchungen</string>
+    <string name="tab_overview">Übersicht</string>
 
     <!-- Quick entry -->
     <string name="spent_this_month">Diesen Monat %s ausgegeben</string>
@@ -91,6 +92,12 @@
     <string name="no_entries">Noch keine Buchungen</string>
     <string name="entry_deleted">Buchung gelöscht</string>
     <string name="edit_entry">Buchung ändern</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Voriger Monat</string>
+    <string name="next_month">Nächster Monat</string>
+    <string name="no_entries_in_month">Keine Buchungen in diesem Monat</string>
+    <string name="show_entries">Buchungen zeigen</string>
 
     <!-- Categories -->
     <string name="menu_categories">Kategorien</string>

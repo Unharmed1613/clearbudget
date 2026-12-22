@@ -13,6 +13,7 @@
     <!-- Main screens -->
     <string name="tab_add">Add</string>
     <string name="tab_entries">Entries</string>
+    <string name="tab_overview">Overview</string>
 
     <!-- Quick entry -->
     <string name="spent_this_month">%s spent this month</string>
@@ -92,6 +93,12 @@
     <string name="no_entries">No entries yet</string>
     <string name="entry_deleted">Entry deleted</string>
     <string name="edit_entry">Edit entry</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="no_entries_in_month">No entries in this month</string>
+    <string name="show_entries">Show entries</string>
 
     <!-- Categories -->
     <string name="menu_categories">Categories</string>

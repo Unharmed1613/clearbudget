@@ -1,6 +1,8 @@
 package eu.clearbudget.app.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -11,6 +13,9 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -29,6 +34,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.clearbudget.app.R
+import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.ui.theme.clearColors
 
 /** Back arrow for top bars; mirrors itself in right-to-left languages. */
@@ -60,6 +66,21 @@ fun ClearTopBar(
             actionIconContentColor = c.heading,
         ),
     )
+}
+
+/** Switches between Expenses and Income. */
+@Composable
+fun KindSwitch(kind: Kind, onKind: (Kind) -> Unit, modifier: Modifier = Modifier) {
+    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
+        Kind.entries.forEachIndexed { index, option ->
+            SegmentedButton(
+                selected = option == kind,
+                onClick = { onKind(option) },
+                shape = SegmentedButtonDefaults.itemShape(index, Kind.entries.size),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text(stringResource(if (option == Kind.EXPENSE) R.string.expenses else R.string.incomes)) }
+        }
+    }
 }
 
 /** Rounded top on the first and bottom on the last row of a group, so the rows read as one card. */

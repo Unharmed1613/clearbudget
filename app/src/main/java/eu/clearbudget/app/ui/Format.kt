@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.AmountInput
+import eu.clearbudget.app.core.BudgetMonth
 import eu.clearbudget.app.data.defaultCurrencyCode
 import java.math.BigDecimal
 import java.text.DecimalFormat
@@ -83,6 +84,9 @@ class DateFormats(locale: Locale) {
 
     fun full(date: LocalDate): String = medium.format(date)
 }
+
+/** "December 2026", named after the day [month] begins on. */
+fun monthName(month: BudgetMonth, locale: Locale): String = DateTimeFormatter.ofPattern("LLLL y", locale).format(month.start)
 
 @Composable
 fun currentLocale(): Locale = LocalConfiguration.current.locales[0]

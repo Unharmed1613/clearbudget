@@ -23,9 +23,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,6 +45,7 @@ import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.ui.BackButton
 import eu.clearbudget.app.ui.CategoryBadge
 import eu.clearbudget.app.ui.ClearTopBar
+import eu.clearbudget.app.ui.KindSwitch
 import eu.clearbudget.app.ui.categoryName
 import eu.clearbudget.app.ui.groupShape
 import eu.clearbudget.app.ui.theme.clearColors
@@ -68,16 +66,7 @@ fun CategoriesScreen(
         topBar = { ClearTopBar(stringResource(R.string.menu_categories), navigationIcon = { BackButton(onBack) }) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-                Kind.entries.forEachIndexed { index, option ->
-                    SegmentedButton(
-                        selected = option == kind,
-                        onClick = { kind = option },
-                        shape = SegmentedButtonDefaults.itemShape(index, Kind.entries.size),
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text(stringResource(if (option == Kind.EXPENSE) R.string.expenses else R.string.incomes)) }
-                }
-            }
+            KindSwitch(kind, { kind = it }, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             val shown = loaded?.filter { it.kind == kind } ?: return@Column
             LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp)) {
                 itemsIndexed(shown, key = { _, category -> category.id }) { index, category ->

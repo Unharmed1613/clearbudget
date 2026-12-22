@@ -168,7 +168,7 @@ fun EntryForm(
 
 /** The amount, or what is missing. The hint stands here so that it never pushes "Undo" away. */
 @Composable
-private fun AmountLine(amount: String, input: AmountInput, missing: Missing?, height: Dp = 56.dp) {
+internal fun AmountLine(amount: String, input: AmountInput, missing: Missing?, height: Dp = 56.dp) {
     val c = clearColors
     val hint = when (missing) {
         Missing.AMOUNT -> stringResource(R.string.enter_amount_first)
@@ -349,7 +349,7 @@ private fun CategoryTile(category: Category, marked: Boolean, spokenAmount: Stri
 }
 
 @Composable
-private fun SaveButton(onSave: () -> Unit) {
+internal fun SaveButton(onSave: () -> Unit) {
     Button(onClick = onSave, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 48.dp)) {
         Text(stringResource(R.string.save), style = MaterialTheme.typography.titleMedium)
     }

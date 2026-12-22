@@ -108,6 +108,19 @@
     <string name="move_entries_to">Move its entries to</string>
     <string name="last_category">At least one category must remain</string>
 
+    <!-- Budgets -->
+    <string name="menu_budgets">Budgets</string>
+    <string name="budget_left">%s left</string>
+    <string name="budget_over">%s over budget</string>
+    <string name="budget_left_of">%1$s of %2$s left</string>
+    <string name="budget_over_of">%1$s over the budget of %2$s</string>
+    <string name="total_budget">Total budget</string>
+    <string name="no_budget">No budget</string>
+    <string name="budget_title">Budget: %s</string>
+    <string name="delete_budget">Remove budget</string>
+    <string name="budgets_from_now">Budgets are optional and apply from this month on. Earlier months stay as they were.</string>
+    <string name="budgets_exceed_total">The category budgets add up to %1$s, more than the total budget.</string>
+
     <!-- Settings -->
     <string name="menu_settings">Settings</string>
     <string name="settings_saving">Saving an entry</string>

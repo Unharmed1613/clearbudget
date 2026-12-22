@@ -39,7 +39,9 @@ data class QuickEntryData(
     val categories: List<Category>,
     val chosenCurrency: String?,
     val saveWithButton: Boolean,
+    /** Expenses and Total budget of the same month; no budget is null. */
     val spent: Long,
+    val totalBudget: Long?,
 )
 
 /** What is missing before the input can be saved. */
@@ -63,9 +65,13 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
         repository.categories,
         settings.chosenCurrency,
         settings.saveWithButton,
-        today.flatMapLatest { repository.spentIn(budgetMonthOf(it, MONTH_START)) },
-        ::QuickEntryData,
-    ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+        today.flatMapLatest {
+            val month = budgetMonthOf(it, MONTH_START)
+            combine(repository.spentIn(month), repository.budgetsIn(month)) { spent, budgets -> spent to budgets.total }
+        },
+    ) { categories, currency, saveWithButton, (spent, totalBudget) ->
+        QuickEntryData(categories, currency, saveWithButton, spent, totalBudget)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun setToday(date: LocalDate) { today.value = date }
 

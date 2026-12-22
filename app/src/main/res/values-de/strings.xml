@@ -107,6 +107,19 @@
     <string name="move_entries_to">Buchungen verschieben nach</string>
     <string name="last_category">Eine Kategorie muss bleiben</string>
 
+    <!-- Budgets -->
+    <string name="menu_budgets">Budgets</string>
+    <string name="budget_left">Noch %s</string>
+    <string name="budget_over">%s über dem Budget</string>
+    <string name="budget_left_of">Noch %1$s von %2$s</string>
+    <string name="budget_over_of">%1$s über dem Budget von %2$s</string>
+    <string name="total_budget">Gesamtbudget</string>
+    <string name="no_budget">Kein Budget</string>
+    <string name="budget_title">Budget: %s</string>
+    <string name="delete_budget">Budget entfernen</string>
+    <string name="budgets_from_now">Budgets sind freiwillig und gelten ab diesem Monat. Frühere Monate bleiben, wie sie waren.</string>
+    <string name="budgets_exceed_total">Die Kategoriebudgets ergeben zusammen %1$s, mehr als das Gesamtbudget.</string>
+
     <!-- Settings -->
     <string name="menu_settings">Einstellungen</string>
     <string name="settings_saving">Buchung speichern</string>

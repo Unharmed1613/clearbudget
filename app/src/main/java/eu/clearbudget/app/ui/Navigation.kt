@@ -48,6 +48,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.ui.budgets.BudgetsScreen
+import eu.clearbudget.app.ui.budgets.EditBudgetScreen
 import eu.clearbudget.app.ui.categories.CategoriesScreen
 import eu.clearbudget.app.ui.categories.EditCategoryScreen
 import eu.clearbudget.app.ui.entries.EditEntryScreen
@@ -73,6 +75,12 @@ sealed interface Route {
     /** One category; [id] 0 adds a new one. No enum here: a minified build could not find it by name. */
     @Serializable data class EditCategory(val id: Long, val income: Boolean) : Route
 
+    /** The Total budget and the budgets of the categories. */
+    @Serializable data object Budgets : Route
+
+    /** One budget; [categoryId] 0 is the Total budget. */
+    @Serializable data class EditBudget(val categoryId: Long) : Route
+
     @Serializable data object Settings : Route
 }
 
@@ -92,6 +100,7 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
         MainMenu(
             listOf(
                 R.string.menu_categories to { navController.navigate(Route.Categories) { launchSingleTop = true } },
+                R.string.menu_budgets to { navController.navigate(Route.Budgets) { launchSingleTop = true } },
                 R.string.menu_settings to { navController.navigate(Route.Settings) { launchSingleTop = true } },
             ),
         )
@@ -130,6 +139,13 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                     val route = entry.toRoute<Route.EditCategory>()
                     EditCategoryScreen(route.id, if (route.income) Kind.INCOME else Kind.EXPENSE, onBack = { navController.from(entry) { popBackStack() } })
                 }
+                composable<Route.Budgets> { entry ->
+                    BudgetsScreen(
+                        onBack = { navController.from(entry) { popBackStack() } },
+                        onOpen = { id -> navController.from(entry) { openForm(Route.EditBudget(id)) } },
+                    )
+                }
+                composable<Route.EditBudget> { entry -> EditBudgetScreen(onBack = { navController.from(entry) { popBackStack() } }) }
                 composable<Route.Settings> { entry ->
                     SettingsScreen(onBack = { navController.from(entry) { popBackStack() } })
                 }

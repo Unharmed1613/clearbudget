@@ -21,6 +21,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import eu.clearbudget.app.R
 import eu.clearbudget.app.ui.EntryForm
 import eu.clearbudget.app.ui.EntryFormActions
+import eu.clearbudget.app.ui.budgetColor
+import eu.clearbudget.app.ui.budgetText
 import eu.clearbudget.app.ui.rememberMoneyFormat
 import eu.clearbudget.app.ui.rememberToday
 import eu.clearbudget.app.ui.theme.clearColors
@@ -67,9 +69,10 @@ fun QuickEntryScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    stringResource(R.string.spent_this_month, money.format(data.spent)),
+                    data.totalBudget?.let { budgetText(data.spent, it, money, full = false) }
+                        ?: stringResource(R.string.spent_this_month, money.format(data.spent)),
                     style = MaterialTheme.typography.titleMedium,
-                    color = clearColors.heading,
+                    color = data.totalBudget?.let { budgetColor(data.spent, it) } ?: clearColors.heading,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),

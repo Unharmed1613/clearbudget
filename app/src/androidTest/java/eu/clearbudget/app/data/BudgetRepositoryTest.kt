@@ -3,6 +3,7 @@ package eu.clearbudget.app.data
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import eu.clearbudget.app.core.Budgets
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import java.time.LocalDate
@@ -30,7 +31,11 @@ class BudgetRepositoryTest {
 
     @After fun close() = db.close()
 
-    private val december = budgetMonthOf(LocalDate.parse("2026-12-15"), 1)
+    private fun d(text: String) = LocalDate.parse(text)
+
+    private val november = budgetMonthOf(d("2026-11-15"), 1)
+    private val december = budgetMonthOf(d("2026-12-15"), 1)
+    private val january = budgetMonthOf(d("2027-01-15"), 1)
 
     private suspend fun categories(kind: Kind) = repository.categories.first().filter { it.kind == kind }
 
@@ -89,11 +94,11 @@ class BudgetRepositoryTest {
     @Test fun deleteThenRestoreKeepsEverything() = runBlocking {
         val id = repository.add(entry(category("groceries").id, 1250, createdAt = 77).copy(note = "Market", receiptFile = "a.jpg"))
         val before = repository.entry(id)
-        assertTrue(repository.hasEntries.first())
+        assertTrue(repository.hasAmounts.first())
         val deleted = repository.delete(id)
         assertEquals(before, deleted)
         assertNull(repository.entry(id))
-        assertFalse(repository.hasEntries.first())
+        assertFalse(repository.hasAmounts.first())
         repository.restore(deleted!!)
         assertEquals(before, repository.entry(id))
         assertEquals(77L, repository.entry(id)!!.createdAt)
@@ -181,4 +186,55 @@ class BudgetRepositoryTest {
         assertTrue(runCatching { repository.update(entry) }.isFailure)
         assertTrue(repository.entries.first().isEmpty())
     }
+
+    @Test fun changedBudgetLeavesEarlierMonths() = runBlocking {
+        repository.setBudget(null, 100_000, november)
+        repository.setBudget(null, 90_000, december)
+        repository.setBudget(null, 80_000, december)
+        assertEquals(100_000L, repository.budgetsIn(november).first().total)
+        assertEquals(80_000L, repository.budgetsIn(december).first().total)
+        assertEquals(80_000L, repository.budgetsIn(january).first().total)
+        repository.setBudget(null, null, december)
+        assertEquals(100_000L, repository.budgetsIn(november).first().total)
+        assertNull(repository.budgetsIn(december).first().total)
+        assertEquals(2, db.dao().budgets().size)
+    }
+
+    @Test fun totalAndCategoryBudgetsAreIndependent() = runBlocking {
+        val groceries = category("groceries").id
+        repository.setBudget(null, 100_000, december)
+        repository.setBudget(groceries, 25_000, december)
+        repository.setBudget(null, null, december)
+        assertEquals(Budgets(null, mapOf(groceries to 25_000L)), repository.budgetsIn(december).first())
+    }
+
+    @Test fun budgetNeedsAnAmountAndAnExpenseCategory() {
+        val (groceries, salary) = runBlocking { category("groceries").id to category("salary").id }
+        assertRefused { repository.setBudget(groceries, 0, december) }
+        assertRefused { repository.setBudget(salary, 100, december) }
+    }
+
+    @Test fun aBudgetAloneFixesTheCurrency() = runBlocking {
+        assertFalse(repository.hasAmounts.first())
+        repository.setBudget(null, 50_000, december)
+        assertTrue(repository.hasAmounts.first())
+        repository.setBudget(null, null, december)
+        assertFalse(repository.hasAmounts.first())
+    }
+
+    @Test fun sumsMatchTheEntriesOfTheMonth() = runBlocking {
+        val groceries = category("groceries").id
+        val salary = category("salary").id
+        repository.add(entry(groceries, 100, "2026-12-01"))
+        repository.add(entry(groceries, 20, "2026-12-31"))
+        repository.add(entry(groceries, 3, "2027-01-01"))
+        repository.add(entry(salary, 5000, "2026-12-10", Kind.INCOME))
+        val sums = repository.sumsIn(december).first()
+        assertEquals(setOf(CategorySum(groceries, Kind.EXPENSE, 120), CategorySum(salary, Kind.INCOME, 5000)), sums.toSet())
+        assertEquals(repository.spentIn(december).first(), sums.filter { it.kind == Kind.EXPENSE }.sumOf { it.amount })
+        assertEquals(listOf(20L, 100L), repository.entriesOf(groceries, december).first().map { it.amount })
+        assertEquals(DateRange(d("2026-12-01"), d("2027-01-01")), repository.entryDates.first())
+    }
+
+    @Test fun noDatesWithoutEntries() = runBlocking { assertNull(repository.entryDates.first()) }
 }

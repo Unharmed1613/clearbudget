@@ -24,7 +24,7 @@ data class SettingsData(
     val saveWithButton: Boolean,
     /** Null while the currency follows the region of the phone. */
     val chosenCurrency: String?,
-    /** With an Entry the currency is fixed (ADR 0001). */
+    /** With an Entry or a budget the currency is fixed (ADR 0001). */
     val currencyFixed: Boolean,
     val appearance: Appearance,
 )
@@ -35,7 +35,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     /** Null until read. */
     val data: StateFlow<SettingsData?> =
-        combine(settings.saveWithButton, settings.chosenCurrency, repository.hasEntries, settings.appearance, ::SettingsData)
+        combine(settings.saveWithButton, settings.chosenCurrency, repository.hasAmounts, settings.appearance, ::SettingsData)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _currencies = MutableStateFlow<List<CurrencyOption>>(emptyList())
@@ -46,12 +46,12 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun setAppearance(value: Appearance) { viewModelScope.launch { settings.setAppearance(value) } }
 
     /**
-     * Checks again that there is no Entry, whatever the screen showed. A pending "Undo" is dropped first:
+     * Checks again that no amount is stored, whatever the screen showed. A pending "Undo" is dropped first:
      * it would bring an amount back in the wrong currency (ADR 0001).
      */
     fun setCurrency(code: String) {
         Messages.clear()
-        viewModelScope.launch { if (!repository.hasEntries.first()) settings.setCurrency(code) }
+        viewModelScope.launch { if (!repository.hasAmounts.first()) settings.setCurrency(code) }
     }
 
     /** Prepares the list off the main thread; sorting some 200 names by language takes a moment. */

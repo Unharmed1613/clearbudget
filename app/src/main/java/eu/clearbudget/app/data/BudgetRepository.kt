@@ -1,8 +1,11 @@
 package eu.clearbudget.app.data
 
 import androidx.room.withTransaction
+import eu.clearbudget.app.core.BudgetChange
 import eu.clearbudget.app.core.BudgetMonth
+import eu.clearbudget.app.core.Budgets
 import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.core.budgetsIn as budgetsOf
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -31,6 +34,9 @@ data class Entry(
     val createdAt: Long,
 )
 
+/** Both days are included. */
+data class DateRange(val first: LocalDate, val last: LocalDate)
+
 /** Everything the UI reads and writes; entities stay inside `data`. */
 class BudgetRepository(private val db: BudgetDb) {
     private val dao = db.dao()
@@ -41,10 +47,40 @@ class BudgetRepository(private val db: BudgetDb) {
     /** Newest day first; within a day the last added first. */
     val entries: Flow<List<Entry>> = dao.observeEntries().map { list -> list.map { it.toDomain() } }
 
-    val hasEntries: Flow<Boolean> = dao.observeHasEntries().distinctUntilChanged()
+    /** True once an amount is stored, in an Entry or a budget; from then on the currency is fixed (ADR 0001). */
+    val hasAmounts: Flow<Boolean> = dao.observeHasAmounts().distinctUntilChanged()
+
+    /** The days of the oldest and the newest Entry, or null without Entries. */
+    val entryDates: Flow<DateRange?> = dao.observeEntryDates().distinctUntilChanged().map { dates ->
+        if (dates.oldest == null || dates.newest == null) null else DateRange(dates.oldest, dates.newest)
+    }
 
     /** Sum of the Expenses in [month]. */
     fun spentIn(month: BudgetMonth): Flow<Long> = dao.observeSpent(month.start, month.endExclusive).distinctUntilChanged()
+
+    /** Sums of the categories that have Entries in [month]. */
+    fun sumsIn(month: BudgetMonth): Flow<List<CategorySum>> = dao.observeSums(month.start, month.endExclusive).distinctUntilChanged()
+
+    /** The Entries of one category in [month], in the order of [entries]. */
+    fun entriesOf(categoryId: Long, month: BudgetMonth): Flow<List<Entry>> =
+        dao.observeEntriesOf(categoryId, month.start, month.endExclusive).map { list -> list.map { it.toDomain() } }
+
+    /** The budgets that apply in [month]. */
+    fun budgetsIn(month: BudgetMonth): Flow<Budgets> = dao.observeBudgets()
+        .map { list -> budgetsOf(month, list.map { BudgetChange(it.categoryId, it.amount, it.validFrom) }) }
+        .distinctUntilChanged()
+
+    /**
+     * Sets the budget of [categoryId] (null = Total budget) from [month] on; [amount] null removes it.
+     * Earlier months keep theirs.
+     */
+    suspend fun setBudget(categoryId: Long?, amount: Long?, month: BudgetMonth) = db.withTransaction {
+        require(amount == null || amount > 0) { "A budget must be more than 0, was $amount" }
+        if (categoryId != null) require(dao.category(categoryId)?.kind == Kind.EXPENSE) { "Only Expense categories have a budget" }
+        dao.deleteBudgetsFrom(categoryId, month.start)
+        dao.insertBudget(BudgetEntity(categoryId = categoryId, amount = amount, validFrom = month.start))
+        Unit
+    }
 
     suspend fun entry(id: Long): Entry? = dao.entry(id)?.toDomain()
 

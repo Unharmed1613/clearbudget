@@ -114,7 +114,7 @@
     <string name="save_on_tap">At once when tapping a category</string>
     <string name="save_with_button">Choose a category, then tap Save</string>
     <string name="settings_currency">Currency</string>
-    <string name="currency_fixed">Fixed since your first entry</string>
+    <string name="currency_fixed">Fixed because amounts are stored</string>
     <string name="search_currency">Search currency</string>
     <string name="settings_appearance">Appearance</string>
     <string name="appearance_system">Same as the phone</string>

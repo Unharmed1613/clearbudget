@@ -115,6 +115,12 @@ data class BudgetEntity(
     val validFrom: LocalDate,
 )
 
+/** Sum of the Entries of one category. */
+data class CategorySum(val categoryId: Long, val kind: Kind, val amount: Long)
+
+/** The days of the oldest and the newest Entry; both null without Entries. */
+data class EntryDates(val oldest: LocalDate?, val newest: LocalDate?)
+
 class Converters {
     @TypeConverter fun dateToString(date: LocalDate?): String? = date?.toString()
     @TypeConverter fun stringToDate(text: String?): LocalDate? = text?.let(LocalDate::parse)
@@ -134,7 +140,13 @@ interface BudgetDao {
     @Query("DELETE FROM category WHERE id = :id") suspend fun deleteCategory(id: Long)
 
     @Query("SELECT * FROM entry ORDER BY date DESC, createdAt DESC, id DESC") fun observeEntries(): Flow<List<EntryEntity>>
-    @Query("SELECT EXISTS(SELECT 1 FROM entry)") fun observeHasEntries(): Flow<Boolean>
+    @Query("SELECT * FROM entry WHERE categoryId = :categoryId AND date >= :from AND date < :until ORDER BY date DESC, createdAt DESC, id DESC")
+    fun observeEntriesOf(categoryId: Long, from: LocalDate, until: LocalDate): Flow<List<EntryEntity>>
+    @Query("SELECT MIN(date) AS oldest, MAX(date) AS newest FROM entry") fun observeEntryDates(): Flow<EntryDates>
+    @Query("SELECT EXISTS(SELECT 1 FROM entry) OR EXISTS(SELECT 1 FROM budget WHERE amount IS NOT NULL)")
+    fun observeHasAmounts(): Flow<Boolean>
+    @Query("SELECT categoryId, kind, SUM(amount) AS amount FROM entry WHERE date >= :from AND date < :until GROUP BY categoryId, kind")
+    fun observeSums(from: LocalDate, until: LocalDate): Flow<List<CategorySum>>
     @Query("SELECT COALESCE(SUM(amount), 0) FROM entry WHERE kind = 'EXPENSE' AND date >= :from AND date < :until")
     fun observeSpent(from: LocalDate, until: LocalDate): Flow<Long>
     @Query("SELECT * FROM entry WHERE id = :id") suspend fun entry(id: Long): EntryEntity?
@@ -148,6 +160,10 @@ interface BudgetDao {
     @Insert suspend fun insertDue(due: DueEntity): Long
     @Insert suspend fun insertBudget(budget: BudgetEntity): Long
     @Query("SELECT * FROM budget") suspend fun budgets(): List<BudgetEntity>
+    @Query("SELECT * FROM budget") fun observeBudgets(): Flow<List<BudgetEntity>>
+    /** IS instead of =, because the Total budget has no category and "= NULL" never matches. */
+    @Query("DELETE FROM budget WHERE categoryId IS :categoryId AND validFrom >= :from")
+    suspend fun deleteBudgetsFrom(categoryId: Long?, from: LocalDate)
 
     @Query(
         "SELECT (SELECT COUNT(*) FROM entry WHERE categoryId = :id) + " +

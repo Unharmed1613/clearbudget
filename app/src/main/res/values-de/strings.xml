@@ -113,7 +113,7 @@
     <string name="save_on_tap">Sofort beim Antippen der Kategorie</string>
     <string name="save_with_button">Kategorie wählen, dann Speichern tippen</string>
     <string name="settings_currency">Währung</string>
-    <string name="currency_fixed">Fest seit der ersten Buchung</string>
+    <string name="currency_fixed">Fest, seit Beträge gespeichert sind</string>
     <string name="search_currency">Währung suchen</string>
     <string name="settings_appearance">Darstellung</string>
     <string name="appearance_system">Wie das Handy</string>

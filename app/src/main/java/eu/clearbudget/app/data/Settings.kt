@@ -1,0 +1,65 @@
+package eu.clearbudget.app.data
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import java.util.Currency
+import java.util.Locale
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+
+/** A damaged settings file is replaced by the defaults instead of breaking every read. */
+private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
+
+/** ISO 4217 code of the currency used in the region of [locale], or "EUR" if there is none. */
+fun defaultCurrencyCode(locale: Locale = Locale.getDefault()): String =
+    runCatching { Currency.getInstance(locale)?.currencyCode }.getOrNull() ?: "EUR"
+
+enum class Appearance { SYSTEM, LIGHT, DARK }
+
+/** App settings in DataStore. */
+class Settings(private val store: DataStore<Preferences>) {
+    constructor(context: Context) : this(context.applicationContext.settingsStore)
+
+    /** The stored currency, or null while it still follows the phone's region. */
+    val chosenCurrency: Flow<String?> = read { it[CURRENCY] }
+
+    /** True: tapping a Category only marks it and a button saves. */
+    val saveWithButton: Flow<Boolean> = read { it[SAVE_WITH_BUTTON] ?: false }
+
+    val appearance: Flow<Appearance> = read { prefs ->
+        Appearance.entries.firstOrNull { it.name == prefs[APPEARANCE] } ?: Appearance.SYSTEM
+    }
+
+    /**
+     * Fixes the currency for good before the first Entry is saved, so that a new language or region
+     * never changes the meaning of stored amounts (ADR 0001). Does nothing if one is stored.
+     */
+    suspend fun pinCurrency(code: String) {
+        store.edit { if (it[CURRENCY] == null) it[CURRENCY] = code }
+    }
+
+    suspend fun setCurrency(code: String) { store.edit { it[CURRENCY] = code } }
+
+    suspend fun setSaveWithButton(on: Boolean) { store.edit { it[SAVE_WITH_BUTTON] = on } }
+
+    suspend fun setAppearance(value: Appearance) { store.edit { it[APPEARANCE] = value.name } }
+
+    private fun <T> read(value: (Preferences) -> T): Flow<T> = store.data.map { value(it) }.distinctUntilChanged()
+
+    private companion object {
+        val CURRENCY = stringPreferencesKey("currency")
+        val SAVE_WITH_BUTTON = booleanPreferencesKey("save_with_button")
+        val APPEARANCE = stringPreferencesKey("appearance")
+    }
+}

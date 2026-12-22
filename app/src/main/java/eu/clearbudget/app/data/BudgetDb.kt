@@ -1,0 +1,217 @@
+package eu.clearbudget.app.data
+
+import android.content.Context
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.Insert
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import androidx.room.TypeConverter
+import androidx.room.TypeConverters
+import androidx.room.Update
+import androidx.sqlite.db.SupportSQLiteDatabase
+import eu.clearbudget.app.core.Kind
+import java.time.LocalDate
+import kotlinx.coroutines.flow.Flow
+
+/** The one Account until several exist (ADR 0005). */
+const val DEFAULT_ACCOUNT_ID = 1L
+
+/** How often a Recurring entry is due. */
+enum class Interval { WEEKLY, MONTHLY, QUARTERLY, HALF_YEARLY, YEARLY }
+
+@Entity(tableName = "account")
+data class AccountEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String?)
+
+/** A category of the starter set has a [key] and no [name] until it is renamed. */
+@Entity(tableName = "category")
+data class CategoryEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val kind: Kind,
+    val key: String?,
+    val name: String?,
+    val color: String,
+    val symbol: String,
+    val position: Int,
+)
+
+/** [amount] is in the smallest unit of the currency and never negative (ADR 0001). */
+@Entity(
+    tableName = "entry",
+    foreignKeys = [
+        ForeignKey(AccountEntity::class, ["id"], ["accountId"]),
+        ForeignKey(CategoryEntity::class, ["id"], ["categoryId"]),
+    ],
+    indices = [Index("accountId"), Index("categoryId"), Index("date")],
+)
+data class EntryEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val accountId: Long = DEFAULT_ACCOUNT_ID,
+    val kind: Kind,
+    val amount: Long,
+    val categoryId: Long,
+    val date: LocalDate,
+    val note: String?,
+    val receiptFile: String?,
+    val createdAt: Long,
+)
+
+@Entity(
+    tableName = "recurring",
+    foreignKeys = [
+        ForeignKey(AccountEntity::class, ["id"], ["accountId"]),
+        ForeignKey(CategoryEntity::class, ["id"], ["categoryId"]),
+    ],
+    indices = [Index("accountId"), Index("categoryId")],
+)
+data class RecurringEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val accountId: Long = DEFAULT_ACCOUNT_ID,
+    val name: String,
+    val kind: Kind,
+    val amount: Long,
+    val categoryId: Long,
+    val interval: Interval,
+    val anchor: LocalDate,
+    val generatedThrough: LocalDate?,
+)
+
+@Entity(
+    tableName = "due",
+    foreignKeys = [
+        ForeignKey(RecurringEntity::class, ["id"], ["recurringId"], onDelete = ForeignKey.CASCADE),
+        ForeignKey(AccountEntity::class, ["id"], ["accountId"]),
+        ForeignKey(CategoryEntity::class, ["id"], ["categoryId"]),
+    ],
+    indices = [Index("recurringId", "date", unique = true), Index("accountId"), Index("categoryId")],
+)
+data class DueEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val recurringId: Long?,
+    val accountId: Long = DEFAULT_ACCOUNT_ID,
+    val date: LocalDate,
+    val name: String,
+    val kind: Kind,
+    val amount: Long,
+    val categoryId: Long,
+)
+
+/** [categoryId] null = Total budget; [amount] null = no budget from [validFrom] on. */
+@Entity(
+    tableName = "budget",
+    foreignKeys = [ForeignKey(CategoryEntity::class, ["id"], ["categoryId"])],
+    indices = [Index("categoryId")],
+)
+data class BudgetEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val categoryId: Long?,
+    val amount: Long?,
+    val validFrom: LocalDate,
+)
+
+class Converters {
+    @TypeConverter fun dateToString(date: LocalDate?): String? = date?.toString()
+    @TypeConverter fun stringToDate(text: String?): LocalDate? = text?.let(LocalDate::parse)
+}
+
+@Dao
+interface BudgetDao {
+    @Query("SELECT * FROM category ORDER BY CASE kind WHEN 'EXPENSE' THEN 0 ELSE 1 END, position, id")
+    fun observeCategories(): Flow<List<CategoryEntity>>
+    @Query("SELECT * FROM category WHERE id = :id") suspend fun category(id: Long): CategoryEntity?
+    @Query("SELECT COUNT(*) FROM category WHERE kind = :kind") suspend fun categoryCount(kind: Kind): Int
+    @Query("SELECT COALESCE(MAX(position) + 1, 0) FROM category WHERE kind = :kind") suspend fun nextPosition(kind: Kind): Int
+    @Insert suspend fun insertCategory(category: CategoryEntity): Long
+    @Update suspend fun updateCategory(category: CategoryEntity)
+    @Query("UPDATE category SET position = :position WHERE id = :id AND kind = :kind")
+    suspend fun setPosition(kind: Kind, id: Long, position: Int)
+    @Query("DELETE FROM category WHERE id = :id") suspend fun deleteCategory(id: Long)
+
+    @Query("SELECT * FROM entry ORDER BY date DESC, createdAt DESC, id DESC") fun observeEntries(): Flow<List<EntryEntity>>
+    @Query("SELECT EXISTS(SELECT 1 FROM entry)") fun observeHasEntries(): Flow<Boolean>
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM entry WHERE kind = 'EXPENSE' AND date >= :from AND date < :until")
+    fun observeSpent(from: LocalDate, until: LocalDate): Flow<Long>
+    @Query("SELECT * FROM entry WHERE id = :id") suspend fun entry(id: Long): EntryEntity?
+    @Insert suspend fun insertEntry(entry: EntryEntity): Long
+    @Insert suspend fun insertEntries(entries: List<EntryEntity>)
+    @Update suspend fun updateEntry(entry: EntryEntity)
+    @Query("DELETE FROM entry WHERE id = :id") suspend fun deleteEntry(id: Long)
+
+    @Insert suspend fun insertRecurring(recurring: RecurringEntity): Long
+    @Insert suspend fun insertDue(due: DueEntity): Long
+    @Insert suspend fun insertBudget(budget: BudgetEntity): Long
+    @Query("SELECT * FROM budget") suspend fun budgets(): List<BudgetEntity>
+
+    @Query(
+        "SELECT (SELECT COUNT(*) FROM entry WHERE categoryId = :id) + " +
+            "(SELECT COUNT(*) FROM recurring WHERE categoryId = :id) + " +
+            "(SELECT COUNT(*) FROM due WHERE categoryId = :id)",
+    )
+    suspend fun usageOf(id: Long): Int
+    @Query("UPDATE entry SET categoryId = :to WHERE categoryId = :from") suspend fun moveEntries(from: Long, to: Long)
+    @Query("UPDATE recurring SET categoryId = :to WHERE categoryId = :from") suspend fun moveRecurring(from: Long, to: Long)
+    @Query("UPDATE due SET categoryId = :to WHERE categoryId = :from") suspend fun moveDue(from: Long, to: Long)
+    @Query("DELETE FROM budget WHERE categoryId = :id") suspend fun deleteBudgetsOf(id: Long)
+}
+
+@Database(
+    entities = [
+        AccountEntity::class, CategoryEntity::class, EntryEntity::class,
+        RecurringEntity::class, DueEntity::class, BudgetEntity::class,
+    ],
+    version = 1,
+    exportSchema = true,
+)
+@TypeConverters(Converters::class)
+abstract class BudgetDb : RoomDatabase() {
+    abstract fun dao(): BudgetDao
+
+    /** Fills a new database with the one Account and the starter categories. */
+    object StarterSet : Callback() {
+        private val expense = listOf(
+            Triple("groceries", "green", "basket"),
+            Triple("eating_out", "orange", "cutlery"),
+            Triple("housing", "blue", "home"),
+            Triple("transport", "teal", "bus"),
+            Triple("shopping", "violet", "bag"),
+            Triple("leisure", "pink", "ticket"),
+            Triple("health", "red", "heart"),
+            Triple("insurance", "indigo", "umbrella"),
+            Triple("subscriptions", "ochre", "cycle"),
+            Triple("expense_other", "grey", "dots"),
+        )
+        private val income = listOf(
+            Triple("salary", "green", "banknote"),
+            Triple("gift", "pink", "gift"),
+            Triple("income_other", "grey", "dots"),
+        )
+
+        override fun onCreate(db: SupportSQLiteDatabase) {
+            db.execSQL("INSERT INTO account (id, name) VALUES (?, NULL)", arrayOf<Any>(DEFAULT_ACCOUNT_ID))
+            for ((kind, set) in listOf(Kind.EXPENSE to expense, Kind.INCOME to income)) {
+                set.forEachIndexed { position, (key, color, symbol) ->
+                    db.execSQL(
+                        "INSERT INTO category (kind, `key`, color, symbol, position) VALUES (?, ?, ?, ?, ?)",
+                        arrayOf<Any>(kind.name, key, color, symbol, position),
+                    )
+                }
+            }
+        }
+    }
+
+    companion object {
+        @Volatile private var instance: BudgetDb? = null
+
+        /** The one database of the process, so Room flows see every write. */
+        fun shared(context: Context): BudgetDb =
+            instance ?: synchronized(this) { instance ?: create(context, "budget.db").also { instance = it } }
+
+        fun create(context: Context, name: String): BudgetDb =
+            Room.databaseBuilder(context.applicationContext, BudgetDb::class.java, name).addCallback(StarterSet).build()
+    }
+}

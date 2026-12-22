@@ -1,0 +1,145 @@
+package eu.clearbudget.app.ui
+
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.FontScale
+import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.Locales
+import androidx.compose.ui.test.WindowInsets
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.then
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.WindowInsetsCompat
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import eu.clearbudget.app.data.Entry
+import java.time.LocalDate
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Checks the layout on other phones and saves pictures to files/screens for a look by eye. */
+@RunWith(AndroidJUnit4::class)
+class ScreensTest : AppTest() {
+    /** A screen of [width] x [height] dp with bars of 24 dp each, scaled into the real one. */
+    private fun phone(width: Int, height: Int): DeviceConfigurationOverride {
+        val metrics = InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics
+        val bar = (24 * minOf(metrics.widthPixels / width.toFloat(), metrics.heightPixels / height.toFloat())).toInt()
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, bar, 0, 0))
+            .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, bar))
+            .build()
+        return DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, height.dp)) then DeviceConfigurationOverride.WindowInsets(insets)
+    }
+
+    @Before fun someEntries() = runBlocking {
+        val categories = repository.categories.first().associateBy { it.key }
+        val today = LocalDate.now()
+        suspend fun add(key: String, amount: Long, daysAgo: Long, note: String? = null) {
+            val category = categories.getValue(key)
+            repository.add(Entry(kind = category.kind, amount = amount, categoryId = category.id, date = today.minusDays(daysAgo), note = note, createdAt = amount))
+        }
+        add("groceries", 1250, 0, "Wochenmarkt")
+        add("transport", 2590, 0)
+        add("housing", 42000, 1, "Miete Dezember, Überweisung an die Hausverwaltung mit einem langen Zusatz")
+        add("salary", 285000, 1)
+        add("eating_out", 1890, 40)
+    }
+
+    private fun bounds(label: String): Rect =
+        rule.onAllNodes(hasText(label) or hasContentDescription(label)).fetchSemanticsNodes().first().boundsInRoot
+
+    /** How high a text is really drawn, measured in the picture: layout values ignore what is cut off. */
+    private fun drawnHeightDp(text: String): Float {
+        val image = rule.onNode(hasText(text), useUnmergedTree = true).captureToImage().toPixelMap()
+        val rows = (0 until image.height).filter { y -> (0 until image.width).any { x -> image[x, y] != image[0, 0] } }
+        return with(rule.density) { (rows.last() - rows.first() + 1).toDp().value }
+    }
+
+    /** The second row of categories ends above the number pad. */
+    private fun assertTwoRowsVisible() {
+        val secondRow = bounds("Freizeit")
+        assertTrue("$secondRow is cut off", secondRow.bottom <= bounds("1").top && secondRow.height > 0)
+        val first = bounds("Lebensmittel")
+        assertTrue("Second row is cut: $secondRow, first: $first", secondRow.height >= first.height - 1)
+    }
+
+    private fun allScreens(name: String) {
+        screenshot("$name-add")
+        tap("Buchungen")
+        waitFor("Wochenmarkt")
+        screenshot("$name-entries")
+        tap("Wochenmarkt")
+        waitFor("Buchung ändern")
+        screenshot("$name-edit")
+        tap("Zurück")
+        openMenu("Kategorien")
+        waitFor("Wohnen")
+        screenshot("$name-categories")
+        tap("Wohnen")
+        waitFor("Farbe")
+        screenshot("$name-category")
+        tap("Zurück")
+        waitFor("Lebensmittel nach unten")
+        tap("Zurück")
+        openMenu("Einstellungen")
+        waitFor("Darstellung")
+        screenshot("$name-settings")
+    }
+
+    @Test fun germanDark() { show(dark = true, override = germanPhone); allScreens("dark") }
+
+    @Test fun germanLight() { show(dark = false, override = germanPhone); allScreens("light") }
+
+    @Test fun english() {
+        show(dark = false, override = DeviceConfigurationOverride.Locales(LocaleList("en-US")))
+        waitFor("Groceries")
+        screenshot("en-add")
+        tap("Entries")
+        waitFor("Today")
+        screenshot("en-entries")
+    }
+
+    @Test fun smallPhoneShowsTwoRowsOfCategories() {
+        show(override = germanPhone then phone(360, 640))
+        assertTwoRowsVisible()
+        allScreens("small")
+    }
+
+    @Test fun doubleFontSize() {
+        show(override = germanPhone then DeviceConfigurationOverride.FontScale(2f))
+        val amount = drawnHeightDp("0\u00a0€")
+        assertTrue("The amount is only $amount dp", amount >= 24)
+        allScreens("font2")
+    }
+
+    @Test fun landscape() {
+        show(override = germanPhone then phone(800, 360))
+        assertTrue(bounds("Lebensmittel").right <= bounds("1").left)
+        screenshot("land-add")
+        tap("Buchungen")
+        tap("Wochenmarkt")
+        waitFor("Buchung ändern")
+        screenshot("land-edit")
+    }
+
+    @Test fun rightToLeftKeepsTheNumberPad() {
+        val arabic = DeviceConfigurationOverride.Locales(LocaleList("ar-EG"))
+        show(override = arabic, firstKey = "\u0661")
+        assertTrue("1 stands left of 3", bounds("\u0661").left < bounds("\u0663").left)
+        assertTrue("Categories run from right to left", bounds("Groceries").left > bounds("Housing").left)
+        screenshot("rtl-add")
+        tap("Entries")
+        waitFor("Wochenmarkt")
+        screenshot("rtl-entries")
+    }
+}

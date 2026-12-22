@@ -1,0 +1,126 @@
+package eu.clearbudget.app.ui
+
+import android.graphics.Bitmap
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.Locales
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.room.Room
+import androidx.test.platform.app.InstrumentationRegistry
+import eu.clearbudget.app.MainActivity
+import eu.clearbudget.app.data.Appearance
+import eu.clearbudget.app.data.BudgetDb
+import eu.clearbudget.app.data.BudgetRepository
+import eu.clearbudget.app.data.Settings
+import eu.clearbudget.app.ui.theme.ClearBudgetTheme
+import java.io.File
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
+
+/** The app in German, whatever the phone is set to. */
+val germanPhone = DeviceConfigurationOverride.Locales(LocaleList("de-DE"))
+
+/** Runs the real app on a database in memory, in German and with the euro. */
+abstract class AppTest {
+    private val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private lateinit var db: BudgetDb
+    protected val repository get() = BudgetRepository(db)
+    protected val settings = Settings(context)
+
+    private val database = object : ExternalResource() {
+        override fun before() {
+            db = Room.inMemoryDatabaseBuilder(context, BudgetDb::class.java).addCallback(BudgetDb.StarterSet).build()
+            BudgetDb.instance = db
+            Messages.clear()
+            runBlocking {
+                settings.setCurrency("EUR")
+                settings.setSaveWithButton(false)
+                settings.setAppearance(Appearance.SYSTEM)
+            }
+        }
+
+        override fun after() {
+            BudgetDb.instance = null
+            db.close()
+        }
+    }
+
+    protected val rule = createAndroidComposeRule<MainActivity>()
+
+    @get:Rule val chain: RuleChain = RuleChain.outerRule(database).around(rule)
+
+    /** Shows the app under [override], without touching any setting of the phone. */
+    protected fun show(dark: Boolean = true, override: DeviceConfigurationOverride? = null, firstKey: String = "1") {
+        rule.activity.runOnUiThread {
+            rule.activity.setContent {
+                val content: @Composable () -> Unit = { ClearBudgetTheme(dark) { ClearBudgetApp() } }
+                if (override == null) content() else DeviceConfigurationOverride(override, content)
+            }
+        }
+        waitFor(firstKey)
+    }
+
+    protected fun waitFor(label: String) = rule.waitUntil("\"$label\" is shown", 5_000) { isShown(label) }
+
+    protected fun waitGone(label: String) = rule.waitUntil("\"$label\" is gone", 5_000) { !isShown(label) }
+
+    protected fun isShown(label: String): Boolean =
+        rule.onAllNodes(hasText(label) or hasContentDescription(label)).fetchSemanticsNodes().isNotEmpty()
+
+    /** Taps what says [label]; of several the first, for example a row before the same name further down. */
+    protected fun tap(label: String) {
+        waitFor(label)
+        rule.onAllNodes((hasText(label) or hasContentDescription(label)) and hasClickAction())
+            .onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+    }
+
+    /** Taps the last of several things that say [label], for example the button of a dialog. */
+    protected fun tapLast(label: String) {
+        rule.onAllNodes((hasText(label) or hasContentDescription(label)) and hasClickAction())
+            .onLast().performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+    }
+
+    protected fun openMenu(item: String) {
+        tap("Weitere Optionen")
+        tap(item)
+    }
+
+    protected fun enterText(text: String) {
+        rule.onNode(hasSetTextAction()).performTextInput(text)
+        rule.waitForIdle()
+    }
+
+    /** Types an amount on the number pad; ',' is the decimal key. */
+    protected fun type(amount: String) = amount.forEach { tap(if (it == ',') "Komma" else it.toString()) }
+
+    /** Saves [amount] by tapping [category], exactly as the tile says it. */
+    protected fun add(amount: String, category: String) {
+        type(amount)
+        tap("$amount\u00a0€ als $category speichern")
+    }
+
+    protected fun screenshot(name: String) {
+        rule.waitForIdle()
+        val dir = File(context.filesDir, "screens").apply { mkdirs() }
+        val image = rule.onRoot().captureToImage().asAndroidBitmap()
+        File(dir, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+}

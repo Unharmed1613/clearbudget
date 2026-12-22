@@ -3,6 +3,9 @@ package eu.clearbudget.app.core
 import java.time.LocalDate
 import java.time.YearMonth
 
+/** Day of the month a Budget month starts on; always the 1st in version 1.0 (ADR 0005). */
+const val MONTH_START = 1
+
 /** The period that budgets and overviews are computed over. */
 data class BudgetMonth(val start: LocalDate, val endExclusive: LocalDate)
 
@@ -17,3 +20,7 @@ fun budgetMonthOf(date: LocalDate, monthStart: Int): BudgetMonth {
     val first = if (date < startIn(month)) month.minusMonths(1) else month
     return BudgetMonth(startIn(first), startIn(first.plusMonths(1)))
 }
+
+fun BudgetMonth.next(monthStart: Int): BudgetMonth = budgetMonthOf(endExclusive, monthStart)
+
+fun BudgetMonth.previous(monthStart: Int): BudgetMonth = budgetMonthOf(start.minusDays(1), monthStart)

@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.AmountInput
 import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.core.MONTH_START
 import eu.clearbudget.app.core.PadKey
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.BudgetDb
@@ -32,9 +33,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-/** Day of the month a Budget month starts on; always the 1st in version 1.0 (ADR 0005). */
-const val MONTH_START = 1
 
 /** What the screen shows besides the input; null in the view model until everything is read. */
 data class QuickEntryData(

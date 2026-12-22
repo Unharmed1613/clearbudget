@@ -45,7 +45,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import eu.clearbudget.app.R
+import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.ui.categories.CategoriesScreen
+import eu.clearbudget.app.ui.categories.EditCategoryScreen
 import eu.clearbudget.app.ui.entries.EditEntryScreen
 import eu.clearbudget.app.ui.entries.EntriesScreen
 import eu.clearbudget.app.ui.quick.QuickEntryScreen
@@ -62,6 +66,11 @@ sealed interface Route {
 
     /** One Entry to change or delete. */
     @Serializable data class EditEntry(val id: Long) : Route
+
+    @Serializable data object Categories : Route
+
+    /** One category; [id] 0 adds a new one. No enum here: a minified build could not find it by name. */
+    @Serializable data class EditCategory(val id: Long, val income: Boolean) : Route
 }
 
 private class Tab(val route: Route, val label: Int, val icon: ImageVector)
@@ -76,6 +85,13 @@ private val tabs = listOf(
 fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = tabs.firstOrNull { tab -> backStackEntry?.destination?.hasRoute(tab.route::class) == true }
+    val menu: @Composable () -> Unit = {
+        MainMenu(
+            listOf(
+                R.string.menu_categories to { navController.navigate(Route.Categories) { launchSingleTop = true } },
+            ),
+        )
+    }
     val sides = WindowInsets.systemBars.union(WindowInsets.displayCutout)
     Column(Modifier.fillMaxSize().background(clearColors.page)) {
         Box(
@@ -90,15 +106,26 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                 exitTransition = { fadeOut(tween(100)) },
             ) {
                 composable<Route.Add> {
-                    QuickEntryScreen(menu = {}, modifier = Modifier.windowInsetsPadding(sides))
+                    QuickEntryScreen(menu = menu, modifier = Modifier.windowInsetsPadding(sides))
                 }
                 composable<Route.Entries> { entry ->
                     EntriesScreen(
                         onOpen = { id -> navController.from(entry) { navigate(Route.EditEntry(id)) } },
-                        menu = {},
+                        menu = menu,
                     )
                 }
                 composable<Route.EditEntry> { entry -> EditEntryScreen(onBack = { navController.from(entry) { popBackStack() } }) }
+                composable<Route.Categories> { entry ->
+                    CategoriesScreen(
+                        onBack = { navController.from(entry) { popBackStack() } },
+                        onOpen = { navController.from(entry) { navigate(Route.EditCategory(it.id, it.kind == Kind.INCOME)) } },
+                        onNew = { navController.from(entry) { navigate(Route.EditCategory(0, it == Kind.INCOME)) } },
+                    )
+                }
+                composable<Route.EditCategory> { entry ->
+                    val route = entry.toRoute<Route.EditCategory>()
+                    EditCategoryScreen(route.id, if (route.income) Kind.INCOME else Kind.EXPENSE, onBack = { navController.from(entry) { popBackStack() } })
+                }
             }
             // On top while typing, so that "Undo" never covers the number pad.
             val onTop = current?.route == Route.Add

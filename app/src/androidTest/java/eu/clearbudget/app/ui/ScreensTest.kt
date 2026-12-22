@@ -2,6 +2,7 @@ package eu.clearbudget.app.ui
 
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
@@ -10,7 +11,9 @@ import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.then
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -23,6 +26,7 @@ import eu.clearbudget.app.data.Entry
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -174,6 +178,27 @@ class ScreensTest : AppTest() {
         val amount = drawnHeightDp("0\u00a0€")
         assertTrue("The amount is only $amount dp", amount >= 24)
         allScreens("font2")
+    }
+
+    /** A name that does not fit beside its amount stands above it and is not broken within a word. */
+    @Test fun doubleFontSizeBreaksNoNameInBudgetsAndOverview() {
+        runBlocking {
+            val insurance = repository.categories.first().first { it.key == "insurance" }
+            repository.add(Entry(kind = insurance.kind, amount = 123_456, categoryId = insurance.id, date = LocalDate.now(), createdAt = 1))
+        }
+        show(override = germanPhone then DeviceConfigurationOverride.FontScale(2f))
+        tap("Übersicht")
+        waitFor("Voriger Monat")
+        assertOneLine("Versicherung")
+        openMenu("Budgets")
+        waitFor("Gesamtbudget")
+        assertOneLine("Gesundheit")
+    }
+
+    private fun assertOneLine(text: String) {
+        val layouts = mutableListOf<TextLayoutResult>()
+        rule.onNode(hasText(text), useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertEquals("Lines of $text", 1, layouts.single().lineCount)
     }
 
     @Test fun landscape() {

@@ -25,7 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -35,12 +34,12 @@ import eu.clearbudget.app.ui.BackButton
 import eu.clearbudget.app.ui.CategoryBadge
 import eu.clearbudget.app.ui.ClearTopBar
 import eu.clearbudget.app.ui.MoneyFormat
+import eu.clearbudget.app.ui.NameAndAmount
 import eu.clearbudget.app.ui.categoryName
 import eu.clearbudget.app.ui.groupShape
 import eu.clearbudget.app.ui.rememberMoneyFormat
 import eu.clearbudget.app.ui.rememberToday
 import eu.clearbudget.app.ui.theme.clearColors
-import eu.clearbudget.app.ui.theme.tabular
 
 /** The Total budget and the budget of every Expense category. [onOpen] gets the category id, 0 for the Total budget. */
 @Composable
@@ -106,14 +105,9 @@ private fun BudgetRow(name: String, category: Category?, budget: Long?, money: M
             CategoryBadge(category.color, category.symbol, 36.dp)
             Spacer(Modifier.width(12.dp))
         }
-        Text(
-            name, style = MaterialTheme.typography.bodyLarge, color = c.heading,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.width(12.dp))
-        Text(
-            budget?.let(money::format) ?: stringResource(R.string.no_budget),
-            style = MaterialTheme.typography.bodyLarge.tabular(), color = if (budget == null) c.body else c.heading, maxLines = 1,
+        NameAndAmount(
+            name, budget?.let(money::format) ?: stringResource(R.string.no_budget), Modifier.weight(1f),
+            amountColor = if (budget == null) c.body else c.heading,
         )
     }
 }

@@ -1,8 +1,11 @@
 package eu.clearbudget.app.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -13,6 +16,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -25,6 +29,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -36,6 +41,19 @@ import androidx.compose.ui.unit.dp
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.ui.theme.clearColors
+import eu.clearbudget.app.ui.theme.tabular
+
+/** Name and amount at both ends of a line; with a large system font the amount moves below the name instead of breaking it. */
+@Composable
+fun NameAndAmount(name: String, amount: String, modifier: Modifier = Modifier, amountColor: Color = clearColors.heading) {
+    FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(
+            name, style = MaterialTheme.typography.bodyLarge, color = clearColors.heading,
+            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 12.dp),
+        )
+        Text(amount, style = MaterialTheme.typography.bodyLarge.tabular(), color = amountColor, maxLines = 1)
+    }
+}
 
 /** Back arrow for top bars; mirrors itself in right-to-left languages. */
 @Composable

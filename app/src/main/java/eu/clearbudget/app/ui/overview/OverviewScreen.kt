@@ -49,7 +49,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -62,6 +61,7 @@ import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.ui.CategoryBadge
 import eu.clearbudget.app.ui.KindSwitch
 import eu.clearbudget.app.ui.MoneyFormat
+import eu.clearbudget.app.ui.NameAndAmount
 import eu.clearbudget.app.ui.budgetColor
 import eu.clearbudget.app.ui.budgetText
 import eu.clearbudget.app.ui.categoryColor
@@ -189,14 +189,7 @@ private fun CategorySumRow(row: OverviewRow, category: Category, money: MoneyFor
         CategoryBadge(category.color, category.symbol, 36.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row {
-                Text(
-                    categoryName(category), style = MaterialTheme.typography.bodyLarge, color = c.heading,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(12.dp))
-                Text(money.format(row.amount), style = MaterialTheme.typography.bodyLarge.tabular(), color = c.heading, maxLines = 1)
-            }
+            NameAndAmount(categoryName(category), money.format(row.amount))
             Bar(row.share, categoryColor(category.color))
             row.budget?.let {
                 Text(

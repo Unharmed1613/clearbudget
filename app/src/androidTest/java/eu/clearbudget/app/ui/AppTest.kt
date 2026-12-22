@@ -120,8 +120,10 @@ abstract class AppTest {
     protected fun screenshot(name: String) {
         rule.waitForIdle()
         val dir = File(context.filesDir, "screens").apply { mkdirs() }
-        // The last one is on top: a dialog or a sheet is a window of its own.
-        val image = rule.onAllNodes(isRoot()).onLast().captureToImage().asAndroidBitmap()
+        // A dialog or a sheet is a window of its own, which captureToImage() misses: then the whole screen.
+        val roots = rule.onAllNodes(isRoot())
+        val image = if (roots.fetchSemanticsNodes().size == 1) roots.onFirst().captureToImage().asAndroidBitmap()
+        else InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
         File(dir, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }

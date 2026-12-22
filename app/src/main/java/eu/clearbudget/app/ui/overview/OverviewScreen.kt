@@ -35,6 +35,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -90,34 +91,37 @@ fun OverviewScreen(
     ) { padding ->
         val data = loaded ?: return@Scaffold
         val money = rememberMoneyFormat(data.chosenCurrency)
-        LazyColumn(
-            Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
-        ) {
-            item(key = "head") {
-                KindSwitch(data.kind, viewModel::setKind, Modifier.padding(vertical = 8.dp))
-                Column(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 16.dp).semantics(mergeDescendants = true) { }) {
-                    Text(money.format(data.sum), style = MaterialTheme.typography.headlineMedium.tabular(), color = c.heading)
-                    data.totalBudget?.let {
+        // Another month starts at the top, with its sum.
+        key(data.month) {
+            LazyColumn(
+                Modifier.fillMaxSize().padding(padding),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            ) {
+                item(key = "head") {
+                    KindSwitch(data.kind, viewModel::setKind, Modifier.padding(vertical = 8.dp))
+                    Column(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 16.dp).semantics(mergeDescendants = true) { }) {
+                        Text(money.format(data.sum), style = MaterialTheme.typography.headlineMedium.tabular(), color = c.heading)
+                        data.totalBudget?.let {
+                            Text(
+                                budgetText(data.sum, it, money, full = true),
+                                style = MaterialTheme.typography.bodyLarge.tabular(), color = budgetColor(data.sum, it),
+                            )
+                        }
+                    }
+                }
+                if (data.rows.isEmpty()) {
+                    item(key = "empty") {
                         Text(
-                            budgetText(data.sum, it, money, full = true),
-                            style = MaterialTheme.typography.bodyLarge.tabular(), color = budgetColor(data.sum, it),
+                            stringResource(R.string.no_entries_in_month),
+                            style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center), color = c.body,
+                            modifier = Modifier.fillMaxWidth().padding(24.dp),
                         )
                     }
                 }
-            }
-            if (data.rows.isEmpty()) {
-                item(key = "empty") {
-                    Text(
-                        stringResource(R.string.no_entries_in_month),
-                        style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center), color = c.body,
-                        modifier = Modifier.fillMaxWidth().padding(24.dp),
-                    )
+                itemsIndexed(data.rows, key = { _, row -> row.categoryId }) { index, row ->
+                    val category = data.categories[row.categoryId] ?: return@itemsIndexed
+                    CategorySumRow(row, category, money, groupShape(index, data.rows.size)) { onOpen(row.categoryId, data.month) }
                 }
-            }
-            itemsIndexed(data.rows, key = { _, row -> row.categoryId }) { index, row ->
-                val category = data.categories[row.categoryId] ?: return@itemsIndexed
-                CategorySumRow(row, category, money, groupShape(index, data.rows.size)) { onOpen(row.categoryId, data.month) }
             }
         }
     }

@@ -2,7 +2,10 @@ package eu.clearbudget.app.ui
 
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.Entry
 import java.time.LocalDate
@@ -92,5 +95,21 @@ class OverviewFlowTest : AppTest() {
         waitFor("7,00\u00a0€")
         rule.onNode(hasContentDescription("Voriger Monat")).assertIsNotEnabled()
         rule.onNode(hasContentDescription("Nächster Monat")).assertIsNotEnabled()
+    }
+
+    @Test fun anotherMonthStartsAtTheTop() {
+        val expenses = runBlocking { repository.categories.first().filter { it.kind == Kind.EXPENSE } }
+        for ((index, category) in expenses.withIndex()) {
+            val key = checkNotNull(category.key)
+            runBlocking { repository.setBudget(category.id, 100_000, budgetMonthOf(lastMonth, 1)) }
+            store(key, 1_000L - index, today)
+            store(key, 2_000L - index, lastMonth)
+        }
+        tap("Übersicht")
+        waitFor("Ausgaben")
+        rule.onNode(hasScrollToIndexAction()).performScrollToIndex(expenses.size)
+        waitGone("Ausgaben")
+        tap("Voriger Monat")
+        waitFor("Ausgaben")
     }
 }

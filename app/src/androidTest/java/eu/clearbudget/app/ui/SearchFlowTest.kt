@@ -1,7 +1,14 @@
 package eu.clearbudget.app.ui
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasText
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.Entry
+import eu.clearbudget.app.data.toEntity
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -85,5 +92,27 @@ class SearchFlowTest : AppTest() {
         runBlocking { repository.deleteCategory(category("groceries").id, moveTo = category("transport").id) }
         for (amount in listOf("12,50\u00a0€", "25,90\u00a0€", "7,00\u00a0€", "+500,00\u00a0€")) waitFor(amount)
         waitGone("Zurücksetzen")
+    }
+
+    /** The list must not stay where the match was: all newer Entries above it would look lost. */
+    @Test fun resettingTheSearchShowsTheNewestEntriesFirst() {
+        val today = LocalDate.now()
+        val transport = category("transport").id
+        fun entry(day: Long, note: String?) =
+            Entry(kind = Kind.EXPENSE, amount = 100, categoryId = transport, date = today.minusDays(day), note = note, createdAt = 1).toEntity()
+        runBlocking { BudgetDb.instance!!.dao().insertEntries((0 until 2_000).map { entry(it / 20L, null) } + entry(5, "Apotheke")) }
+        enterText("apoth")
+        waitFor("Apotheke")
+        waitGone("Heute")
+        tap("Zurücksetzen")
+        waitGone("Zurücksetzen")
+        rule.waitForIdle()
+        waitFor("Heute")
+    }
+
+    @Test fun talkBackHearsThatNothingWasFound() {
+        enterText("xyz")
+        waitFor("Nichts gefunden")
+        rule.onNode(hasText("Nichts gefunden")).assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion))
     }
 }

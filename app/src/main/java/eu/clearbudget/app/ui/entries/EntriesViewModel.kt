@@ -39,6 +39,9 @@ data class EntriesData(
     val chosenCurrency: String?,
     /** Sums of the Entries found; null while nothing is searched or filtered. */
     val sums: MatchSums?,
+    /** The search and filter that led to [days]; what is typed can already be ahead of it. */
+    val query: String,
+    val filter: EntryFilter,
     /** There is no Entry at all, searched for or not. */
     val isEmpty: Boolean,
 )
@@ -76,6 +79,8 @@ class EntriesViewModel(application: Application) : AndroidViewModel(application)
             categories = byId,
             chosenCurrency = currency,
             sums = if (active) MatchSums(shown.sumOf(Kind.EXPENSE), shown.sumOf(Kind.INCOME)) else null,
+            query = query,
+            filter = filter,
             isEmpty = entries.isEmpty(),
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

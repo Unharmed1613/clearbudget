@@ -18,6 +18,7 @@ import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.Entry
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
@@ -58,6 +59,10 @@ class ScreensTest : AppTest() {
         add("housing", 42000, 1, "Miete Dezember, Überweisung an die Hausverwaltung mit einem langen Zusatz")
         add("salary", 285000, 1)
         add("eating_out", 1890, 40)
+        val month = budgetMonthOf(today, 1)
+        // Overspent as soon as the rent counts in the same month; the groceries stay below theirs.
+        repository.setBudget(null, 40_000, month)
+        repository.setBudget(categories.getValue("groceries").id, 25_000, month)
     }
 
     private fun bounds(label: String): Rect =
@@ -95,6 +100,38 @@ class ScreensTest : AppTest() {
         waitFor("Buchung ändern")
         screenshot("$name-edit")
         tap("Zurück")
+        tap("Filter")
+        waitFor("Fertig")
+        screenshot("$name-filter")
+        tapLast("Eigener Zeitraum")
+        waitFor("Abbrechen")
+        screenshot("$name-range")
+        tapLast("Abbrechen")
+        waitGone("Abbrechen")
+        tapLast("Dieser Monat")
+        tapLast("Fertig")
+        waitGone("Fertig")
+        waitFor("Filter aktiv")
+        screenshot("$name-filtered")
+        tap("Zurücksetzen")
+        tap("Übersicht")
+        waitFor("Voriger Monat")
+        waitFor("Lebensmittel")
+        screenshot("$name-overview")
+        tap("Lebensmittel")
+        waitGone("Voriger Monat")
+        waitFor("Wochenmarkt")
+        screenshot("$name-overview-category")
+        tap("Zurück")
+        openMenu("Budgets")
+        waitFor("Gesamtbudget")
+        screenshot("$name-budgets")
+        tap("Gesamtbudget")
+        waitFor("Budget entfernen")
+        screenshot("$name-budget")
+        tap("Zurück")
+        waitFor("Lebensmittel")
+        tap("Zurück")
         openMenu("Kategorien")
         waitFor("Wohnen")
         screenshot("$name-categories")
@@ -120,6 +157,10 @@ class ScreensTest : AppTest() {
         tap("Entries")
         waitFor("Today")
         screenshot("en-entries")
+        tap("Overview")
+        waitFor("Previous month")
+        waitFor("Groceries")
+        screenshot("en-overview")
     }
 
     @Test fun smallPhoneShowsTwoRowsOfCategories() {
@@ -146,6 +187,17 @@ class ScreensTest : AppTest() {
         assertKeysLargeEnough(pixelsPerDp(800, 360))
         screenshot("land-edit")
         tap("Zurück")
+        tap("Übersicht")
+        waitFor("Voriger Monat")
+        screenshot("land-overview")
+        openMenu("Budgets")
+        tap("Gesamtbudget")
+        waitFor("Budget entfernen")
+        assertKeysLargeEnough(pixelsPerDp(800, 360))
+        screenshot("land-budget")
+        tap("Zurück")
+        waitFor("Lebensmittel")
+        tap("Zurück")
         runBlocking { settings.setSaveWithButton(true) }
         tap("Eintragen")
         waitFor("Speichern")
@@ -162,5 +214,9 @@ class ScreensTest : AppTest() {
         tap("Entries")
         waitFor("Wochenmarkt")
         screenshot("rtl-entries")
+        tap("Overview")
+        waitFor("Previous month")
+        waitFor("Groceries")
+        screenshot("rtl-overview")
     }
 }

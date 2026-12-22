@@ -33,12 +33,17 @@ class ManyEntriesTest {
                     ).toEntity()
                 },
             )
+            val month = budgetMonthOf(today, 1)
+            repository.setBudget(null, 100_000, month)
             // What the start screen waits for.
             val start = measureTimeMillis {
                 repository.categories.first()
-                assertTrue(repository.spentIn(budgetMonthOf(today, 1)).first() > 0)
+                assertTrue(repository.spentIn(month).first() > 0)
+                assertEquals(100_000L, repository.budgetsIn(month).first().total)
             }
             assertTrue("Reading the start screen took $start ms", start < 500)
+            val overview = measureTimeMillis { assertEquals(categories.size, repository.sumsIn(month).first().size) }
+            assertTrue("Reading the overview took $overview ms", overview < 500)
             assertEquals(10_000, repository.entries.first().size)
         } finally {
             db.close()

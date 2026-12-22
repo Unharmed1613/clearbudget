@@ -95,10 +95,11 @@ fun EntriesScreen(onOpen: (Long) -> Unit, menu: @Composable () -> Unit, viewMode
             }
             data.sums?.let { SumsRow(it, money, viewModel::reset) }
             if (data.days.isEmpty()) {
-                CenteredText(stringResource(R.string.nothing_found))
+                CenteredText(stringResource(R.string.nothing_found), announced = true)
             } else {
-                // Another search starts at the top of its own list.
-                key(viewModel.query, filter) {
+                // Another search starts at the top of its own list. By what the data belongs to, not by what
+                // is typed: else the old result would hold its place in the new list.
+                key(data.query, data.filter) {
                     EntryDays(
                         data.days, data.categories, money, today, onOpen,
                         Modifier.nestedScroll(remember(focus) { HideKeyboardOnScroll(focus) }),
@@ -120,9 +121,12 @@ fun EntriesScreen(onOpen: (Long) -> Unit, menu: @Composable () -> Unit, viewMode
 }
 
 @Composable
-private fun CenteredText(text: String, modifier: Modifier = Modifier) {
+private fun CenteredText(text: String, modifier: Modifier = Modifier, announced: Boolean = false) {
     Box(modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-        Text(text, style = MaterialTheme.typography.titleMedium, color = clearColors.body)
+        Text(
+            text, style = MaterialTheme.typography.titleMedium, color = clearColors.body,
+            modifier = if (announced) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier,
+        )
     }
 }
 

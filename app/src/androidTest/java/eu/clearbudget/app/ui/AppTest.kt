@@ -11,10 +11,10 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.Locales
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -120,7 +120,8 @@ abstract class AppTest {
     protected fun screenshot(name: String) {
         rule.waitForIdle()
         val dir = File(context.filesDir, "screens").apply { mkdirs() }
-        val image = rule.onRoot().captureToImage().asAndroidBitmap()
+        // The last one is on top: a dialog or a sheet is a window of its own.
+        val image = rule.onAllNodes(isRoot()).onLast().captureToImage().asAndroidBitmap()
         File(dir, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }

@@ -157,6 +157,23 @@
     <string name="due_skipped">%s übersprungen</string>
     <string name="add_due_entry">Fällige Buchung eintragen</string>
 
+    <!-- Recurring entries -->
+    <string name="menu_recurring">Wiederkehrend</string>
+    <string name="no_recurring">Noch nichts Wiederkehrendes. Miete, Gehalt oder Versicherung einmal anlegen und bei jeder Fälligkeit nur noch bestätigen.</string>
+    <string name="new_recurring">Neue wiederkehrende Buchung</string>
+    <string name="edit_recurring">Wiederkehrende Buchung ändern</string>
+    <string name="recurring_deleted">%s gelöscht</string>
+    <string name="recurring_line">%1$s, nächste am %2$s</string>
+    <string name="next_due">Nächste: %s</string>
+    <string name="change_name">Name ändern</string>
+    <string name="change_interval">Rhythmus ändern</string>
+    <string name="interval">Rhythmus</string>
+    <string name="interval_weekly">Wöchentlich</string>
+    <string name="interval_monthly">Monatlich</string>
+    <string name="interval_quarterly">Vierteljährlich</string>
+    <string name="interval_half_yearly">Halbjährlich</string>
+    <string name="interval_yearly">Jährlich</string>
+
     <!-- Settings -->
     <string name="menu_settings">Einstellungen</string>
     <string name="settings_saving">Buchung speichern</string>

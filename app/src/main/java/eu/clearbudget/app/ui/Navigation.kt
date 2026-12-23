@@ -59,6 +59,8 @@ import eu.clearbudget.app.ui.entries.EntriesScreen
 import eu.clearbudget.app.ui.overview.CategoryEntriesScreen
 import eu.clearbudget.app.ui.overview.OverviewScreen
 import eu.clearbudget.app.ui.quick.QuickEntryScreen
+import eu.clearbudget.app.ui.recurring.EditRecurringScreen
+import eu.clearbudget.app.ui.recurring.RecurringScreen
 import eu.clearbudget.app.ui.settings.SettingsScreen
 import eu.clearbudget.app.ui.theme.clearColors
 import kotlinx.serialization.Serializable
@@ -82,6 +84,12 @@ sealed interface Route {
 
     /** The Due entries. */
     @Serializable data object Due : Route
+
+    /** The Recurring entries. */
+    @Serializable data object Recurring : Route
+
+    /** One Recurring entry; [id] 0 adds a new one. */
+    @Serializable data class EditRecurring(val id: Long) : Route
 
     @Serializable data object Categories : Route
 
@@ -113,6 +121,7 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
     val menu: @Composable () -> Unit = {
         MainMenu(
             listOf(
+                R.string.menu_recurring to { navController.navigate(Route.Recurring) { launchSingleTop = true } },
                 R.string.menu_categories to { navController.navigate(Route.Categories) { launchSingleTop = true } },
                 R.string.menu_budgets to { navController.navigate(Route.Budgets) { launchSingleTop = true } },
                 R.string.menu_settings to { navController.navigate(Route.Settings) { launchSingleTop = true } },
@@ -166,6 +175,13 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                         onChange = { id -> navController.from(entry) { openForm(Route.EditEntry(id, due = true)) } },
                     )
                 }
+                composable<Route.Recurring> { entry ->
+                    RecurringScreen(
+                        onBack = { navController.from(entry) { popBackStack() } },
+                        onOpen = { id -> navController.from(entry) { openForm(Route.EditRecurring(id)) } },
+                    )
+                }
+                composable<Route.EditRecurring> { entry -> EditRecurringScreen(onBack = { navController.from(entry) { popBackStack() } }) }
                 composable<Route.Categories> { entry ->
                     CategoriesScreen(
                         onBack = { navController.from(entry) { popBackStack() } },

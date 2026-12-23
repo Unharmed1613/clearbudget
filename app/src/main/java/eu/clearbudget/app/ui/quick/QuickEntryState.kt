@@ -7,9 +7,9 @@ import java.time.LocalDate
 
 const val MAX_NOTE_LENGTH = 200
 
-/** [text] as a note: one line, at most [MAX_NOTE_LENGTH] characters, never ending in half an emoji. */
-fun noteText(text: String): String {
-    val line = text.replace('\n', ' ').take(MAX_NOTE_LENGTH)
+/** [text] as a note or name: one line, at most [maxLength] characters, never ending in half an emoji. */
+fun noteText(text: String, maxLength: Int = MAX_NOTE_LENGTH): String {
+    val line = text.replace('\n', ' ').take(maxLength)
     return if (line.lastOrNull()?.isHighSurrogate() == true) line.dropLast(1) else line
 }
 

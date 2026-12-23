@@ -49,7 +49,7 @@ data class QuickEntryData(
 )
 
 /** What is missing before the input can be saved. */
-enum class Missing { AMOUNT, CATEGORY }
+enum class Missing { AMOUNT, NAME, CATEGORY }
 
 class QuickEntryViewModel(application: Application, private val handle: SavedStateHandle) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))

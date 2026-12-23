@@ -19,20 +19,24 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
@@ -42,6 +46,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
@@ -78,12 +83,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.AmountInput
+import eu.clearbudget.app.core.Interval
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.PadKey
 import eu.clearbudget.app.data.Category
+import eu.clearbudget.app.ui.quick.MAX_NOTE_LENGTH
 import eu.clearbudget.app.ui.quick.Missing
 import eu.clearbudget.app.ui.quick.NumberPad
 import eu.clearbudget.app.ui.quick.noteText
+import eu.clearbudget.app.ui.recurring.MAX_RECURRING_NAME_LENGTH
+import eu.clearbudget.app.ui.settings.ChoiceRow
 import eu.clearbudget.app.ui.theme.clearColors
 import eu.clearbudget.app.ui.theme.tabular
 import java.time.Instant
@@ -102,6 +111,14 @@ class EntryFormActions(
     val onSave: (() -> Unit)?,
 )
 
+/** Replaces the note button on an [EntryForm] by the name of a Recurring entry and adds its interval. */
+class RecurringFields(
+    val name: String,
+    val interval: Interval,
+    val onName: (String) -> Unit,
+    val onInterval: (Interval) -> Unit,
+)
+
 /**
  * Amount, small buttons, categories and number pad: used for a new Entry and for changing one.
  * Only the categories scroll. In landscape the number pad stands next to the categories.
@@ -109,6 +126,8 @@ class EntryFormActions(
  * @param date null means today
  * @param tapSaves tapping a category saves at once, which is what it then says to TalkBack
  * @param saveLabel what the save button says
+ * @param recurring for a Recurring entry, whose [date] is the next one due
+ * @param earliestDate days before it cannot be chosen
  */
 @Composable
 fun EntryForm(
@@ -125,6 +144,8 @@ fun EntryForm(
     actions: EntryFormActions,
     modifier: Modifier = Modifier,
     saveLabel: Int = R.string.save,
+    recurring: RecurringFields? = null,
+    earliestDate: LocalDate? = null,
     header: @Composable () -> Unit = {},
 ) {
     val amount = money.typed(input)
@@ -144,7 +165,7 @@ fun EntryForm(
             Row(Modifier.fillMaxSize()) {
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     header()
-                    DetailButtons(date, today, kind, note, actions)
+                    DetailButtons(date, today, kind, note, actions, recurring, earliestDate)
                     grid(Modifier.weight(1f))
                     // Not below the number pad: its keys need the height.
                     actions.onSave?.let { SaveButton(saveLabel, it) }
@@ -159,7 +180,7 @@ fun EntryForm(
             Column(Modifier.fillMaxSize()) {
                 header()
                 AmountLine(amount, input, missing)
-                DetailButtons(date, today, kind, note, actions)
+                DetailButtons(date, today, kind, note, actions, recurring, earliestDate)
                 grid(Modifier.weight(1f))
                 NumberPad(money, actions.onKey, actions.onClear, Modifier.height(padHeight).fillMaxWidth())
                 actions.onSave?.let { SaveButton(saveLabel, it) }
@@ -174,6 +195,7 @@ internal fun AmountLine(amount: String, input: AmountInput, missing: Missing?, h
     val c = clearColors
     val hint = when (missing) {
         Missing.AMOUNT -> stringResource(R.string.enter_amount_first)
+        Missing.NAME -> stringResource(R.string.enter_name)
         Missing.CATEGORY -> stringResource(R.string.choose_category)
         null -> null
     }
@@ -182,8 +204,8 @@ internal fun AmountLine(amount: String, input: AmountInput, missing: Missing?, h
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // With an amount typed, a missing category must not hide it.
-        val both = hint != null && missing == Missing.CATEGORY
+        // With an amount typed, something else that is missing must not hide it.
+        val both = hint != null && missing != Missing.AMOUNT
         // Sized by the room there is: a large system font must not make the amount smaller.
         val largest = with(LocalDensity.current) { 40.dp.toSp() }
         if (hint == null || both) {
@@ -216,7 +238,15 @@ internal fun AmountLine(amount: String, input: AmountInput, missing: Missing?, h
 }
 
 @Composable
-private fun DetailButtons(date: LocalDate?, today: LocalDate, kind: Kind, note: String, actions: EntryFormActions) {
+private fun DetailButtons(
+    date: LocalDate?,
+    today: LocalDate,
+    kind: Kind,
+    note: String,
+    actions: EntryFormActions,
+    recurring: RecurringFields?,
+    earliestDate: LocalDate?,
+) {
     var dateDialog by rememberSaveable { mutableStateOf(false) }
     var noteDialog by rememberSaveable { mutableStateOf(false) }
     val income = kind == Kind.INCOME
@@ -225,9 +255,11 @@ private fun DetailButtons(date: LocalDate?, today: LocalDate, kind: Kind, note: 
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        recurring?.let { NameAndInterval(it) }
+        val day = dayName(date ?: today, today)
         DetailButton(
             icon = Icons.Outlined.CalendarToday,
-            text = dayName(date ?: today, today),
+            text = if (recurring != null) stringResource(R.string.next_due, day) else day,
             filled = date != null && date != today,
             action = stringResource(R.string.change_date),
             onClick = { dateDialog = true },
@@ -239,22 +271,79 @@ private fun DetailButtons(date: LocalDate?, today: LocalDate, kind: Kind, note: 
             action = stringResource(if (income) R.string.switch_to_expense else R.string.switch_to_income),
             onClick = { actions.onKind(if (income) Kind.EXPENSE else Kind.INCOME) },
         )
-        DetailButton(
-            icon = Icons.Outlined.Edit,
-            text = stringResource(R.string.note),
-            filled = note.isNotBlank(),
-            action = stringResource(R.string.change_note),
-            spokenValue = note.ifBlank { null },
-            onClick = { noteDialog = true },
-        )
+        if (recurring == null) {
+            DetailButton(
+                icon = Icons.Outlined.Edit,
+                text = stringResource(R.string.note),
+                filled = note.isNotBlank(),
+                action = stringResource(R.string.change_note),
+                spokenValue = note.ifBlank { null },
+                onClick = { noteDialog = true },
+            )
+        }
     }
     if (dateDialog) {
-        DateDialog(date ?: today, onPick = { dateDialog = false; actions.onDate(it) }, onDismiss = { dateDialog = false })
+        DateDialog(date ?: today, earliestDate, onPick = { dateDialog = false; actions.onDate(it) }, onDismiss = { dateDialog = false })
     }
     if (noteDialog) {
-        NoteDialog(note, onDone = { noteDialog = false; actions.onNote(it) }, onDismiss = { noteDialog = false })
+        TextDialog(
+            stringResource(R.string.note), note, MAX_NOTE_LENGTH,
+            onDone = { noteDialog = false; actions.onNote(it) }, onDismiss = { noteDialog = false },
+        )
     }
 }
+
+@Composable
+private fun NameAndInterval(fields: RecurringFields) {
+    var nameDialog by rememberSaveable { mutableStateOf(false) }
+    var intervalDialog by rememberSaveable { mutableStateOf(false) }
+    DetailButton(
+        icon = Icons.Outlined.Edit,
+        text = fields.name.ifBlank { stringResource(R.string.category_name) },
+        filled = fields.name.isNotBlank(),
+        action = stringResource(R.string.change_name),
+        onClick = { nameDialog = true },
+    )
+    DetailButton(
+        icon = Icons.Outlined.Repeat,
+        text = intervalName(fields.interval),
+        filled = fields.interval != Interval.MONTHLY,
+        action = stringResource(R.string.change_interval),
+        onClick = { intervalDialog = true },
+    )
+    if (nameDialog) {
+        TextDialog(
+            stringResource(R.string.category_name), fields.name, MAX_RECURRING_NAME_LENGTH,
+            onDone = { nameDialog = false; fields.onName(it) }, onDismiss = { nameDialog = false },
+        )
+    }
+    if (intervalDialog) {
+        AlertDialog(
+            onDismissRequest = { intervalDialog = false },
+            title = { Text(stringResource(R.string.interval)) },
+            text = {
+                Column(Modifier.selectableGroup().verticalScroll(rememberScrollState())) {
+                    for (option in Interval.entries) {
+                        ChoiceRow(intervalName(option), option == fields.interval) { intervalDialog = false; fields.onInterval(option) }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { intervalDialog = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+}
+
+@Composable
+internal fun intervalName(interval: Interval): String = stringResource(
+    when (interval) {
+        Interval.WEEKLY -> R.string.interval_weekly
+        Interval.MONTHLY -> R.string.interval_monthly
+        Interval.QUARTERLY -> R.string.interval_quarterly
+        Interval.HALF_YEARLY -> R.string.interval_half_yearly
+        Interval.YEARLY -> R.string.interval_yearly
+    },
+)
 
 /** A small button; [filled] when it holds something other than the usual. */
 @Composable
@@ -287,7 +376,10 @@ private fun DetailButton(
         ) {
             Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text(text, color = content, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+            Text(
+                text, color = content, style = MaterialTheme.typography.labelLarge,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 200.dp),
+            )
         }
     }
 }
@@ -359,21 +451,26 @@ internal fun SaveButton(label: Int = R.string.save, onSave: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DateDialog(initial: LocalDate, onPick: (LocalDate) -> Unit, onDismiss: () -> Unit) {
+private fun DateDialog(initial: LocalDate, earliest: LocalDate?, onPick: (LocalDate) -> Unit, onDismiss: () -> Unit) {
     // The calendar does not fit in landscape or on very small screens; typing the date does.
     val small = LocalConfiguration.current.screenHeightDp < 560
     val state = rememberDatePickerState(
         initialSelectedDateMillis = initial.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
         initialDisplayMode = if (small) DisplayMode.Input else DisplayMode.Picker,
+        selectableDates = remember(earliest) {
+            object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long) = earliest == null || dayOf(utcTimeMillis) >= earliest
+                override fun isSelectableYear(year: Int) = earliest == null || year >= earliest.year
+            }
+        },
     )
+    val chosen = state.selectedDateMillis?.let(::dayOf)?.takeIf { earliest == null || it >= earliest }
     DatePickerDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
             TextButton(
-                enabled = state.selectedDateMillis != null,
-                onClick = {
-                    state.selectedDateMillis?.let { onPick(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) }
-                },
+                enabled = chosen != null,
+                onClick = { chosen?.let(onPick) },
             ) { Text(stringResource(R.string.ok)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
@@ -382,18 +479,22 @@ private fun DateDialog(initial: LocalDate, onPick: (LocalDate) -> Unit, onDismis
     }
 }
 
+/** The date picker counts in UTC. */
+private fun dayOf(utcMillis: Long): LocalDate = Instant.ofEpochMilli(utcMillis).atZone(ZoneOffset.UTC).toLocalDate()
+
+/** Asks for one line of text, a note or a name. */
 @Composable
-private fun NoteDialog(initial: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {
+private fun TextDialog(title: String, initial: String, maxLength: Int, onDone: (String) -> Unit, onDismiss: () -> Unit) {
     var text by rememberSaveable { mutableStateOf(initial) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.note)) },
+        title = { Text(title) },
         text = {
             OutlinedTextField(
                 value = text,
-                onValueChange = { text = noteText(it) },
+                onValueChange = { text = noteText(it, maxLength) },
                 singleLine = true,
                 keyboardOptions = sentenceKeyboard,
                 keyboardActions = KeyboardActions(onDone = { onDone(text) }),

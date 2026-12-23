@@ -158,6 +158,23 @@
     <string name="due_skipped">%s skipped</string>
     <string name="add_due_entry">Add due entry</string>
 
+    <!-- Recurring entries -->
+    <string name="menu_recurring">Recurring</string>
+    <string name="no_recurring">Nothing recurring yet. Add rent, salary or insurance once and confirm it whenever it is due.</string>
+    <string name="new_recurring">New recurring entry</string>
+    <string name="edit_recurring">Change recurring entry</string>
+    <string name="recurring_deleted">%s deleted</string>
+    <string name="recurring_line">%1$s, next on %2$s</string>
+    <string name="next_due">Next: %s</string>
+    <string name="change_name">Change name</string>
+    <string name="change_interval">Change interval</string>
+    <string name="interval">Interval</string>
+    <string name="interval_weekly">Weekly</string>
+    <string name="interval_monthly">Monthly</string>
+    <string name="interval_quarterly">Quarterly</string>
+    <string name="interval_half_yearly">Every six months</string>
+    <string name="interval_yearly">Yearly</string>
+
     <!-- Settings -->
     <string name="menu_settings">Settings</string>
     <string name="settings_saving">Saving an entry</string>

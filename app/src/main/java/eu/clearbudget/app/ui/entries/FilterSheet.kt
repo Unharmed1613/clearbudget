@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Button
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DateRangePickerDefaults
@@ -28,16 +29,20 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.EntryFilter
@@ -142,6 +147,7 @@ private fun RangeDialog(initial: Period.Range?, today: LocalDate, onPick: (Perio
         initialDisplayedMonthMillis = (initial?.first ?: today).toMillis(),
         initialDisplayMode = if (small) DisplayMode.Input else DisplayMode.Picker,
     )
+    val formatter = remember { DatePickerDefaults.dateFormatter() }
     val first = state.selectedStartDateMillis?.toDate()
     val last = state.selectedEndDateMillis?.toDate()
     DatePickerDialog(
@@ -154,15 +160,26 @@ private fun RangeDialog(initial: Period.Range?, today: LocalDate, onPick: (Perio
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     ) {
-        DateRangePicker(
-            state = state,
-            showModeToggle = !small,
-            // As by default, but not right at the edge of the dialog.
-            title = {
-                DateRangePickerDefaults.DateRangePickerTitle(state.displayMode, Modifier.padding(start = 64.dp, end = 12.dp, top = 16.dp))
-            },
-            modifier = Modifier.weight(1f, fill = false),
-        )
+        // With a larger font the head would push the calendar out of the dialog.
+        val density = LocalDensity.current
+        CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.2f))) {
+            DateRangePicker(
+                state = state,
+                dateFormatter = formatter,
+                showModeToggle = !small,
+                // As by default, but further from the top edge and with more room for two dates.
+                title = {
+                    DateRangePickerDefaults.DateRangePickerTitle(state.displayMode, Modifier.padding(start = 24.dp, end = 12.dp, top = 16.dp))
+                },
+                headline = {
+                    DateRangePickerDefaults.DateRangePickerHeadline(
+                        state.selectedStartDateMillis, state.selectedEndDateMillis, state.displayMode, formatter,
+                        Modifier.padding(start = 24.dp, end = 12.dp, bottom = 12.dp),
+                    )
+                },
+                modifier = Modifier.weight(1f, fill = false),
+            )
+        }
     }
 }
 

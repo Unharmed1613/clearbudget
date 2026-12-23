@@ -4,6 +4,7 @@ import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearbudget.app.core.Budgets
+import eu.clearbudget.app.core.Interval
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import java.time.LocalDate

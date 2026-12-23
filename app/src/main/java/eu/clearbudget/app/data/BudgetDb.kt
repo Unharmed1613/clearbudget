@@ -16,15 +16,13 @@ import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import androidx.room.Update
 import androidx.sqlite.db.SupportSQLiteDatabase
+import eu.clearbudget.app.core.Interval
 import eu.clearbudget.app.core.Kind
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 
 /** The one Account until several exist (ADR 0005). */
 const val DEFAULT_ACCOUNT_ID = 1L
-
-/** How often a Recurring entry is due. */
-enum class Interval { WEEKLY, MONTHLY, QUARTERLY, HALF_YEARLY, YEARLY }
 
 @Entity(tableName = "account")
 data class AccountEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String?)

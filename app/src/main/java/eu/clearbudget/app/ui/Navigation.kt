@@ -36,8 +36,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -49,6 +51,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.reminders.Reminders
 import eu.clearbudget.app.ui.budgets.BudgetsScreen
 import eu.clearbudget.app.ui.budgets.EditBudgetScreen
 import eu.clearbudget.app.ui.categories.CategoriesScreen
@@ -113,9 +116,22 @@ private val tabs = listOf(
     Tab(Route.Overview, R.string.tab_overview, Icons.Outlined.BarChart),
 )
 
-/** The whole app: screens, the bar at the bottom and one place for messages with "Undo". */
+/**
+ * The whole app: screens, the bar at the bottom and one place for messages with "Undo".
+ * [openDue] shows the Due entries on top of what is open, so nothing typed is lost.
+ */
 @Composable
-fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
+fun ClearBudgetApp(
+    navController: NavHostController = rememberNavController(),
+    openDue: Boolean = false,
+    onDueOpened: () -> Unit = {},
+) {
+    val context = LocalContext.current
+    // Whenever the app comes to the front, and when a new day begins while it is open.
+    LifecycleResumeEffect(rememberToday()) {
+        Reminders.onAppOpened(context)
+        onPauseOrDispose { }
+    }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = tabs.firstOrNull { tab -> backStackEntry?.destination?.hasRoute(tab.route::class) == true }
     val menu: @Composable () -> Unit = {
@@ -202,6 +218,13 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                 composable<Route.EditBudget> { entry -> EditBudgetScreen(onBack = { navController.from(entry) { popBackStack() } }) }
                 composable<Route.Settings> { entry ->
                     SettingsScreen(onBack = { navController.from(entry) { popBackStack() } })
+                }
+            }
+            // After the NavHost, which sets the start screen first.
+            LaunchedEffect(openDue) {
+                if (openDue) {
+                    navController.navigate(Route.Due) { launchSingleTop = true }
+                    onDueOpened()
                 }
             }
             // On top while typing, so that "Undo" never covers the number pad.

@@ -40,6 +40,7 @@ import eu.clearbudget.app.ui.CategoryBadge
 import eu.clearbudget.app.ui.ClearTopBar
 import eu.clearbudget.app.ui.MoneyFormat
 import eu.clearbudget.app.ui.NameAndAmount
+import eu.clearbudget.app.ui.NotificationHint
 import eu.clearbudget.app.ui.groupShape
 import eu.clearbudget.app.ui.intervalName
 import eu.clearbudget.app.ui.rememberDateFormats
@@ -72,6 +73,9 @@ fun RecurringScreen(onBack: () -> Unit, onOpen: (Long) -> Unit, viewModel: Recur
                         style = MaterialTheme.typography.bodyLarge, color = c.body, modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
                     )
                 }
+            }
+            if (data.recurring.isNotEmpty() && data.reminders) {
+                item(key = "hint") { NotificationHint(Modifier.padding(bottom = 12.dp)) }
             }
             itemsIndexed(data.recurring, key = { _, recurring -> recurring.id }) { index, recurring ->
                 RecurringRow(recurring, data.categories[recurring.categoryId], money, today, groupShape(index, data.recurring.size)) { onOpen(recurring.id) }

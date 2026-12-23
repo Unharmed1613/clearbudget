@@ -14,6 +14,7 @@ import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
 import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.data.Settings
+import eu.clearbudget.app.reminders.NotificationPermission
 import eu.clearbudget.app.ui.Message
 import eu.clearbudget.app.ui.Messages
 import eu.clearbudget.app.ui.MoneyFormat
@@ -26,12 +27,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** Adds (id 0), changes or deletes one Recurring entry. */
-class EditRecurringViewModel(application: Application, private val handle: SavedStateHandle) : AndroidViewModel(application) {
+class EditRecurringViewModel(private val application: Application, private val handle: SavedStateHandle) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
     private val settings = Settings(application)
     private val id = handle.toRoute<Route.EditRecurring>().id
@@ -46,8 +48,12 @@ class EditRecurringViewModel(application: Application, private val handle: Saved
     val missing: StateFlow<Missing?> = _missing.asStateFlow()
 
     /** True once the screen has nothing left to do and should close. */
-    private val _done = MutableStateFlow(false)
+    private val _done = MutableStateFlow(handle[SAVED] ?: false)
     val done: StateFlow<Boolean> = _done.asStateFlow()
+
+    /** True while the notification permission has to be requested; the screen closes after the answer. */
+    private val _askPermission = MutableStateFlow(false)
+    val askPermission: StateFlow<Boolean> = _askPermission.asStateFlow()
 
     val categories: StateFlow<List<Category>> =
         repository.categories.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -95,8 +101,19 @@ class EditRecurringViewModel(application: Application, private val handle: Saved
         once {
             settings.pinCurrency(money.currencyCode)
             repository.saveRecurring(id, draft, LocalDate.now())
+            if (isNew && settings.dueReminders.first() && !NotificationPermission.isGranted(application)) {
+                // Remembered, so that it is not added again if the system ends the app while it asks.
+                handle[SAVED] = true
+                _askPermission.value = true
+            }
         }
     }
+
+    /** The request is on its way; turning the phone must not start another one. */
+    fun permissionRequested() { _askPermission.value = false }
+
+    /** Whatever the answer was: without the permission the Due entries still show in the app. */
+    fun permissionAnswered() { _done.value = true }
 
     /** Deletes without asking; "Undo" brings it back with its open Due entries. */
     fun delete() = once {
@@ -110,7 +127,7 @@ class EditRecurringViewModel(application: Application, private val handle: Saved
         viewModelScope.launch {
             try {
                 block()
-                _done.value = true
+                if (!_askPermission.value) _done.value = true
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -139,5 +156,6 @@ class EditRecurringViewModel(application: Application, private val handle: Saved
         const val CATEGORY = "category"
         const val INTERVAL = "interval"
         const val NEXT = "next"
+        const val SAVED = "saved"
     }
 }

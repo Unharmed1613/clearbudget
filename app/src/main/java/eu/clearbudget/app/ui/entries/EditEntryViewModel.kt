@@ -15,6 +15,7 @@ import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.data.Entry
 import eu.clearbudget.app.data.Settings
 import eu.clearbudget.app.data.toEntry
+import eu.clearbudget.app.reminders.Notifier
 import eu.clearbudget.app.ui.Message
 import eu.clearbudget.app.ui.Messages
 import eu.clearbudget.app.ui.MoneyFormat
@@ -34,7 +35,7 @@ import kotlinx.coroutines.launch
 /** Wraps the stored currency, so that "none stored" and "not read yet" are different. */
 data class ChosenCurrency(val code: String?)
 
-class EditEntryViewModel(application: Application, private val handle: SavedStateHandle) : AndroidViewModel(application) {
+class EditEntryViewModel(private val application: Application, private val handle: SavedStateHandle) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
     private val settings = Settings(application)
     private val id = handle.toRoute<Route.EditEntry>().id
@@ -102,6 +103,7 @@ class EditEntryViewModel(application: Application, private val handle: SavedStat
 
     private suspend fun addDue(entry: Entry, money: MoneyFormat) {
         val added = repository.addDue(id, entry) ?: return
+        Notifier.cancel(application)
         val category = repository.categories.first().firstOrNull { it.id == entry.categoryId }
         showAdded(repository, added, entry, category, money)
     }

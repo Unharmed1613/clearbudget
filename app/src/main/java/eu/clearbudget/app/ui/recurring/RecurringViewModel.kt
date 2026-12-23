@@ -13,14 +13,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
-data class RecurringData(val recurring: List<Recurring>, val categories: Map<Long, Category>, val chosenCurrency: String?)
+data class RecurringData(val recurring: List<Recurring>, val categories: Map<Long, Category>, val chosenCurrency: String?, val reminders: Boolean)
 
 class RecurringViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
+    private val settings = Settings(application)
 
     /** Null until read. */
     val data: StateFlow<RecurringData?> =
-        combine(repository.recurring, repository.categories, Settings(application).chosenCurrency) { recurring, categories, currency ->
-            RecurringData(recurring, categories.associateBy { it.id }, currency)
+        combine(repository.recurring, repository.categories, settings.chosenCurrency, settings.dueReminders) { recurring, categories, currency, reminders ->
+            RecurringData(recurring, categories.associateBy { it.id }, currency, reminders)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }

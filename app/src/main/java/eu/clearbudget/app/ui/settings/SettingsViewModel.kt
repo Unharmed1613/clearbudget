@@ -24,9 +24,10 @@ data class SettingsData(
     val saveWithButton: Boolean,
     /** Null while the currency follows the region of the phone. */
     val chosenCurrency: String?,
-    /** With an Entry or a budget the currency is fixed (ADR 0001). */
+    /** With any stored amount the currency is fixed (ADR 0001). */
     val currencyFixed: Boolean,
     val appearance: Appearance,
+    val dueReminders: Boolean,
 )
 
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
@@ -35,13 +36,15 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     /** Null until read. */
     val data: StateFlow<SettingsData?> =
-        combine(settings.saveWithButton, settings.chosenCurrency, repository.hasAmounts, settings.appearance, ::SettingsData)
+        combine(settings.saveWithButton, settings.chosenCurrency, repository.hasAmounts, settings.appearance, settings.dueReminders, ::SettingsData)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _currencies = MutableStateFlow<List<CurrencyOption>>(emptyList())
     val currencies: StateFlow<List<CurrencyOption>> = _currencies.asStateFlow()
 
     fun setSaveWithButton(on: Boolean) { viewModelScope.launch { settings.setSaveWithButton(on) } }
+
+    fun setDueReminders(on: Boolean) { viewModelScope.launch { settings.setDueReminders(on) } }
 
     fun setAppearance(value: Appearance) { viewModelScope.launch { settings.setAppearance(value) } }
 

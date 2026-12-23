@@ -202,6 +202,15 @@ class AppFlowTest : AppTest() {
         waitFor("Fest, seit Beträge gespeichert sind")
     }
 
+    @Test fun remindersCanBeSwitchedOn() {
+        allowNotifications()
+        openMenu("Einstellungen")
+        tap("Erinnern, wenn etwas fällig ist")
+        rule.waitUntil("reminders are on", 5_000) { runBlocking { settings.dueReminders.first() } }
+        tap("Erinnern, wenn etwas fällig ist")
+        rule.waitUntil("reminders are off", 5_000) { runBlocking { !settings.dueReminders.first() } }
+    }
+
     @Test fun currencyIsFixedByABudget() {
         openMenu("Einstellungen")
         waitFor("Euro (EUR)")

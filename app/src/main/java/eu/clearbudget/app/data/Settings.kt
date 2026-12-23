@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import java.time.LocalDate
 import java.util.Currency
 import java.util.Locale
 import kotlinx.coroutines.flow.Flow
@@ -42,6 +43,12 @@ class Settings(private val store: DataStore<Preferences>) {
         Appearance.entries.firstOrNull { it.name == prefs[APPEARANCE] } ?: Appearance.SYSTEM
     }
 
+    /** Whether a notification comes when something is due. */
+    val dueReminders: Flow<Boolean> = read { it[DUE_REMINDERS] ?: true }
+
+    /** The last day whose Due entries the user was reminded of or has seen; null before the first. */
+    val remindedThrough: Flow<LocalDate?> = read { it[REMINDED_THROUGH]?.let(LocalDate::parse) }
+
     /**
      * Fixes the currency for good before the first Entry is saved, so that a new language or region
      * never changes the meaning of stored amounts (ADR 0001). Does nothing if one is stored.
@@ -59,11 +66,19 @@ class Settings(private val store: DataStore<Preferences>) {
 
     suspend fun setAppearance(value: Appearance) { store.edit { it[APPEARANCE] = value.name } }
 
+    suspend fun setDueReminders(on: Boolean) { store.edit { it[DUE_REMINDERS] = on } }
+
+    suspend fun setRemindedThrough(date: LocalDate?) {
+        store.edit { if (date == null) it -= REMINDED_THROUGH else it[REMINDED_THROUGH] = date.toString() }
+    }
+
     private fun <T> read(value: (Preferences) -> T): Flow<T> = store.data.map { value(it) }.distinctUntilChanged()
 
     private companion object {
         val CURRENCY = stringPreferencesKey("currency")
         val SAVE_WITH_BUTTON = booleanPreferencesKey("save_with_button")
         val APPEARANCE = stringPreferencesKey("appearance")
+        val DUE_REMINDERS = booleanPreferencesKey("due_reminders")
+        val REMINDED_THROUGH = stringPreferencesKey("reminded_through")
     }
 }

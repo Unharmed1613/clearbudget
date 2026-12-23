@@ -1,21 +1,23 @@
 package eu.clearbudget.app.ui
 
 import android.graphics.Bitmap
+import android.os.Build
+import android.os.ParcelFileDescriptor
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.Locales
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.Locales
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.intl.LocaleList
@@ -36,6 +38,15 @@ import org.junit.rules.RuleChain
 /** The app in German, whatever the phone is set to. */
 val germanPhone = DeviceConfigurationOverride.Locales(LocaleList("de-DE"))
 
+/** Grants the notification permission, as if the user had allowed it (Android 13 and newer). */
+fun allowNotifications() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    val instrumentation = InstrumentationRegistry.getInstrumentation()
+    val command = "pm grant ${instrumentation.targetContext.packageName} android.permission.POST_NOTIFICATIONS"
+    // Reading to the end waits until it is done.
+    ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(command)).use { it.readBytes() }
+}
+
 /** Runs the real app on a database in memory, in German and with the euro. */
 abstract class AppTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -52,10 +63,13 @@ abstract class AppTest {
                 settings.setCurrency("EUR")
                 settings.setSaveWithButton(false)
                 settings.setAppearance(Appearance.SYSTEM)
+                // Neither a notification nor the question for the permission gets in the way.
+                settings.setDueReminders(false)
             }
         }
 
         override fun after() {
+            runBlocking { settings.setDueReminders(true) }
             BudgetDb.instance = null
             db.close()
         }

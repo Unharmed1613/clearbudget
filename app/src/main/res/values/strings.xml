@@ -175,6 +175,18 @@
     <string name="interval_half_yearly">Every six months</string>
     <string name="interval_yearly">Yearly</string>
 
+    <!-- Notifications -->
+    <string name="settings_reminders">Notifications</string>
+    <string name="remind_when_due">Remind me when something is due</string>
+    <string name="remind_detail">At about 9 in the morning</string>
+    <string name="notifications_blocked">Android blocks notifications from clearbudget. Tap to allow them.</string>
+    <string name="reminder_channel">Due entries</string>
+    <string name="reminder_one">%s is due</string>
+    <plurals name="reminder_many">
+        <item quantity="one">%d entry is due</item>
+        <item quantity="other">%d entries are due</item>
+    </plurals>
+
     <!-- Settings -->
     <string name="menu_settings">Settings</string>
     <string name="settings_saving">Saving an entry</string>

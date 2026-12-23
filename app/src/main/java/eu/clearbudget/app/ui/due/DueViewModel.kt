@@ -14,6 +14,7 @@ import eu.clearbudget.app.data.Due
 import eu.clearbudget.app.data.Entry
 import eu.clearbudget.app.data.Settings
 import eu.clearbudget.app.data.toEntry
+import eu.clearbudget.app.reminders.Notifier
 import eu.clearbudget.app.ui.Message
 import eu.clearbudget.app.ui.Messages
 import eu.clearbudget.app.ui.MoneyFormat
@@ -30,7 +31,7 @@ import kotlinx.coroutines.withContext
 
 data class DueData(val due: List<Due>, val categories: Map<Long, Category>, val chosenCurrency: String?)
 
-class DueViewModel(application: Application) : AndroidViewModel(application) {
+class DueViewModel(private val application: Application) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
     private val taps = TapGuard()
 
@@ -63,6 +64,7 @@ class DueViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try {
                 withContext(NonCancellable) { block() }
+                Notifier.cancel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

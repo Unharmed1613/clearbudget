@@ -174,6 +174,18 @@
     <string name="interval_half_yearly">Halbjährlich</string>
     <string name="interval_yearly">Jährlich</string>
 
+    <!-- Notifications -->
+    <string name="settings_reminders">Benachrichtigungen</string>
+    <string name="remind_when_due">Erinnern, wenn etwas fällig ist</string>
+    <string name="remind_detail">Morgens gegen 9 Uhr</string>
+    <string name="notifications_blocked">Android blockiert Benachrichtigungen von clearbudget. Zum Erlauben antippen.</string>
+    <string name="reminder_channel">Fällige Buchungen</string>
+    <string name="reminder_one">%s ist fällig</string>
+    <plurals name="reminder_many">
+        <item quantity="one">%d Buchung ist fällig</item>
+        <item quantity="other">%d Buchungen sind fällig</item>
+    </plurals>
+
     <!-- Settings -->
     <string name="menu_settings">Einstellungen</string>
     <string name="settings_saving">Buchung speichern</string>

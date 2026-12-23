@@ -1,5 +1,7 @@
 package eu.clearbudget.app.ui.settings
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -17,6 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -28,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -50,8 +55,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import eu.clearbudget.app.BuildConfig
 import eu.clearbudget.app.R
 import eu.clearbudget.app.data.Appearance
+import eu.clearbudget.app.reminders.NotificationPermission
 import eu.clearbudget.app.ui.BackButton
 import eu.clearbudget.app.ui.ClearTopBar
+import eu.clearbudget.app.ui.NotificationHint
 import eu.clearbudget.app.ui.currencyFor
 import eu.clearbudget.app.ui.currentLocale
 import eu.clearbudget.app.ui.theme.clearColors
@@ -82,6 +89,9 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
                     onClick = { currencyDialog = true },
                 )
             }
+            SectionTitle(stringResource(R.string.settings_reminders))
+            Group { ReminderRow(data.dueReminders, viewModel::setDueReminders) }
+            if (data.dueReminders) NotificationHint(Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
             SectionTitle(stringResource(R.string.settings_appearance))
             Group(Modifier.selectableGroup()) {
                 for (option in Appearance.entries) {
@@ -155,6 +165,32 @@ internal fun ChoiceRow(title: String, selected: Boolean, detail: String? = null,
             Text(title, style = MaterialTheme.typography.bodyLarge, color = c.heading)
             detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = c.body) }
         }
+    }
+}
+
+/** Switching it on also asks for the permission if it is missing. */
+@Composable
+private fun ReminderRow(on: Boolean, onChange: (Boolean) -> Unit) {
+    val c = clearColors
+    val context = LocalContext.current
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .toggleable(value = on, role = Role.Switch) {
+                onChange(it)
+                if (it && !NotificationPermission.isGranted(context)) NotificationPermission.name?.let(request::launch)
+            }
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.remind_when_due), style = MaterialTheme.typography.bodyLarge, color = c.heading)
+            Text(stringResource(R.string.remind_detail), style = MaterialTheme.typography.bodyMedium, color = c.body)
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(checked = on, onCheckedChange = null)
     }
 }
 

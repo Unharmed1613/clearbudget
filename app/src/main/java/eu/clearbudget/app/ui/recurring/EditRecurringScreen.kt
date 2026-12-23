@@ -1,5 +1,7 @@
 package eu.clearbudget.app.ui.recurring
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
@@ -15,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.AmountInput
+import eu.clearbudget.app.reminders.NotificationPermission
 import eu.clearbudget.app.ui.BackButton
 import eu.clearbudget.app.ui.ClearTopBar
 import eu.clearbudget.app.ui.EntryForm
@@ -33,6 +36,14 @@ fun EditRecurringScreen(onBack: () -> Unit, viewModel: EditRecurringViewModel = 
     val currency by viewModel.currency.collectAsStateWithLifecycle()
     val done by viewModel.done.collectAsStateWithLifecycle()
     LaunchedEffect(done) { if (done) onBack() }
+    val askPermission by viewModel.askPermission.collectAsStateWithLifecycle()
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { viewModel.permissionAnswered() }
+    LaunchedEffect(askPermission) {
+        if (askPermission) {
+            viewModel.permissionRequested()
+            NotificationPermission.name?.let(request::launch) ?: viewModel.permissionAnswered()
+        }
+    }
     Scaffold(
         containerColor = clearColors.page,
         topBar = {

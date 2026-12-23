@@ -8,6 +8,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
@@ -141,7 +142,10 @@ interface BudgetDao {
     @Query("SELECT * FROM entry WHERE categoryId = :categoryId AND date >= :from AND date < :until ORDER BY date DESC, createdAt DESC, id DESC")
     fun observeEntriesOf(categoryId: Long, from: LocalDate, until: LocalDate): Flow<List<EntryEntity>>
     @Query("SELECT MIN(date) AS oldest, MAX(date) AS newest FROM entry") fun observeEntryDates(): Flow<EntryDates>
-    @Query("SELECT EXISTS(SELECT 1 FROM entry) OR EXISTS(SELECT 1 FROM budget WHERE amount IS NOT NULL)")
+    @Query(
+        "SELECT EXISTS(SELECT 1 FROM entry) OR EXISTS(SELECT 1 FROM budget WHERE amount IS NOT NULL) " +
+            "OR EXISTS(SELECT 1 FROM recurring) OR EXISTS(SELECT 1 FROM due)",
+    )
     fun observeHasAmounts(): Flow<Boolean>
     @Query("SELECT categoryId, kind, SUM(amount) AS amount FROM entry WHERE date >= :from AND date < :until GROUP BY categoryId, kind")
     fun observeSums(from: LocalDate, until: LocalDate): Flow<List<CategorySum>>
@@ -155,7 +159,19 @@ interface BudgetDao {
     @Query("DELETE FROM entry WHERE id = :id") suspend fun deleteEntry(id: Long)
 
     @Insert suspend fun insertRecurring(recurring: RecurringEntity): Long
+    @Update suspend fun updateRecurring(recurring: RecurringEntity)
+    @Query("SELECT * FROM recurring") fun observeRecurring(): Flow<List<RecurringEntity>>
+    @Query("SELECT * FROM recurring") suspend fun allRecurring(): List<RecurringEntity>
+    @Query("SELECT * FROM recurring WHERE id = :id") suspend fun recurring(id: Long): RecurringEntity?
+    /** Takes its Due entries along (foreign key). */
+    @Query("DELETE FROM recurring WHERE id = :id") suspend fun deleteRecurring(id: Long)
     @Insert suspend fun insertDue(due: DueEntity): Long
+    /** Leaves out dates of a Recurring entry that are open already. */
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertNewDue(due: List<DueEntity>)
+    @Query("SELECT * FROM due ORDER BY date, id") fun observeDue(): Flow<List<DueEntity>>
+    @Query("SELECT * FROM due WHERE id = :id") suspend fun due(id: Long): DueEntity?
+    @Query("SELECT * FROM due WHERE recurringId = :recurringId ORDER BY date, id") suspend fun dueOf(recurringId: Long): List<DueEntity>
+    @Query("DELETE FROM due WHERE id = :id") suspend fun deleteDue(id: Long)
     @Insert suspend fun insertBudget(budget: BudgetEntity): Long
     @Query("SELECT * FROM budget") suspend fun budgets(): List<BudgetEntity>
     @Query("SELECT * FROM budget") fun observeBudgets(): Flow<List<BudgetEntity>>

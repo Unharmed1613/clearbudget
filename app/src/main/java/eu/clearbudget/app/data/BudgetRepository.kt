@@ -6,6 +6,7 @@ import eu.clearbudget.app.core.BudgetMonth
 import eu.clearbudget.app.core.Budgets
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetsIn as budgetsOf
+import eu.clearbudget.app.core.occurrences
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -47,7 +48,7 @@ class BudgetRepository(private val db: BudgetDb) {
     /** Newest day first; within a day the last added first. */
     val entries: Flow<List<Entry>> = dao.observeEntries().map { list -> list.map { it.toDomain() } }
 
-    /** True once an amount is stored, in an Entry or a budget; from then on the currency is fixed (ADR 0001). */
+    /** True once an amount is stored, in an Entry, a budget, a Recurring or a Due entry; from then on the currency is fixed (ADR 0001). */
     val hasAmounts: Flow<Boolean> = dao.observeHasAmounts().distinctUntilChanged()
 
     /** The days of the oldest and the newest Entry, or null without Entries. */
@@ -99,6 +100,101 @@ class BudgetRepository(private val db: BudgetDb) {
     /** Puts a deleted Entry back under the same id. */
     suspend fun restore(entry: Entry) {
         dao.insertEntry(entry.toEntity())
+    }
+
+    /** Recurring entries, the next one due first. */
+    val recurring: Flow<List<Recurring>> = dao.observeRecurring().map { list ->
+        list.map { it.toDomain() }.sortedWith(compareBy({ it.next }, { it.name }, { it.id }))
+    }
+
+    /** Open Due entries, oldest first. */
+    val due: Flow<List<Due>> = dao.observeDue().map { list -> list.map { it.toDomain() } }
+
+    suspend fun recurringEntry(id: Long): Recurring? = dao.recurring(id)?.toDomain()
+
+    suspend fun dueEntry(id: Long): Due? = dao.due(id)?.toDomain()
+
+    /** Creates the Due entries of all dates up to [today]; running it again changes nothing. */
+    suspend fun generateDue(today: LocalDate) = db.withTransaction {
+        for (recurring in dao.allRecurring()) generateDue(recurring, today)
+    }
+
+    /** [RecurringEntity.generatedThrough] never goes back, so a clock set back creates nothing twice. */
+    private suspend fun generateDue(recurring: RecurringEntity, today: LocalDate) {
+        if (recurring.generatedThrough != null && recurring.generatedThrough >= today) return
+        val dates = occurrences(recurring.anchor, recurring.interval, recurring.generatedThrough, today)
+        dao.insertNewDue(
+            dates.map {
+                DueEntity(
+                    recurringId = recurring.id, accountId = recurring.accountId, date = it, name = recurring.name,
+                    kind = recurring.kind, amount = recurring.amount, categoryId = recurring.categoryId,
+                )
+            },
+        )
+        dao.updateRecurring(recurring.copy(generatedThrough = today))
+    }
+
+    /**
+     * Adds (id 0) or changes a Recurring entry and creates what is due by [today]. Open Due entries stay
+     * as they are; a change counts from the next date on.
+     */
+    suspend fun saveRecurring(id: Long, draft: RecurringDraft, today: LocalDate): Long = db.withTransaction {
+        require(draft.name.isNotBlank()) { "A Recurring entry needs a name" }
+        require(draft.amount > 0) { "The amount must be more than 0, was ${draft.amount}" }
+        require(dao.category(draft.categoryId)?.kind == draft.kind) { "The category must be of the same kind" }
+        val saved = if (id == 0L) {
+            val new = RecurringEntity(
+                name = draft.name, kind = draft.kind, amount = draft.amount, categoryId = draft.categoryId, interval = draft.interval,
+                anchor = requireNotNull(draft.next) { "A new Recurring entry needs a date" }, generatedThrough = null,
+            )
+            new.copy(id = dao.insertRecurring(new))
+        } else {
+            // Read again here: Due entries may have been created while the form was open.
+            val old = checkNotNull(dao.recurring(id)) { "No recurring entry $id" }
+            old.copy(
+                name = draft.name, kind = draft.kind, amount = draft.amount, categoryId = draft.categoryId, interval = draft.interval,
+                anchor = draft.next ?: old.anchor,
+                generatedThrough = if (draft.next == null) old.generatedThrough else null,
+            ).also { dao.updateRecurring(it) }
+        }
+        generateDue(saved, today)
+        saved.id
+    }
+
+    /** Deletes a Recurring entry with its open Due entries; Entries stay. Can be undone with [restoreRecurring]. */
+    suspend fun deleteRecurring(id: Long): DeletedRecurring? = db.withTransaction {
+        dao.recurring(id)?.let { recurring ->
+            val due = dao.dueOf(id).map { it.toDomain() }
+            dao.deleteRecurring(id)
+            DeletedRecurring(recurring.toDomain(), due)
+        }
+    }
+
+    suspend fun restoreRecurring(deleted: DeletedRecurring) = db.withTransaction {
+        dao.insertRecurring(deleted.recurring.toEntity())
+        deleted.due.forEach { dao.insertDue(it.toEntity()) }
+    }
+
+    /** Turns a Due entry into [entry]; null if it is gone, for example after a double tap. */
+    suspend fun addDue(id: Long, entry: Entry): AddedDue? = db.withTransaction {
+        dao.due(id)?.toDomain()?.let { due ->
+            dao.deleteDue(id)
+            AddedDue(due, dao.insertEntry(entry.toEntity()))
+        }
+    }
+
+    suspend fun undoAddDue(added: AddedDue) = db.withTransaction {
+        dao.deleteEntry(added.entryId)
+        restoreDue(added.due)
+    }
+
+    /** Drops a Due entry and returns it, so that it can be [restoreDue]d. */
+    suspend fun skipDue(id: Long): Due? = db.withTransaction {
+        dao.due(id)?.toDomain()?.also { dao.deleteDue(id) }
+    }
+
+    suspend fun restoreDue(due: Due) {
+        dao.insertDue(due.toEntity())
     }
 
     /** How many Entries, Recurring entries and Due entries use the category. */

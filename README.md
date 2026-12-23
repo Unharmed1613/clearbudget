@@ -2,7 +2,7 @@
 
 A plain Android app to log an expense in two seconds: type the amount, tap a category, done. See at any time where your money goes and how much of your monthly budget is left. No ads, no account, no tracking, no internet permission. Your data stays on your phone.
 
-Status: in development. Adding, changing and deleting entries, managing categories, budgets, the monthly overview, search and filter work; recurring entries, receipts and backup follow. See [GLOSSARY.md](GLOSSARY.md) for the domain language and [docs/adr](docs/adr) for the key decisions.
+Status: in development. Adding, changing and deleting entries, managing categories, budgets, the monthly overview, search and filter, recurring entries and their reminder work; receipts and backup follow. See [GLOSSARY.md](GLOSSARY.md) for the domain language and [docs/adr](docs/adr) for the key decisions.
 
 Kotlin and Jetpack Compose, Android 8.0 and newer.
 

@@ -108,6 +108,7 @@ class EntryFormActions(
  *
  * @param date null means today
  * @param tapSaves tapping a category saves at once, which is what it then says to TalkBack
+ * @param saveLabel what the save button says
  */
 @Composable
 fun EntryForm(
@@ -123,6 +124,7 @@ fun EntryForm(
     tapSaves: Boolean,
     actions: EntryFormActions,
     modifier: Modifier = Modifier,
+    saveLabel: Int = R.string.save,
     header: @Composable () -> Unit = {},
 ) {
     val amount = money.typed(input)
@@ -145,7 +147,7 @@ fun EntryForm(
                     DetailButtons(date, today, kind, note, actions)
                     grid(Modifier.weight(1f))
                     // Not below the number pad: its keys need the height.
-                    actions.onSave?.let { SaveButton(it) }
+                    actions.onSave?.let { SaveButton(saveLabel, it) }
                 }
                 Column(Modifier.weight(0.8f).fillMaxHeight()) {
                     AmountLine(amount, input, missing, height = 48.dp)
@@ -160,7 +162,7 @@ fun EntryForm(
                 DetailButtons(date, today, kind, note, actions)
                 grid(Modifier.weight(1f))
                 NumberPad(money, actions.onKey, actions.onClear, Modifier.height(padHeight).fillMaxWidth())
-                actions.onSave?.let { SaveButton(it) }
+                actions.onSave?.let { SaveButton(saveLabel, it) }
             }
         }
     }
@@ -349,9 +351,9 @@ private fun CategoryTile(category: Category, marked: Boolean, spokenAmount: Stri
 }
 
 @Composable
-internal fun SaveButton(onSave: () -> Unit) {
+internal fun SaveButton(label: Int = R.string.save, onSave: () -> Unit) {
     Button(onClick = onSave, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 48.dp)) {
-        Text(stringResource(R.string.save), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
     }
 }
 

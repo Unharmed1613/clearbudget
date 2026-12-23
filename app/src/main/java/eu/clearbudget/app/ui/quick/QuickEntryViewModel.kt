@@ -29,7 +29,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,6 +44,8 @@ data class QuickEntryData(
     /** Expenses and Total budget of the same month; no budget is null. */
     val spent: Long,
     val totalBudget: Long?,
+    /** How many Due entries wait. */
+    val dueCount: Int,
 )
 
 /** What is missing before the input can be saved. */
@@ -69,8 +73,9 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
             val month = budgetMonthOf(it, MONTH_START)
             combine(repository.spentIn(month), repository.budgetsIn(month)) { spent, budgets -> spent to budgets.total }
         },
-    ) { categories, currency, saveWithButton, (spent, totalBudget) ->
-        QuickEntryData(categories, currency, saveWithButton, spent, totalBudget)
+        repository.due.map { it.size }.distinctUntilChanged(),
+    ) { categories, currency, saveWithButton, (spent, totalBudget), dueCount ->
+        QuickEntryData(categories, currency, saveWithButton, spent, totalBudget, dueCount)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun setToday(date: LocalDate) { today.value = date }

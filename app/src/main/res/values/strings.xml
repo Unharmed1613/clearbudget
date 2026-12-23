@@ -144,6 +144,20 @@
     <string name="budgets_from_now">Budgets are optional and apply from this month on. Earlier months stay as they were.</string>
     <string name="budgets_exceed_total">The category budgets add up to %1$s, more than the total budget.</string>
 
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="one">%d due</item>
+        <item quantity="other">%d due</item>
+    </plurals>
+    <string name="show_due">Show due entries</string>
+    <string name="due_title">Due</string>
+    <string name="nothing_due">Nothing due</string>
+    <string name="due_add">Add</string>
+    <string name="due_change">Change</string>
+    <string name="due_skip">Skip</string>
+    <string name="due_skipped">%s skipped</string>
+    <string name="add_due_entry">Add due entry</string>
+
     <!-- Settings -->
     <string name="menu_settings">Settings</string>
     <string name="settings_saving">Saving an entry</string>

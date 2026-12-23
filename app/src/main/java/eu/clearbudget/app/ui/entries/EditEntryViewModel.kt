@@ -12,11 +12,14 @@ import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
 import eu.clearbudget.app.data.Category
+import eu.clearbudget.app.data.Entry
 import eu.clearbudget.app.data.Settings
+import eu.clearbudget.app.data.toEntry
 import eu.clearbudget.app.ui.Message
 import eu.clearbudget.app.ui.Messages
 import eu.clearbudget.app.ui.MoneyFormat
 import eu.clearbudget.app.ui.Route
+import eu.clearbudget.app.ui.due.showAdded
 import eu.clearbudget.app.ui.quick.Missing
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
@@ -24,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -34,6 +38,9 @@ class EditEntryViewModel(application: Application, private val handle: SavedStat
     private val repository = BudgetRepository(BudgetDb.shared(application))
     private val settings = Settings(application)
     private val id = handle.toRoute<Route.EditEntry>().id
+
+    /** True if this is a Due entry, which becomes an Entry only by saving. */
+    val isDue = handle.toRoute<Route.EditEntry>().due
 
     private val _state = MutableStateFlow<EditEntryState?>(null)
 
@@ -63,7 +70,7 @@ class EditEntryViewModel(application: Application, private val handle: SavedStat
     fun load(fractionDigits: Int) {
         if (_state.value != null || _done.value) return
         viewModelScope.launch {
-            val entry = repository.entry(id)
+            val entry = if (isDue) repository.dueEntry(id)?.toEntry(System.currentTimeMillis()) else repository.entry(id)
             if (entry == null) {
                 _done.value = true
                 return@launch
@@ -90,7 +97,13 @@ class EditEntryViewModel(application: Application, private val handle: SavedStat
             _missing.value = if (state.input.toMinor(money.fractionDigits) == 0L) Missing.AMOUNT else Missing.CATEGORY
             return
         }
-        once { repository.update(entry) }
+        once { if (isDue) addDue(entry.copy(createdAt = System.currentTimeMillis()), money) else repository.update(entry) }
+    }
+
+    private suspend fun addDue(entry: Entry, money: MoneyFormat) {
+        val added = repository.addDue(id, entry) ?: return
+        val category = repository.categories.first().firstOrNull { it.id == entry.categoryId }
+        showAdded(repository, added, entry, category, money)
     }
 
     /** Deletes without asking; "Undo" brings the Entry back as it was stored. */

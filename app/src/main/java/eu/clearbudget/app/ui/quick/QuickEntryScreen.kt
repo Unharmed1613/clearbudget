@@ -8,12 +8,16 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,6 +34,7 @@ import eu.clearbudget.app.ui.theme.clearColors
 /** The screen the app opens on: type an amount, tap a category, saved. */
 @Composable
 fun QuickEntryScreen(
+    onDue: () -> Unit,
     menu: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: QuickEntryViewModel = viewModel(),
@@ -77,6 +82,13 @@ fun QuickEntryScreen(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
+                if (data.dueCount > 0) {
+                    val showDue = stringResource(R.string.show_due)
+                    TextButton(
+                        onClick = onDue,
+                        modifier = Modifier.heightIn(min = 48.dp).semantics { onClick(showDue) { onDue(); true } },
+                    ) { Text(pluralStringResource(R.plurals.due_count, data.dueCount, data.dueCount), maxLines = 1) }
+                }
                 menu()
             }
         },

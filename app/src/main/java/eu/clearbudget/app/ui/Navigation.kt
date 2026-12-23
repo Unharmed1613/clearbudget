@@ -53,6 +53,7 @@ import eu.clearbudget.app.ui.budgets.BudgetsScreen
 import eu.clearbudget.app.ui.budgets.EditBudgetScreen
 import eu.clearbudget.app.ui.categories.CategoriesScreen
 import eu.clearbudget.app.ui.categories.EditCategoryScreen
+import eu.clearbudget.app.ui.due.DueScreen
 import eu.clearbudget.app.ui.entries.EditEntryScreen
 import eu.clearbudget.app.ui.entries.EntriesScreen
 import eu.clearbudget.app.ui.overview.CategoryEntriesScreen
@@ -76,8 +77,11 @@ sealed interface Route {
     /** The Entries of one category in the month that begins on [monthStart], an ISO date. */
     @Serializable data class CategoryEntries(val categoryId: Long, val monthStart: String) : Route
 
-    /** One Entry to change or delete. */
-    @Serializable data class EditEntry(val id: Long) : Route
+    /** One Entry to change or delete; with [due], [id] is a Due entry that is changed and then added. */
+    @Serializable data class EditEntry(val id: Long, val due: Boolean = false) : Route
+
+    /** The Due entries. */
+    @Serializable data object Due : Route
 
     @Serializable data object Categories : Route
 
@@ -128,8 +132,12 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                 enterTransition = { fadeIn(tween(150)) },
                 exitTransition = { fadeOut(tween(100)) },
             ) {
-                composable<Route.Add> {
-                    QuickEntryScreen(menu = menu, modifier = Modifier.windowInsetsPadding(sides))
+                composable<Route.Add> { entry ->
+                    QuickEntryScreen(
+                        onDue = { navController.from(entry) { navigate(Route.Due) } },
+                        menu = menu,
+                        modifier = Modifier.windowInsetsPadding(sides),
+                    )
                 }
                 composable<Route.Entries> { entry ->
                     EntriesScreen(
@@ -152,6 +160,12 @@ fun ClearBudgetApp(navController: NavHostController = rememberNavController()) {
                     )
                 }
                 composable<Route.EditEntry> { entry -> EditEntryScreen(onBack = { navController.from(entry) { popBackStack() } }) }
+                composable<Route.Due> { entry ->
+                    DueScreen(
+                        onBack = { navController.from(entry) { popBackStack() } },
+                        onChange = { id -> navController.from(entry) { openForm(Route.EditEntry(id, due = true)) } },
+                    )
+                }
                 composable<Route.Categories> { entry ->
                     CategoriesScreen(
                         onBack = { navController.from(entry) { popBackStack() } },

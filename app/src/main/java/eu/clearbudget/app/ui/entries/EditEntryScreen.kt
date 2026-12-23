@@ -24,7 +24,7 @@ import eu.clearbudget.app.ui.rememberMoneyFormat
 import eu.clearbudget.app.ui.rememberToday
 import eu.clearbudget.app.ui.theme.clearColors
 
-/** Changes or deletes one Entry, with the same parts as Quick entry. */
+/** Changes or deletes one Entry, or changes and adds a Due entry, with the same parts as Quick entry. */
 @Composable
 fun EditEntryScreen(onBack: () -> Unit, viewModel: EditEntryViewModel = viewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -37,11 +37,13 @@ fun EditEntryScreen(onBack: () -> Unit, viewModel: EditEntryViewModel = viewMode
         containerColor = clearColors.page,
         topBar = {
             ClearTopBar(
-                stringResource(R.string.edit_entry),
+                stringResource(if (viewModel.isDue) R.string.add_due_entry else R.string.edit_entry),
                 navigationIcon = { BackButton(onBack) },
                 actions = {
-                    IconButton(onClick = viewModel::delete) {
-                        Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+                    if (!viewModel.isDue) {
+                        IconButton(onClick = viewModel::delete) {
+                            Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+                        }
                     }
                 },
             )
@@ -72,6 +74,7 @@ fun EditEntryScreen(onBack: () -> Unit, viewModel: EditEntryViewModel = viewMode
                 onSave = { viewModel.save(money) },
             ),
             modifier = Modifier.padding(padding),
+            saveLabel = if (viewModel.isDue) R.string.due_add else R.string.save,
         )
     }
 }

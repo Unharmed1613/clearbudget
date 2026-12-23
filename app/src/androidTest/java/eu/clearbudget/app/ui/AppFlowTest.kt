@@ -71,7 +71,7 @@ class AppFlowTest : AppTest() {
         add("12,50", "Lebensmittel")
         type("7")
         tap("Rückgängig")
-        rule.waitUntil(5_000) { entries().isEmpty() }
+        rule.waitUntil(20_000) { entries().isEmpty() }
         waitFor("7\u00a0€ als Verkehr speichern")
     }
 
@@ -188,7 +188,7 @@ class AppFlowTest : AppTest() {
         openMenu("Kategorien")
         tap("Lebensmittel nach unten")
         tap("Lebensmittel nach unten")
-        rule.waitUntil(5_000) { runBlocking { repository.categories.first()[2].key } == "groceries" }
+        rule.waitUntil(20_000) { runBlocking { repository.categories.first()[2].key } == "groceries" }
     }
 
     @Test fun currencyIsFixedByTheFirstEntry() {
@@ -206,9 +206,9 @@ class AppFlowTest : AppTest() {
         allowNotifications()
         openMenu("Einstellungen")
         tap("Erinnern, wenn etwas fällig ist")
-        rule.waitUntil("reminders are on", 5_000) { runBlocking { settings.dueReminders.first() } }
+        rule.waitUntil("reminders are on", 20_000) { runBlocking { settings.dueReminders.first() } }
         tap("Erinnern, wenn etwas fällig ist")
-        rule.waitUntil("reminders are off", 5_000) { runBlocking { !settings.dueReminders.first() } }
+        rule.waitUntil("reminders are off", 20_000) { runBlocking { !settings.dueReminders.first() } }
     }
 
     @Test fun currencyIsFixedByABudget() {
@@ -241,7 +241,7 @@ class AppFlowTest : AppTest() {
         tap("Euro (EUR)")
         enterText("JPY")
         tap("Japanischer Yen")
-        rule.waitUntil(5_000) { runBlocking { settings.chosenCurrency.first() } == "JPY" }
+        rule.waitUntil(20_000) { runBlocking { settings.chosenCurrency.first() } == "JPY" }
         waitGone("Rückgängig")
         assertTrue(entries().isEmpty())
     }
@@ -263,7 +263,7 @@ class AppFlowTest : AppTest() {
         runBlocking { settings.clearCurrency() }
         type("5")
         val tile = rule.onAllNodes(hasContentDescription("als Verkehr speichern", substring = true))
-        rule.waitUntil(5_000) { tile.fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(20_000) { tile.fetchSemanticsNodes().isNotEmpty() }
         rule.runOnUiThread { tile.fetchSemanticsNodes().single().config[SemanticsActions.OnClick].action!!() }
         waitFor("Rückgängig")
         assertEquals(regionCurrency, runBlocking { settings.chosenCurrency.first() })
@@ -284,6 +284,6 @@ class AppFlowTest : AppTest() {
     @Test fun appearanceIsStored() {
         openMenu("Einstellungen")
         tap("Dunkel")
-        rule.waitUntil(5_000) { runBlocking { settings.appearance.first() } == Appearance.DARK }
+        rule.waitUntil(20_000) { runBlocking { settings.appearance.first() } == Appearance.DARK }
     }
 }

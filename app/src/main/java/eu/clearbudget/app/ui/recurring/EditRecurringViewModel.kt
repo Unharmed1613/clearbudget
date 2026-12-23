@@ -74,7 +74,7 @@ class EditRecurringViewModel(private val application: Application, private val h
                 return@launch
             }
             if (_state.value != null) return@launch
-            val state = stored?.let { RecurringState.of(it, fractionDigits) } ?: RecurringState(next = LocalDate.now())
+            val state = stored?.let { RecurringState.of(it, fractionDigits) } ?: RecurringState()
             _state.value = state.withSavedChanges()
         }
     }
@@ -88,19 +88,20 @@ class EditRecurringViewModel(private val application: Application, private val h
         handle[KIND] = new.kind.name
         handle[CATEGORY] = new.categoryId
         handle[INTERVAL] = new.interval.name
-        handle[NEXT] = new.next.toString()
+        handle[NEXT] = new.next?.toString()
     }
 
     fun save(money: MoneyFormat) {
         val state = _state.value ?: return
-        val draft = state.toDraft(money.fractionDigits)
+        val today = LocalDate.now()
+        val draft = state.toDraft(money.fractionDigits, today)
         if (draft == null) {
             _missing.value = state.missing(money.fractionDigits)
             return
         }
         once {
             settings.pinCurrency(money.currencyCode)
-            repository.saveRecurring(id, draft, LocalDate.now())
+            repository.saveRecurring(id, draft, today)
             if (isNew && settings.dueReminders.first() && !NotificationPermission.isGranted(application)) {
                 // Remembered, so that it is not added again if the system ends the app while it asks.
                 handle[SAVED] = true
@@ -145,7 +146,7 @@ class EditRecurringViewModel(private val application: Application, private val h
             kind = Kind.valueOf(kindName),
             categoryId = handle[CATEGORY],
             interval = Interval.valueOf(handle[INTERVAL] ?: interval.name),
-            next = handle.get<String>(NEXT)?.let(LocalDate::parse) ?: next,
+            next = handle.get<String>(NEXT)?.let(LocalDate::parse),
         )
     }
 

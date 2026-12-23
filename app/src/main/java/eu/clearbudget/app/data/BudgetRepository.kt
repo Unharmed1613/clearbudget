@@ -151,10 +151,12 @@ class BudgetRepository(private val db: BudgetDb) {
         } else {
             // Read again here: Due entries may have been created while the form was open.
             val old = checkNotNull(dao.recurring(id)) { "No recurring entry $id" }
+            // Another interval counts from the date that is next now, not from what the form showed.
+            val start = draft.next ?: old.toDomain().next.takeIf { draft.interval != old.interval }
             old.copy(
                 name = draft.name, kind = draft.kind, amount = draft.amount, categoryId = draft.categoryId, interval = draft.interval,
-                anchor = draft.next ?: old.anchor,
-                generatedThrough = if (draft.next == null) old.generatedThrough else null,
+                anchor = start ?: old.anchor,
+                generatedThrough = if (start == null) old.generatedThrough else null,
             ).also { dao.updateRecurring(it) }
         }
         generateDue(saved, today)

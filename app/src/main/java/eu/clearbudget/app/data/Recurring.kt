@@ -21,8 +21,9 @@ data class Recurring(
 }
 
 /**
- * What the form saves. [next] null keeps the dates as they are; set it only if date or interval were changed,
+ * What the form saves. [next] null keeps the dates as they are; set it only if the user picked another date,
  * because counting starts anew from it and a rule for the 31st would otherwise turn into one for the 28th.
+ * A new one always needs it.
  */
 data class RecurringDraft(
     val name: String,

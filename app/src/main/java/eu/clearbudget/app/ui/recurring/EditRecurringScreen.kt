@@ -68,7 +68,7 @@ fun EditRecurringScreen(onBack: () -> Unit, viewModel: EditRecurringViewModel = 
         EntryForm(
             money = money,
             input = form.input,
-            date = form.next,
+            date = form.shownNext(today),
             today = today,
             kind = form.kind,
             note = "",
@@ -79,7 +79,7 @@ fun EditRecurringScreen(onBack: () -> Unit, viewModel: EditRecurringViewModel = 
             actions = EntryFormActions(
                 onKey = { key -> viewModel.change { it.copy(input = it.input.press(key, money.fractionDigits)) } },
                 onClear = { viewModel.change { it.copy(input = AmountInput()) } },
-                onDate = { date -> viewModel.change { it.copy(next = date) } },
+                onDate = { date -> viewModel.change { it.withNext(date) } },
                 onKind = { kind -> viewModel.change { it.withKind(kind) } },
                 onNote = {},
                 onCategory = { category -> viewModel.change { it.copy(categoryId = category.id) } },

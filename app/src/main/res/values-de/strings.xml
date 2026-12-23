@@ -161,7 +161,7 @@
     <string name="menu_recurring">Wiederkehrend</string>
     <string name="no_recurring">Noch nichts Wiederkehrendes. Miete, Gehalt oder Versicherung einmal anlegen und bei jeder Fälligkeit nur noch bestätigen.</string>
     <string name="new_recurring">Neue wiederkehrende Buchung</string>
-    <string name="edit_recurring">Wiederkehrende Buchung ändern</string>
+    <string name="edit_recurring">Wiederkehrendes ändern</string>
     <string name="recurring_deleted">%s gelöscht</string>
     <string name="recurring_line">%1$s, nächste am %2$s</string>
     <string name="next_due">Nächste: %s</string>

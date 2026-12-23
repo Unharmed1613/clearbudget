@@ -18,7 +18,8 @@ data class RecurringState(
     val kind: Kind = Kind.EXPENSE,
     val categoryId: Long? = null,
     val interval: Interval = Interval.MONTHLY,
-    val next: LocalDate,
+    /** Only a date the user picked, so that a form left open never brings back one that has passed. */
+    val next: LocalDate? = null,
     /** As stored; null for a new one. */
     val original: Recurring? = null,
 ) {
@@ -26,6 +27,12 @@ data class RecurringState(
     fun withKind(kind: Kind): RecurringState = if (kind == this.kind) this else copy(kind = kind, categoryId = null)
 
     fun withName(name: String): RecurringState = copy(name = noteText(name, MAX_RECURRING_NAME_LENGTH))
+
+    /** Picking the date that is next anyway is no change. */
+    fun withNext(date: LocalDate): RecurringState = copy(next = date.takeIf { it != original?.next })
+
+    /** The next date as the form shows it; a new one starts [today]. */
+    fun shownNext(today: LocalDate): LocalDate = next ?: original?.next ?: today
 
     /** The first thing that is missing before this can be saved. */
     fun missing(fractionDigits: Int): Missing? = when {
@@ -36,10 +43,10 @@ data class RecurringState(
     }
 
     /** What to save, or null while something is [missing]. */
-    fun toDraft(fractionDigits: Int): RecurringDraft? {
+    fun toDraft(fractionDigits: Int, today: LocalDate): RecurringDraft? {
         if (categoryId == null || missing(fractionDigits) != null) return null
-        val datesChanged = original == null || next != original.next || interval != original.interval
-        return RecurringDraft(name.trim(), kind, input.toMinor(fractionDigits), categoryId, interval, next.takeIf { datesChanged })
+        val date = if (original == null) shownNext(today) else next
+        return RecurringDraft(name.trim(), kind, input.toMinor(fractionDigits), categoryId, interval, date)
     }
 
     companion object {
@@ -49,7 +56,6 @@ data class RecurringState(
             kind = recurring.kind,
             categoryId = recurring.categoryId,
             interval = recurring.interval,
-            next = recurring.next,
             original = recurring,
         )
     }

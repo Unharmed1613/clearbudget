@@ -2,6 +2,7 @@ package eu.clearbudget.app.data
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import eu.clearbudget.app.core.Interval
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import java.time.LocalDate
@@ -45,6 +46,17 @@ class ManyEntriesTest {
             val overview = measureTimeMillis { assertEquals(categories.size, repository.sumsIn(month).first().size) }
             assertTrue("Reading the overview took $overview ms", overview < 500)
             assertEquals(10_000, repository.entries.first().size)
+
+            // Fifty weekly Recurring entries, and the app was not opened for a year.
+            val yearAgo = today.minusYears(1)
+            repeat(50) { repository.saveRecurring(0, RecurringDraft("Rule $it", Kind.EXPENSE, 1_000, categories[0].id, Interval.WEEKLY, yearAgo), yearAgo) }
+            val catchingUp = measureTimeMillis { repository.generateDue(today) }
+            val due = repository.due.first().size
+            assertTrue("Only $due are due", due >= 50 * 52)
+            assertTrue("Creating $due Due entries took $catchingUp ms", catchingUp < 2_000)
+            val again = measureTimeMillis { repository.generateDue(today) }
+            assertTrue("Finding nothing new took $again ms", again < 200)
+            assertEquals(due, repository.due.first().size)
         } finally {
             db.close()
             // Kept on request, so that the app can be tried with it.

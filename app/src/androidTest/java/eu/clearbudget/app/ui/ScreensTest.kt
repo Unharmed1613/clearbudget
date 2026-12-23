@@ -21,8 +21,12 @@ import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import eu.clearbudget.app.R
+import eu.clearbudget.app.core.Interval
+import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.Entry
+import eu.clearbudget.app.data.RecurringDraft
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -67,6 +71,18 @@ class ScreensTest : AppTest() {
         // Overspent as soon as the rent counts in the same month; the groceries stay below theirs.
         repository.setBudget(null, 40_000, month)
         repository.setBudget(categories.getValue("groceries").id, 25_000, month)
+        repository.saveRecurring(
+            0, RecurringDraft("Miete", Kind.EXPENSE, 85_000, categories.getValue("housing").id, Interval.MONTHLY, today.minusMonths(1)), today,
+        )
+        repository.saveRecurring(
+            0,
+            RecurringDraft(
+                "Kfz-Versicherung mit einem langen Namen", Kind.EXPENSE, 123_456,
+                categories.getValue("insurance").id, Interval.YEARLY, today.plusDays(1),
+            ),
+            today,
+        )
+        Unit
     }
 
     private fun bounds(label: String): Rect =
@@ -97,6 +113,16 @@ class ScreensTest : AppTest() {
 
     private fun allScreens(name: String) {
         screenshot("$name-add")
+        tap("2 fällig")
+        waitFor("Überspringen")
+        screenshot("$name-due")
+        tap("Ändern")
+        waitFor("Fällige Buchung eintragen")
+        screenshot("$name-due-edit")
+        tap("Zurück")
+        waitFor("Überspringen")
+        tap("Zurück")
+        waitFor("2 fällig")
         tap("Buchungen")
         waitFor("Wochenmarkt")
         screenshot("$name-entries")
@@ -136,6 +162,20 @@ class ScreensTest : AppTest() {
         tap("Zurück")
         waitFor("Lebensmittel")
         tap("Zurück")
+        openMenu("Wiederkehrend")
+        waitFor("Miete")
+        screenshot("$name-recurring")
+        tap("Miete")
+        waitFor("Wiederkehrendes ändern")
+        screenshot("$name-recurring-edit")
+        tap("Monatlich")
+        waitFor("Vierteljährlich")
+        screenshot("$name-interval")
+        tapLast("Abbrechen")
+        waitGone("Vierteljährlich")
+        tap("Zurück")
+        waitFor("Neue wiederkehrende Buchung")
+        tap("Zurück")
         openMenu("Kategorien")
         waitFor("Wohnen")
         screenshot("$name-categories")
@@ -158,6 +198,17 @@ class ScreensTest : AppTest() {
         show(dark = false, override = DeviceConfigurationOverride.Locales(LocaleList("en-US")))
         waitFor("Groceries")
         screenshot("en-add")
+        tap("2 due")
+        waitFor("Skip")
+        screenshot("en-due")
+        tap("Back")
+        waitFor("2 due")
+        tap("More options")
+        // The menu is a window of its own and keeps the language of the phone.
+        tap(rule.activity.getString(R.string.menu_recurring))
+        waitFor("New recurring entry")
+        screenshot("en-recurring")
+        tap("Back")
         tap("Entries")
         waitFor("Today")
         screenshot("en-entries")
@@ -223,6 +274,14 @@ class ScreensTest : AppTest() {
         tap("Zurück")
         waitFor("Lebensmittel")
         tap("Zurück")
+        openMenu("Wiederkehrend")
+        tap("Miete")
+        waitFor("Wiederkehrendes ändern")
+        assertKeysLargeEnough(pixelsPerDp(800, 360))
+        screenshot("land-recurring-edit")
+        tap("Zurück")
+        waitFor("Neue wiederkehrende Buchung")
+        tap("Zurück")
         runBlocking { settings.setSaveWithButton(true) }
         tap("Eintragen")
         waitFor("Speichern")
@@ -243,5 +302,9 @@ class ScreensTest : AppTest() {
         waitFor("Previous month")
         waitFor("Groceries")
         screenshot("rtl-overview")
+        tap("Add")
+        tap("\u0662 due")
+        waitFor("Skip")
+        screenshot("rtl-due")
     }
 }

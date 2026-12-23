@@ -101,6 +101,18 @@ class RecurringRepositoryTest {
         assertEquals(listOf("2027-01-15", "2027-02-15"), dueDates())
     }
 
+    /** The form still showed the 31st when it became due and was handled. */
+    @Test fun aNewIntervalCountsFromTheDateThatIsNextNow() = runBlocking {
+        val id = repository.saveRecurring(0, draft(), today)
+        repository.generateDue(d("2026-12-31"))
+        repository.skipDue(due().single().id)
+        repository.saveRecurring(id, draft(next = null, interval = Interval.YEARLY), d("2026-12-31"))
+        assertEquals(emptyList<Due>(), due())
+        assertEquals(d("2027-01-31"), repository.recurringEntry(id)!!.next)
+        repository.generateDue(d("2028-01-31"))
+        assertEquals(listOf("2027-01-31", "2028-01-31"), dueDates())
+    }
+
     @Test fun aDateThatIsAlreadyOpenIsNotDoubled() = runBlocking {
         val id = repository.saveRecurring(0, draft(next = "2026-12-23"), today)
         repository.saveRecurring(id, draft(next = "2026-12-23", interval = Interval.WEEKLY), today)

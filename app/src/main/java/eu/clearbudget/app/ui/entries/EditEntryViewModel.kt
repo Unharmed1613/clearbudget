@@ -102,7 +102,8 @@ class EditEntryViewModel(private val application: Application, private val handl
     }
 
     private suspend fun addDue(entry: Entry, money: MoneyFormat) {
-        val added = repository.addDue(id, entry) ?: return
+        // Fails if it was handled elsewhere meanwhile, instead of looking saved.
+        val added = checkNotNull(repository.addDue(id, entry)) { "No due entry $id" }
         Notifier.cancel(application)
         val category = repository.categories.first().firstOrNull { it.id == entry.categoryId }
         showAdded(repository, added, entry, category, money)

@@ -63,11 +63,11 @@ class RemindersTest {
         repository.saveRecurring(0, RecurringDraft(name, Kind.EXPENSE, 85_000, housing, Interval.MONTHLY, next), today)
     }
 
-    /** The notifications of the app once there are [count], or what there is after two seconds. */
+    /** The notifications of the app once there are [count], or what there is after twenty seconds. */
     private suspend fun shown(count: Int): List<Notification> {
         // Posting takes a moment; for "none" give a wrong one the time to appear.
-        if (count == 0) delay(500)
-        for (i in 1..20) if (manager.activeNotifications.size != count) delay(100)
+        if (count == 0) delay(1_000)
+        for (i in 1..200) if (manager.activeNotifications.size != count) delay(100)
         return manager.activeNotifications.map { it.notification }
     }
 

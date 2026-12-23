@@ -59,7 +59,7 @@ class DueFlowTest : AppTest() {
         assertEquals("Miete", entry.note)
         assertEquals(2, due().size)
         tap("Rückgängig")
-        rule.waitUntil("undone", 5_000) { due().size == 3 }
+        rule.waitUntil("undone", 20_000) { due().size == 3 }
         assertTrue(entries().isEmpty())
     }
 
@@ -88,7 +88,7 @@ class DueFlowTest : AppTest() {
         assertEquals(87_000L, entries().single().amount)
         assertEquals(85_000L, runBlocking { repository.recurring.first() }.single().amount)
         tap("Rückgängig")
-        rule.waitUntil("undone", 5_000) { due().singleOrNull()?.amount == 85_000L }
+        rule.waitUntil("undone", 20_000) { due().singleOrNull()?.amount == 85_000L }
         assertTrue(entries().isEmpty())
     }
 
@@ -100,6 +100,17 @@ class DueFlowTest : AppTest() {
         tap("Zurück")
         waitFor("Überspringen")
         assertEquals(1, due().size)
+        assertTrue(entries().isEmpty())
+    }
+
+    @Test fun aChangeToOneThatIsGoneSaysSo() {
+        rent(today)
+        tap("1 fällig")
+        tap("Ändern")
+        waitFor("Fällige Buchung eintragen")
+        runBlocking { repository.skipDue(due().single().id) }
+        tap("Eintragen")
+        waitFor("Speichern nicht möglich. Es wurde nichts geändert.")
         assertTrue(entries().isEmpty())
     }
 

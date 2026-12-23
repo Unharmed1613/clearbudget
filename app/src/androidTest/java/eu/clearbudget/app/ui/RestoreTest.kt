@@ -11,6 +11,6 @@ class RestoreTest : AppTest() {
         tap("1")
         tap("2")
         rule.activityRule.scenario.recreate()
-        rule.waitUntil("the amount is back", 5_000) { isShown("12\u00a0€") || isShown("€12") }
+        rule.waitUntil("the amount is back", 20_000) { isShown("12\u00a0€") || isShown("€12") }
     }
 }

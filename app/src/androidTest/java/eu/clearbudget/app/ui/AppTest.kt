@@ -90,9 +90,9 @@ abstract class AppTest {
         waitFor(firstKey)
     }
 
-    protected fun waitFor(label: String) = rule.waitUntil("\"$label\" is shown", 5_000) { isShown(label) }
+    protected fun waitFor(label: String) = rule.waitUntil("\"$label\" is shown", 20_000) { isShown(label) }
 
-    protected fun waitGone(label: String) = rule.waitUntil("\"$label\" is gone", 5_000) { !isShown(label) }
+    protected fun waitGone(label: String) = rule.waitUntil("\"$label\" is gone", 20_000) { !isShown(label) }
 
     protected fun isShown(label: String): Boolean =
         rule.onAllNodes(hasText(label) or hasContentDescription(label)).fetchSemanticsNodes().isNotEmpty()

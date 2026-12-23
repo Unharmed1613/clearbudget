@@ -15,6 +15,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DateRangePicker
+import androidx.compose.material3.DateRangePickerDefaults
 import androidx.compose.material3.DisplayMode
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -153,7 +154,15 @@ private fun RangeDialog(initial: Period.Range?, today: LocalDate, onPick: (Perio
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     ) {
-        DateRangePicker(state = state, showModeToggle = !small, modifier = Modifier.weight(1f, fill = false))
+        DateRangePicker(
+            state = state,
+            showModeToggle = !small,
+            // As by default, but not right at the edge of the dialog.
+            title = {
+                DateRangePickerDefaults.DateRangePickerTitle(state.displayMode, Modifier.padding(start = 64.dp, end = 12.dp, top = 16.dp))
+            },
+            modifier = Modifier.weight(1f, fill = false),
+        )
     }
 }
 

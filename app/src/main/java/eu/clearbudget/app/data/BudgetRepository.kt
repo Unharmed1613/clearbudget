@@ -4,12 +4,14 @@ import androidx.room.withTransaction
 import eu.clearbudget.app.core.BudgetChange
 import eu.clearbudget.app.core.BudgetMonth
 import eu.clearbudget.app.core.Budgets
+import eu.clearbudget.app.core.CategoryUse
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetsIn as budgetsOf
 import eu.clearbudget.app.core.occurrences
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 /** A Category; one of the starter set has a [key] (name from resources), all others a [name]. */
@@ -71,6 +73,12 @@ class BudgetRepository(private val db: BudgetDb) {
         .map { list -> budgetsOf(month, list.map { BudgetChange(it.categoryId, it.amount, it.validFrom) }) }
         .distinctUntilChanged()
 
+    /** What was spent of the budget of a category in [month]; null if it has none. */
+    suspend fun useOf(categoryId: Long, month: BudgetMonth): CategoryUse? {
+        val budget = budgetsIn(month).first().byCategory[categoryId] ?: return null
+        return CategoryUse(sumsIn(month).first().firstOrNull { it.categoryId == categoryId }?.amount ?: 0, budget)
+    }
+
     /**
      * Sets the budget of [categoryId] (null = Total budget) from [month] on; [amount] null removes it.
      * Earlier months keep theirs.
@@ -101,6 +109,11 @@ class BudgetRepository(private val db: BudgetDb) {
     suspend fun restore(entry: Entry) {
         dao.insertEntry(entry.toEntity())
     }
+
+    /** File names of all photos that Entries have. */
+    suspend fun usedReceipts(): Set<String> = dao.usedReceipts().toSet()
+
+    suspend fun isReceiptUsed(name: String): Boolean = dao.isReceiptUsed(name)
 
     /** Recurring entries, the next one due first. */
     val recurring: Flow<List<Recurring>> = dao.observeRecurring().map { list ->

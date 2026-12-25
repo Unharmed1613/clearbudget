@@ -3,9 +3,14 @@ package eu.clearbudget.app.ui
 import android.content.res.Resources
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.clearbudget.app.core.Budgets
+import eu.clearbudget.app.core.Interval
+import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
+import eu.clearbudget.app.data.Entry
+import eu.clearbudget.app.data.RecurringDraft
 import eu.clearbudget.app.data.defaultCurrencyCode
 import java.time.LocalDate
+import java.util.Locale
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -28,6 +33,47 @@ class BudgetFlowTest : AppTest() {
         tap("Speichern")
         waitGone("Speichern")
         tap("Zurück")
+    }
+
+    private fun budget(key: String, amount: Long) = runBlocking {
+        val id = repository.categories.first().first { it.key == key }.id
+        repository.setBudget(id, amount, budgetMonthOf(LocalDate.now(), 1))
+    }
+
+    @Test fun savingSaysWhatIsLeftOfTheCategory() {
+        budget("eating_out", 5_000)
+        add("12,50", "Essen gehen")
+        waitFor("12,50\u00a0€ gespeichert. Essen gehen: noch 37,50\u00a0€")
+        // Not the second tap of a double tap.
+        Thread.sleep(600)
+        add("42,50", "Essen gehen")
+        waitFor("42,50\u00a0€ gespeichert. Essen gehen: 5,00\u00a0€ über dem Budget")
+        Thread.sleep(600)
+        add("3", "Verkehr")
+        waitFor("3,00\u00a0€ als Verkehr gespeichert")
+    }
+
+    @Test fun aDueEntrySaysWhatIsLeftToo() {
+        budget("housing", 100_000)
+        runBlocking {
+            val housing = repository.categories.first().first { it.key == "housing" }.id
+            repository.saveRecurring(0, RecurringDraft("Miete", Kind.EXPENSE, 85_000, housing, Interval.MONTHLY, LocalDate.now()), LocalDate.now())
+        }
+        tap("1 fällig")
+        waitFor("Miete")
+        tap("Eintragen")
+        waitFor("850,00\u00a0€ gespeichert. Wohnen: noch 150,00\u00a0€")
+    }
+
+    @Test fun anEntryOfAnotherMonthSaysNothingAboutTheBudget() {
+        budget("eating_out", 5_000)
+        val today = LocalDate.now()
+        runBlocking {
+            val category = repository.categories.first().first { it.key == "eating_out" }
+            val entry = Entry(kind = Kind.EXPENSE, amount = 1_250, categoryId = category.id, date = today.minusMonths(1), createdAt = 1)
+            Messages.show(savedMessage(repository, entry, category, MoneyFormat("EUR", Locale.GERMANY), today) { })
+        }
+        waitFor("12,50\u00a0€ als Essen gehen gespeichert")
     }
 
     @Test fun totalBudgetShowsWhatIsLeft() {

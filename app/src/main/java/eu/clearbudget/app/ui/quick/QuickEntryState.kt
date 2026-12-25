@@ -20,6 +20,8 @@ data class QuickEntryState(
     val date: LocalDate? = null,
     val kind: Kind = Kind.EXPENSE,
     val note: String = "",
+    /** File name of the photo. */
+    val receipt: String? = null,
     /** Only used with the save button. */
     val selectedCategoryId: Long? = null,
 ) {
@@ -37,7 +39,7 @@ data class QuickEntryState(
         if (amount == 0L) return null
         return Entry(
             kind = kind, amount = amount, categoryId = categoryId, date = date ?: today,
-            note = note.trim().ifEmpty { null }, createdAt = now,
+            note = note.trim().ifEmpty { null }, receiptFile = receipt, createdAt = now,
         )
     }
 }

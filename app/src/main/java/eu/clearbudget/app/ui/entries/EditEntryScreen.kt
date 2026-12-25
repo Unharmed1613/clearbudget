@@ -20,6 +20,7 @@ import eu.clearbudget.app.ui.ClearTopBar
 import eu.clearbudget.app.ui.EntryForm
 import eu.clearbudget.app.ui.EntryFormActions
 import eu.clearbudget.app.ui.quick.noteText
+import eu.clearbudget.app.ui.receipt.ReceiptField
 import eu.clearbudget.app.ui.rememberMoneyFormat
 import eu.clearbudget.app.ui.rememberToday
 import eu.clearbudget.app.ui.theme.clearColors
@@ -74,6 +75,7 @@ fun EditEntryScreen(onBack: () -> Unit, viewModel: EditEntryViewModel = viewMode
                 onSave = { viewModel.save(money) },
             ),
             modifier = Modifier.padding(padding),
+            receipt = ReceiptField(form.receipt, viewModel::onReceipt),
             saveLabel = if (viewModel.isDue) R.string.due_add else R.string.save,
         )
     }

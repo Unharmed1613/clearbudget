@@ -78,6 +78,13 @@ _Avoid_: sync, transfer, import (import is for the app's own files)
 One file with all data, **Receipts** included, written on demand and restorable on another phone. Optionally encrypted with a password.
 _Avoid_: export (an export is for reading elsewhere), sync
 
+**Google backup**:
+The backup Android makes of the app by itself, without **Receipts**. Off until switched on in the settings.
+
+**Cloud backup**:
+A **Backup** the app puts into the person's own account at a cloud service by itself.
+_Avoid_: Sync
+
 **Export**:
 A ZIP file with all **Entries** as CSV and the **Receipts** in a folder, for reading in other programs. Can be read back by the app's own import.
 

@@ -10,11 +10,13 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import eu.clearbudget.app.core.BackupSettings
 import java.time.LocalDate
 import java.util.Currency
 import java.util.Locale
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 /** A damaged settings file is replaced by the defaults instead of breaking every read. */
@@ -70,6 +72,19 @@ class Settings(private val store: DataStore<Preferences>) {
 
     suspend fun setRemindedThrough(date: LocalDate?) {
         store.edit { if (date == null) it -= REMINDED_THROUGH else it[REMINDED_THROUGH] = date.toString() }
+    }
+
+    suspend fun forBackup() = BackupSettings(chosenCurrency.first(), saveWithButton.first(), appearance.first().name, dueReminders.first())
+
+    /** All at once. What the user was reminded of belongs to the replaced data. */
+    suspend fun restore(backup: BackupSettings) {
+        store.edit {
+            if (backup.currency == null) it -= CURRENCY else it[CURRENCY] = backup.currency
+            it[SAVE_WITH_BUTTON] = backup.saveWithButton
+            it[APPEARANCE] = backup.appearance
+            it[DUE_REMINDERS] = backup.dueReminders
+            it -= REMINDED_THROUGH
+        }
     }
 
     private fun <T> read(value: (Preferences) -> T): Flow<T> = store.data.map { value(it) }.distinctUntilChanged()

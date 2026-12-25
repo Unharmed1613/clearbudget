@@ -59,12 +59,21 @@ import eu.clearbudget.app.reminders.NotificationPermission
 import eu.clearbudget.app.ui.BackButton
 import eu.clearbudget.app.ui.ClearTopBar
 import eu.clearbudget.app.ui.NotificationHint
+import eu.clearbudget.app.ui.backup.BackupRows
+import eu.clearbudget.app.ui.backup.BackupViewModel
+import eu.clearbudget.app.ui.backup.CloudSection
+import eu.clearbudget.app.ui.backup.CloudViewModel
 import eu.clearbudget.app.ui.currencyFor
 import eu.clearbudget.app.ui.currentLocale
 import eu.clearbudget.app.ui.theme.clearColors
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel()) {
+fun SettingsScreen(
+    onBack: () -> Unit,
+    viewModel: SettingsViewModel = viewModel(),
+    backup: BackupViewModel = viewModel(),
+    cloud: CloudViewModel = viewModel(),
+) {
     val c = clearColors
     val loaded by viewModel.data.collectAsStateWithLifecycle()
     var currencyDialog by rememberSaveable { mutableStateOf(false) }
@@ -92,6 +101,12 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
             SectionTitle(stringResource(R.string.settings_reminders))
             Group { ReminderRow(data.dueReminders, viewModel::setDueReminders) }
             if (data.dueReminders) NotificationHint(Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            SectionTitle(stringResource(R.string.settings_backup))
+            Group {
+                BackupRows(backup)
+                SwitchRow(stringResource(R.string.google_backup), stringResource(R.string.google_backup_hint), cloud.googleBackupOn, cloud::switchGoogleBackup)
+            }
+            CloudSection(cloud, backup)
             SectionTitle(stringResource(R.string.settings_appearance))
             Group(Modifier.selectableGroup()) {
                 for (option in Appearance.entries) {
@@ -128,7 +143,7 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
 }
 
 @Composable
-private fun SectionTitle(text: String) {
+internal fun SectionTitle(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.titleSmall,
@@ -139,7 +154,7 @@ private fun SectionTitle(text: String) {
 
 /** A raised card of setting rows. */
 @Composable
-private fun Group(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun Group(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().clip(shape).background(clearColors.raised).padding(vertical = 4.dp),
@@ -171,23 +186,28 @@ internal fun ChoiceRow(title: String, selected: Boolean, detail: String? = null,
 /** Switching it on also asks for the permission if it is missing. */
 @Composable
 private fun ReminderRow(on: Boolean, onChange: (Boolean) -> Unit) {
-    val c = clearColors
     val context = LocalContext.current
     val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    SwitchRow(stringResource(R.string.remind_when_due), stringResource(R.string.remind_detail), on) {
+        onChange(it)
+        if (it && !NotificationPermission.isGranted(context)) NotificationPermission.name?.let(request::launch)
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, detail: String, on: Boolean, onChange: (Boolean) -> Unit) {
+    val c = clearColors
     Row(
         Modifier
             .fillMaxWidth()
-            .toggleable(value = on, role = Role.Switch) {
-                onChange(it)
-                if (it && !NotificationPermission.isGranted(context)) NotificationPermission.name?.let(request::launch)
-            }
+            .toggleable(value = on, role = Role.Switch, onValueChange = onChange)
             .heightIn(min = 56.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.remind_when_due), style = MaterialTheme.typography.bodyLarge, color = c.heading)
-            Text(stringResource(R.string.remind_detail), style = MaterialTheme.typography.bodyMedium, color = c.body)
+            Text(title, style = MaterialTheme.typography.bodyLarge, color = c.heading)
+            Text(detail, style = MaterialTheme.typography.bodyMedium, color = c.body)
         }
         Spacer(Modifier.width(12.dp))
         Switch(checked = on, onCheckedChange = null)

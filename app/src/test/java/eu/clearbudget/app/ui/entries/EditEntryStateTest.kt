@@ -25,5 +25,13 @@ class EditEntryStateTest {
 
     @Test fun choosingTheSameKindKeepsTheCategory() = assertEquals(3L, EditEntryState.of(e, 2).withKind(Kind.EXPENSE).categoryId)
 
+    @Test fun receiptGoesIntoTheEntry() {
+        val form = EditEntryState.of(e, 2)
+        assertEquals("a.jpg", form.receipt)
+        assertEquals("b.jpg", form.copy(receipt = "b.jpg").toEntry(2)!!.receiptFile)
+        assertNull(form.copy(receipt = null).toEntry(2)!!.receiptFile)
+        assertEquals("a.jpg", form.withKind(Kind.INCOME).receipt)
+    }
+
     @Test fun zeroAmountCannotBeSaved() = assertNull(EditEntryState.of(e, 2).copy(input = AmountInput()).toEntry(2))
 }

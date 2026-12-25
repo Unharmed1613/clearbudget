@@ -1,5 +1,7 @@
-# Receipts private by default; Android backup on, but without receipts
+# Receipts private by default; Android backup only when switched on, and without receipts
 
 Receipt photos are stored in the app's private storage by default, so gallery apps and photo cloud sync never see bank statements and till slips. A visible folder (Pictures/clearbudget) can be switched on in the settings. Receipts are part of the app's own backup file and its export.
 
-Android's own backup to Google is allowed for entries, categories and settings, unlike clearsubs and clearsum, where it is off: the owner prefers an easy phone change for this app. Receipts are excluded from it, because Android backs up at most 25 MB per app and skips the whole backup when the data is larger, which a few hundred photos would cause.
+Android's own backup to Google is off until the user switches it on in the settings (owner, 24 December 2026; before that it was always on). It holds entries, categories and settings. Receipts are excluded from it, because Android backs up at most 25 MB per app and skips the whole backup when the data is larger, which a few hundred photos would cause.
+
+Android has no switch per app, so a backup agent hands over nothing while it is off. Moving to a new phone directly always works. What Google already has is not deleted at once.

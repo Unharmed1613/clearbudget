@@ -35,6 +35,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material3.AlertDialog
@@ -91,6 +92,9 @@ import eu.clearbudget.app.ui.quick.MAX_NOTE_LENGTH
 import eu.clearbudget.app.ui.quick.Missing
 import eu.clearbudget.app.ui.quick.NumberPad
 import eu.clearbudget.app.ui.quick.noteText
+import eu.clearbudget.app.ui.receipt.ReceiptButton
+import eu.clearbudget.app.ui.receipt.ReceiptField
+import eu.clearbudget.app.ui.receipt.receiptPicker
 import eu.clearbudget.app.ui.recurring.MAX_RECURRING_NAME_LENGTH
 import eu.clearbudget.app.ui.settings.ChoiceRow
 import eu.clearbudget.app.ui.theme.clearColors
@@ -128,6 +132,7 @@ class RecurringFields(
  * @param saveLabel what the save button says
  * @param recurring for a Recurring entry, whose [date] is the next one due
  * @param earliestDate days before it cannot be chosen
+ * @param receipt the photo; null hides its button
  */
 @Composable
 fun EntryForm(
@@ -146,10 +151,13 @@ fun EntryForm(
     saveLabel: Int = R.string.save,
     recurring: RecurringFields? = null,
     earliestDate: LocalDate? = null,
+    receipt: ReceiptField? = null,
     header: @Composable () -> Unit = {},
 ) {
     val amount = money.typed(input)
     val shown = remember(categories, kind) { categories.filter { it.kind == kind } }
+    // Out here, because the two layouts below keep their saved state apart.
+    val photo = receipt?.let { receiptPicker(it) }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val landscape = maxWidth > maxHeight
         val grid: @Composable (Modifier) -> Unit = { gridModifier ->
@@ -165,7 +173,7 @@ fun EntryForm(
             Row(Modifier.fillMaxSize()) {
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     header()
-                    DetailButtons(date, today, kind, note, actions, recurring, earliestDate)
+                    DetailButtons(date, today, kind, note, actions, recurring, earliestDate, photo)
                     grid(Modifier.weight(1f))
                     // Not below the number pad: its keys need the height.
                     actions.onSave?.let { SaveButton(saveLabel, it) }
@@ -180,7 +188,7 @@ fun EntryForm(
             Column(Modifier.fillMaxSize()) {
                 header()
                 AmountLine(amount, input, missing)
-                DetailButtons(date, today, kind, note, actions, recurring, earliestDate)
+                DetailButtons(date, today, kind, note, actions, recurring, earliestDate, photo)
                 grid(Modifier.weight(1f))
                 NumberPad(money, actions.onKey, actions.onClear, Modifier.height(padHeight).fillMaxWidth())
                 actions.onSave?.let { SaveButton(saveLabel, it) }
@@ -246,6 +254,7 @@ private fun DetailButtons(
     actions: EntryFormActions,
     recurring: RecurringFields?,
     earliestDate: LocalDate?,
+    photo: ReceiptButton?,
 ) {
     var dateDialog by rememberSaveable { mutableStateOf(false) }
     var noteDialog by rememberSaveable { mutableStateOf(false) }
@@ -271,6 +280,7 @@ private fun DetailButtons(
             action = stringResource(if (income) R.string.switch_to_expense else R.string.switch_to_income),
             onClick = { actions.onKind(if (income) Kind.EXPENSE else Kind.INCOME) },
         )
+        photo?.let { DetailButton(Icons.Outlined.PhotoCamera, it.text, it.filled, it.action, it.onClick) }
         if (recurring == null) {
             DetailButton(
                 icon = Icons.Outlined.Edit,

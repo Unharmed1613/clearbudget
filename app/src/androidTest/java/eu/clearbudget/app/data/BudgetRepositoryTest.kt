@@ -4,6 +4,7 @@ import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearbudget.app.core.Budgets
+import eu.clearbudget.app.core.CategoryUse
 import eu.clearbudget.app.core.Interval
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
@@ -69,6 +70,19 @@ class BudgetRepositoryTest {
         assertEquals((0..9).toList(), expense.map { it.position })
         assertEquals((0..2).toList(), income.map { it.position })
         assertEquals("green" to "basket", expense[0].color to expense[0].symbol)
+    }
+
+    @Test fun useOfCountsOnlyThisCategoryAndMonth() = runBlocking {
+        val eatingOut = category("eating_out").id
+        val groceries = category("groceries").id
+        repository.setBudget(eatingOut, 5_000, december)
+        assertEquals(CategoryUse(0, 5_000), repository.useOf(eatingOut, december))
+        repository.add(entry(eatingOut, 1_250, "2026-12-05"))
+        repository.add(entry(eatingOut, 900, "2026-11-30"))
+        repository.add(entry(groceries, 700, "2026-12-05"))
+        assertEquals(CategoryUse(1_250, 5_000), repository.useOf(eatingOut, december))
+        assertNull(repository.useOf(groceries, december))
+        assertNull(repository.useOf(eatingOut, november))
     }
 
     @Test fun spentCountsOnlyExpensesInsideMonth() = runBlocking {

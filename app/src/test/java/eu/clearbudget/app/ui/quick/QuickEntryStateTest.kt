@@ -17,6 +17,9 @@ class QuickEntryStateTest {
     @Test fun zeroIsNotSaved() = assertNull(QuickEntryState().toEntry(1, 2, today, 0))
     @Test fun nullDateIsTheDayOfSaving() = assertEquals(d("2026-12-23"), typed.toEntry(1, 2, d("2026-12-23"), 0)!!.date)
     @Test fun chosenDateIsKept() = assertEquals(d("2026-12-01"), typed.copy(date = d("2026-12-01")).toEntry(1, 2, today, 0)!!.date)
+    @Test fun receiptGoesIntoTheEntry() = assertEquals("a.jpg", typed.copy(receipt = "a.jpg").toEntry(1, 2, today, 0)!!.receiptFile)
+    @Test fun aReceiptAloneIsNotUntouched() = assertFalse(QuickEntryState(receipt = "a.jpg").isUntouched)
+    @Test fun anotherKindKeepsTheReceipt() = assertEquals("a.jpg", typed.copy(receipt = "a.jpg").withKind(Kind.INCOME).receipt)
     @Test fun blankNoteIsStoredAsNull() = assertNull(typed.withNote("  ").toEntry(1, 2, today, 0)!!.note)
     @Test fun noteIsOneLineOf200() {
         val note = typed.withNote("a\n".repeat(300)).note

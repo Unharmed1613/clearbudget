@@ -13,6 +13,9 @@ data class Budgets(val total: Long? = null, val byCategory: Map<Long, Long> = em
     val exceedTotal: Boolean get() = total != null && categoriesTotal > total
 }
 
+/** What was [spent] of a Category budget. */
+data class CategoryUse(val spent: Long, val budget: Long)
+
 /**
  * The budgets that apply in [month]: for each category the latest change that begins before the month
  * ends, so a budget also survives a Budget month that starts on another day.

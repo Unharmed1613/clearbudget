@@ -154,6 +154,8 @@ interface BudgetDao {
     @Query("SELECT * FROM entry WHERE id = :id") suspend fun entry(id: Long): EntryEntity?
     @Insert suspend fun insertEntry(entry: EntryEntity): Long
     @Insert suspend fun insertEntries(entries: List<EntryEntity>)
+    @Query("SELECT DISTINCT receiptFile FROM entry WHERE receiptFile IS NOT NULL") suspend fun usedReceipts(): List<String>
+    @Query("SELECT EXISTS(SELECT 1 FROM entry WHERE receiptFile = :name)") suspend fun isReceiptUsed(name: String): Boolean
     /** Returns how many rows were changed. */
     @Update suspend fun updateEntry(entry: EntryEntity): Int
     @Query("DELETE FROM entry WHERE id = :id") suspend fun deleteEntry(id: Long)
@@ -178,6 +180,23 @@ interface BudgetDao {
     /** IS instead of =, because the Total budget has no category and "= NULL" never matches. */
     @Query("DELETE FROM budget WHERE categoryId IS :categoryId AND validFrom >= :from")
     suspend fun deleteBudgetsFrom(categoryId: Long?, from: LocalDate)
+
+    // Everything, for a Backup.
+    @Query("SELECT * FROM account ORDER BY id") suspend fun accounts(): List<AccountEntity>
+    @Query("SELECT * FROM category ORDER BY id") suspend fun categories(): List<CategoryEntity>
+    @Query("SELECT * FROM entry ORDER BY id") suspend fun entries(): List<EntryEntity>
+    @Query("SELECT * FROM due ORDER BY id") suspend fun allDue(): List<DueEntity>
+    @Insert suspend fun insertAccounts(accounts: List<AccountEntity>)
+    @Insert suspend fun insertCategories(categories: List<CategoryEntity>)
+    @Insert suspend fun insertAllRecurring(recurring: List<RecurringEntity>)
+    @Insert suspend fun insertAllDue(due: List<DueEntity>)
+    @Insert suspend fun insertBudgets(budgets: List<BudgetEntity>)
+    @Query("DELETE FROM account") suspend fun clearAccounts()
+    @Query("DELETE FROM category") suspend fun clearCategories()
+    @Query("DELETE FROM entry") suspend fun clearEntries()
+    @Query("DELETE FROM recurring") suspend fun clearRecurring()
+    @Query("DELETE FROM due") suspend fun clearDue()
+    @Query("DELETE FROM budget") suspend fun clearBudgets()
 
     @Query(
         "SELECT (SELECT COUNT(*) FROM entry WHERE categoryId = :id) + " +

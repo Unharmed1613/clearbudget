@@ -57,24 +57,29 @@ android {
     androidResources { generateLocaleConfig = true }
 }
 
-/** Fails when the merged manifest asks for network access: the app promises to have none. */
-abstract class CheckNoInternet : DefaultTask() {
+/** Fails when a library brings a permission along that nobody decided on. */
+abstract class CheckPermissions : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val manifest: RegularFileProperty
 
     @TaskAction
     fun check() {
-        val text = manifest.get().asFile.readText()
-        val found = listOf("android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE").filter { it in text }
-        if (found.isNotEmpty()) throw GradleException("The merged manifest must not contain ${found.joinToString()}")
+        val allowed = setOf(
+            // Only for the cloud backup (docs/adr/0007).
+            "android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED",
+        )
+        val found = Regex("""<uses-permission[^>]*android:name="([^"]+)"""").findAll(manifest.get().asFile.readText()).map { it.groupValues[1] }
+            .filterNot { it in allowed || it.endsWith(".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION") }.toList()
+        if (found.isNotEmpty()) throw GradleException("The merged manifest must not ask for ${found.joinToString()}")
     }
 }
 
 androidComponents {
     onVariants { variant ->
         val name = variant.name.replaceFirstChar { it.uppercase() }
-        val task = tasks.register<CheckNoInternet>("check${name}NoInternet") {
+        val task = tasks.register<CheckPermissions>("check${name}Permissions") {
             group = "verification"
             manifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
         }
@@ -104,6 +109,9 @@ dependencies {
     ksp(libs.room.compiler)
     implementation(libs.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.tink.android)
+    // Signs in to Google Drive.
+    implementation(libs.play.services.auth)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)

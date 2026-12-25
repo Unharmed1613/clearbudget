@@ -3,8 +3,13 @@ package eu.clearbudget.app.ui
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.ParcelFileDescriptor
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
@@ -24,9 +29,13 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearbudget.app.MainActivity
+import eu.clearbudget.app.cloud.CloudBackup
+import eu.clearbudget.app.cloud.FakeCloud
 import eu.clearbudget.app.data.Appearance
 import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
+import eu.clearbudget.app.data.GoogleBackup
+import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.Settings
 import eu.clearbudget.app.ui.theme.ClearBudgetTheme
 import java.io.File
@@ -51,6 +60,8 @@ fun allowNotifications() {
 abstract class AppTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private lateinit var db: BudgetDb
+    protected lateinit var cloud: FakeCloud
+        private set
     protected val repository get() = BudgetRepository(db)
     protected val settings = Settings(context)
 
@@ -58,6 +69,11 @@ abstract class AppTest {
         override fun before() {
             db = Room.inMemoryDatabaseBuilder(context, BudgetDb::class.java).addCallback(BudgetDb.StarterSet).build()
             BudgetDb.instance = db
+            ReceiptStore.testRoot = File(context.cacheDir, "app-test").apply { deleteRecursively(); mkdirs() }
+            cloud = FakeCloud(context)
+            CloudBackup.instance = cloud.cloud
+            GoogleBackup.fileName = "google_backup_test"
+            GoogleBackup(context).on = false
             Messages.clear()
             runBlocking {
                 settings.setCurrency("EUR")
@@ -71,6 +87,12 @@ abstract class AppTest {
         override fun after() {
             runBlocking { settings.setDueReminders(true) }
             BudgetDb.instance = null
+            CloudBackup.instance = null
+            cloud.close()
+            GoogleBackup.fileName = "google_backup"
+            context.deleteSharedPreferences("google_backup_test")
+            ReceiptStore.testRoot?.deleteRecursively()
+            ReceiptStore.testRoot = null
             db.close()
         }
     }
@@ -79,11 +101,22 @@ abstract class AppTest {
 
     @get:Rule val chain: RuleChain = RuleChain.outerRule(database).around(rule)
 
-    /** Shows the app under [override], without touching any setting of the phone. */
-    protected fun show(dark: Boolean = true, override: DeviceConfigurationOverride? = null, firstKey: String = "1") {
+    /** Shows the app under [override], without touching any setting of the phone. [results] answer instead of other apps. */
+    protected fun show(
+        dark: Boolean = true,
+        override: DeviceConfigurationOverride? = null,
+        firstKey: String = "1",
+        results: ActivityResultRegistry? = null,
+    ) {
         rule.activity.runOnUiThread {
             rule.activity.setContent {
-                val content: @Composable () -> Unit = { ClearBudgetTheme(dark) { ClearBudgetApp() } }
+                val app: @Composable () -> Unit = { ClearBudgetTheme(dark) { ClearBudgetApp() } }
+                val content: @Composable () -> Unit = if (results == null) app else {
+                    {
+                        val owner = remember { object : ActivityResultRegistryOwner { override val activityResultRegistry: ActivityResultRegistry = results } }
+                        CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner, content = app)
+                    }
+                }
                 if (override == null) content() else DeviceConfigurationOverride(override, content)
             }
         }

@@ -2,11 +2,9 @@ package eu.clearbudget.app.ui.quick
 
 import android.app.Application
 import android.os.SystemClock
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import eu.clearbudget.app.R
 import eu.clearbudget.app.core.AmountInput
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.MONTH_START
@@ -15,11 +13,11 @@ import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
 import eu.clearbudget.app.data.Category
+import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.Settings
-import eu.clearbudget.app.ui.Message
 import eu.clearbudget.app.ui.Messages
 import eu.clearbudget.app.ui.MoneyFormat
-import eu.clearbudget.app.ui.categoryName
+import eu.clearbudget.app.ui.savedMessage
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -54,6 +52,7 @@ enum class Missing { AMOUNT, NAME, CATEGORY }
 class QuickEntryViewModel(application: Application, private val handle: SavedStateHandle) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
     private val settings = Settings(application)
+    private val receipts = ReceiptStore(application, repository)
     private val taps = TapGuard()
 
     private val _state = MutableStateFlow(readState())
@@ -91,6 +90,12 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
 
     fun onNote(note: String) = change { it.withNote(note) }
 
+    fun onReceipt(name: String?) {
+        val old = _state.value.receipt
+        change { it.copy(receipt = name) }
+        viewModelScope.launch { receipts.release(old) }
+    }
+
     /** Saves with [category], or only marks it if the user prefers the save button. */
     fun onCategory(category: Category, money: MoneyFormat) {
         if (data.value?.saveWithButton == true) change { it.copy(selectedCategoryId = category.id) } else if (!isRepeatedTap()) save(category, money)
@@ -127,11 +132,11 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
                     settings.pinCurrency(money.currencyCode)
                     repository.add(entry)
                 }
-                val amount = money.format(entry.amount)
                 Messages.show(
-                    Message({ stringResource(R.string.saved_as, amount, categoryName(category)) }) {
+                    savedMessage(repository, entry, category, money, LocalDate.now()) {
                         repository.delete(id)
                         change { stateAfterUndo(it, typed) }
+                        if (_state.value.receipt != typed.receipt) receipts.release(typed.receipt)
                     },
                 )
             } catch (e: CancellationException) {
@@ -152,6 +157,7 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
         handle[KIND] = new.kind.name
         handle[NOTE] = new.note
         handle[CATEGORY] = new.selectedCategoryId
+        handle[RECEIPT] = new.receipt
     }
 
     private fun readState() = QuickEntryState(
@@ -159,6 +165,7 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
         date = handle.get<String>(DATE)?.let(LocalDate::parse),
         kind = handle.get<String>(KIND)?.let(Kind::valueOf) ?: Kind.EXPENSE,
         note = handle[NOTE] ?: "",
+        receipt = handle[RECEIPT],
         selectedCategoryId = handle[CATEGORY],
     )
 
@@ -168,5 +175,6 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
         const val KIND = "kind"
         const val NOTE = "note"
         const val CATEGORY = "category"
+        const val RECEIPT = "receipt"
     }
 }

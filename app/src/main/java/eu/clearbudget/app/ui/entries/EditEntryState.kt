@@ -13,6 +13,8 @@ data class EditEntryState(
     val categoryId: Long?,
     val date: LocalDate,
     val note: String,
+    /** File name of the photo. */
+    val receipt: String? = null,
 ) {
     /** Expense and Income have separate categories, so another kind needs a new choice. */
     fun withKind(kind: Kind): EditEntryState = if (kind == this.kind) this else copy(kind = kind, categoryId = null)
@@ -23,6 +25,7 @@ data class EditEntryState(
         if (amount == 0L || categoryId == null) return null
         return original.copy(
             kind = kind, amount = amount, categoryId = categoryId, date = date, note = note.trim().ifEmpty { null },
+            receiptFile = receipt,
         )
     }
 
@@ -34,6 +37,7 @@ data class EditEntryState(
             categoryId = entry.categoryId,
             date = entry.date,
             note = entry.note.orEmpty(),
+            receipt = entry.receiptFile,
         )
     }
 }

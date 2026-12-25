@@ -27,6 +27,7 @@ import eu.clearbudget.app.ui.EntryForm
 import eu.clearbudget.app.ui.EntryFormActions
 import eu.clearbudget.app.ui.budgetColor
 import eu.clearbudget.app.ui.budgetText
+import eu.clearbudget.app.ui.receipt.ReceiptField
 import eu.clearbudget.app.ui.rememberMoneyFormat
 import eu.clearbudget.app.ui.rememberToday
 import eu.clearbudget.app.ui.theme.clearColors
@@ -68,6 +69,7 @@ fun QuickEntryScreen(
             onSave = if (data.saveWithButton) ({ viewModel.onSave(money) }) else null,
         ),
         modifier = modifier,
+        receipt = ReceiptField(state.receipt, viewModel::onReceipt),
         header = {
             Row(
                 Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 16.dp, end = 4.dp),

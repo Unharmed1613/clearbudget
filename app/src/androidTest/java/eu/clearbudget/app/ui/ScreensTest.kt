@@ -11,6 +11,7 @@ import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
@@ -229,6 +230,28 @@ class ScreensTest : AppTest() {
         val amount = drawnHeightDp("0\u00a0€")
         assertTrue("The amount is only $amount dp", amount >= 24)
         allScreens("font2")
+    }
+
+    private fun backupScreens(name: String) {
+        openMenu("Einstellungen")
+        tap("Sichern")
+        waitFor("Passwort wiederholen")
+        screenshot("$name-backup-password")
+        tapLast("Abbrechen")
+        waitGone("Passwort wiederholen")
+        rule.onNode(hasText("Mit Dropbox verbinden")).performScrollTo()
+        screenshot("$name-cloud")
+        runBlocking { cloud.connect("test-passwort") }
+        waitFor("Verbindung trennen")
+        rule.onNode(hasText("Verbindung trennen")).performScrollTo()
+        screenshot("$name-cloud-connected")
+    }
+
+    @Test fun backup() { show(override = germanPhone); backupScreens("dark") }
+
+    @Test fun backupWithDoubleFontSize() {
+        show(override = germanPhone then DeviceConfigurationOverride.FontScale(2f))
+        backupScreens("font2")
     }
 
     /** A name that does not fit beside its amount stands above it and is not broken within a word. */

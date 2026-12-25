@@ -13,6 +13,7 @@ import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
 import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.data.Entry
+import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.Settings
 import eu.clearbudget.app.data.toEntry
 import eu.clearbudget.app.reminders.Notifier
@@ -38,6 +39,7 @@ data class ChosenCurrency(val code: String?)
 class EditEntryViewModel(private val application: Application, private val handle: SavedStateHandle) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
     private val settings = Settings(application)
+    private val receipts = ReceiptStore(application, repository)
     private val id = handle.toRoute<Route.EditEntry>().id
 
     /** True if this is a Due entry, which becomes an Entry only by saving. */
@@ -89,6 +91,14 @@ class EditEntryViewModel(private val application: Application, private val handl
         handle[CATEGORY] = new.categoryId
         handle[DATE] = new.date.toString()
         handle[NOTE] = new.note
+        handle[RECEIPT] = new.receipt
+    }
+
+    /** The stored photo stays until the form is saved; one chosen only now is dropped at once. */
+    fun onReceipt(name: String?) {
+        val old = _state.value?.receipt
+        change { it.copy(receipt = name) }
+        viewModelScope.launch { receipts.release(old) }
     }
 
     fun save(money: MoneyFormat) {
@@ -98,7 +108,14 @@ class EditEntryViewModel(private val application: Application, private val handl
             _missing.value = if (state.input.toMinor(money.fractionDigits) == 0L) Missing.AMOUNT else Missing.CATEGORY
             return
         }
-        once { if (isDue) addDue(entry.copy(createdAt = System.currentTimeMillis()), money) else repository.update(entry) }
+        once {
+            if (isDue) {
+                addDue(entry.copy(createdAt = System.currentTimeMillis()), money)
+            } else {
+                repository.update(entry)
+                receipts.release(state.original.receiptFile)
+            }
+        }
     }
 
     private suspend fun addDue(entry: Entry, money: MoneyFormat) {
@@ -106,13 +123,15 @@ class EditEntryViewModel(private val application: Application, private val handl
         val added = checkNotNull(repository.addDue(id, entry)) { "No due entry $id" }
         Notifier.cancel(application)
         val category = repository.categories.first().firstOrNull { it.id == entry.categoryId }
-        showAdded(repository, added, entry, category, money)
+        showAdded(repository, receipts, added, entry, category, money)
     }
 
     /** Deletes without asking; "Undo" brings the Entry back as it was stored. */
     fun delete() = once {
         val deleted = repository.delete(id) ?: return@once
-        Messages.show(Message({ stringResource(R.string.entry_deleted) }) { repository.restore(deleted) })
+        Messages.show(
+            Message({ stringResource(R.string.entry_deleted) }, onExpired = { receipts.release(deleted.receiptFile) }) { repository.restore(deleted) },
+        )
     }
 
     private fun once(block: suspend () -> Unit) {
@@ -139,6 +158,7 @@ class EditEntryViewModel(private val application: Application, private val handl
             categoryId = handle[CATEGORY],
             date = LocalDate.parse(handle.get<String>(DATE)),
             note = handle[NOTE] ?: "",
+            receipt = handle[RECEIPT],
         )
     }
 
@@ -148,5 +168,6 @@ class EditEntryViewModel(private val application: Application, private val handl
         const val CATEGORY = "category"
         const val DATE = "date"
         const val NOTE = "note"
+        const val RECEIPT = "receipt"
     }
 }

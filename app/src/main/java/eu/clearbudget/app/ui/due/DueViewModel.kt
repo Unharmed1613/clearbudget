@@ -12,14 +12,16 @@ import eu.clearbudget.app.data.BudgetRepository
 import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.data.Due
 import eu.clearbudget.app.data.Entry
+import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.Settings
 import eu.clearbudget.app.data.toEntry
 import eu.clearbudget.app.reminders.Notifier
 import eu.clearbudget.app.ui.Message
 import eu.clearbudget.app.ui.Messages
 import eu.clearbudget.app.ui.MoneyFormat
-import eu.clearbudget.app.ui.categoryName
 import eu.clearbudget.app.ui.quick.TapGuard
+import eu.clearbudget.app.ui.savedMessage
+import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,6 +35,7 @@ data class DueData(val due: List<Due>, val categories: Map<Long, Category>, val 
 
 class DueViewModel(private val application: Application) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
+    private val receipts = ReceiptStore(application, repository)
     private val taps = TapGuard()
 
     /** Null until read. */
@@ -44,7 +47,7 @@ class DueViewModel(private val application: Application) : AndroidViewModel(appl
     /** Adds [due] as it is. */
     fun add(due: Due, category: Category?, money: MoneyFormat) = once {
         val entry = due.toEntry(System.currentTimeMillis())
-        repository.addDue(due.id, entry)?.let { showAdded(repository, it, entry, category, money) }
+        repository.addDue(due.id, entry)?.let { showAdded(repository, receipts, it, entry, category, money) }
     }
 
     fun skip(due: Due) = once {
@@ -75,9 +78,14 @@ class DueViewModel(private val application: Application) : AndroidViewModel(appl
 }
 
 /** Says that a Due entry became [entry]; "Undo" makes it due again. */
-internal fun showAdded(repository: BudgetRepository, added: AddedDue, entry: Entry, category: Category?, money: MoneyFormat) {
-    val amount = money.format(entry.amount)
+internal suspend fun showAdded(
+    repository: BudgetRepository, receipts: ReceiptStore, added: AddedDue, entry: Entry, category: Category?, money: MoneyFormat,
+) {
     Messages.show(
-        Message({ stringResource(R.string.saved_as, amount, category?.let { categoryName(it) }.orEmpty()) }) { repository.undoAddDue(added) },
+        savedMessage(repository, entry, category, money, LocalDate.now()) {
+            repository.undoAddDue(added)
+            // A Due entry has no photo.
+            receipts.release(entry.receiptFile)
+        },
     )
 }

@@ -219,6 +219,10 @@
     <string name="remove_photo">Remove</string>
     <string name="reading_photo">Preparing photo …</string>
     <string name="photo_failed">This picture could not be read.</string>
+    <string name="settings_photos">Photos</string>
+    <string name="photos_in_gallery">Also show in the gallery</string>
+    <string name="photos_in_gallery_detail">Copies in Pictures/clearbudget. Other apps and photo backups can see them.</string>
+    <string name="storage_denied">Without the storage permission the photos stay in the app.</string>
     <string name="no_camera">No camera app found.</string>
     <string name="close">Close</string>
 

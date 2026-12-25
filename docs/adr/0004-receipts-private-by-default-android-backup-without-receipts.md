@@ -5,3 +5,5 @@ Receipt photos are stored in the app's private storage by default, so gallery ap
 Android's own backup to Google is off until the user switches it on in the settings (owner, 24 December 2026; before that it was always on). It holds entries, categories and settings. Receipts are excluded from it, because Android backs up at most 25 MB per app and skips the whole backup when the data is larger, which a few hundred photos would cause.
 
 Android has no switch per app, so a backup agent hands over nothing while it is off. Moving to a new phone directly always works. What Google already has is not deleted at once.
+
+With the visible folder switched on, every photo that an entry uses has a copy there and the original stays private, so switching it off or losing a copy never loses a receipt. A copy goes when its photo goes. One deleted by hand comes back only when the switch is turned off and on again or a backup is restored. The switch is not part of a backup.

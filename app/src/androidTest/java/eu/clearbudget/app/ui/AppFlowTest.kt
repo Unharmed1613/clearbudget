@@ -10,6 +10,7 @@ import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.Appearance
 import eu.clearbudget.app.data.Entry
+import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.defaultCurrencyCode
 import java.time.LocalDate
 import java.util.Locale
@@ -209,6 +210,15 @@ class AppFlowTest : AppTest() {
         rule.waitUntil("reminders are on", 20_000) { runBlocking { settings.dueReminders.first() } }
         tap("Erinnern, wenn etwas fällig ist")
         rule.waitUntil("reminders are off", 20_000) { runBlocking { !settings.dueReminders.first() } }
+    }
+
+    @Test fun photosInGalleryCanBeSwitchedOn() {
+        openMenu("Einstellungen")
+        tap("Auch in der Galerie zeigen")
+        rule.waitUntil("photos are in the gallery", 20_000) { runBlocking { settings.receiptsInGallery.first() } }
+        rule.waitUntil("the row can be tapped again", 20_000) { !ReceiptStore.copying.value }
+        tap("Auch in der Galerie zeigen")
+        rule.waitUntil("photos are not in the gallery", 20_000) { runBlocking { !settings.receiptsInGallery.first() } }
     }
 
     @Test fun currencyIsFixedByABudget() {

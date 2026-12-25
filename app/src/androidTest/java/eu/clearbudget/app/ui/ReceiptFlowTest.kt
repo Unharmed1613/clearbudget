@@ -9,6 +9,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearbudget.app.core.Interval
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.PadKey
+import eu.clearbudget.app.data.Gallery
 import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.RecurringDraft
 import eu.clearbudget.app.ui.entries.EditEntryViewModel
@@ -191,6 +192,50 @@ class ReceiptFlowTest : AppTest() {
         tap("Aus der Galerie")
         waitFor("Dieses Bild lässt sich nicht lesen.")
         assertEquals(emptyList<String>(), files())
+    }
+
+    private fun inGallery(test: (Gallery) -> Unit) {
+        val gallery = Gallery(rule.activity.applicationContext)
+        gallery.clear()
+        runBlocking { settings.setReceiptsInGallery(true) }
+        try { test(gallery) } finally { gallery.clear() }
+    }
+
+    private fun waitForCopy(gallery: Gallery, name: String?) =
+        rule.waitUntil("the gallery has $name", 10_000) { gallery.names() == listOfNotNull(name) }
+
+    @Test fun theGalleryFollowsTheEntry() = inGallery { gallery ->
+        addWithPhoto()
+        val old = entries().single().receiptFile
+        waitForCopy(gallery, old)
+        openEntry()
+        tap("Foto")
+        tap("Ersetzen")
+        tap("Aus der Galerie")
+        waitGone("Foto wird vorbereitet …")
+        save()
+        val new = entries().single().receiptFile
+        assertNotEquals(old, new)
+        waitForCopy(gallery, new)
+        openEntry()
+        tap("Foto")
+        tap("Entfernen")
+        save()
+        waitForCopy(gallery, null)
+    }
+
+    @Test fun thePhotoOfADueEntryIsInTheGallery() = inGallery { gallery ->
+        runBlocking {
+            val housing = repository.categories.first().first { it.key == "housing" }.id
+            repository.saveRecurring(0, RecurringDraft("Miete", Kind.EXPENSE, 85_000, housing, Interval.MONTHLY, LocalDate.now()), LocalDate.now())
+        }
+        tap("1 fällig")
+        tap("Ändern")
+        waitFor("Fällige Buchung eintragen")
+        takePhoto()
+        tap("Eintragen")
+        waitFor("850,00\u00a0€ als Wohnen gespeichert")
+        waitForCopy(gallery, entries().single().receiptFile)
     }
 
     @Test fun undoingADueEntryDropsItsPhoto() {

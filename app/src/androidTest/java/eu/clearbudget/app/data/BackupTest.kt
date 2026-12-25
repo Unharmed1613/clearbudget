@@ -19,6 +19,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -123,6 +124,35 @@ class BackupTest {
         assertTrue(settings.saveWithButton.first())
         assertArrayEquals(photoBytes, File(ReceiptStore.testRoot, "receipts/$photo").readBytes())
         assertFalse(folder.exists())
+    }
+
+    /** The gallery follows the restored Entries, while the switch itself stays as it is on this phone. */
+    @Test
+    fun theGalleryShowsWhatWasRestored() = runBlocking {
+        val gallery = Gallery(context)
+        val inGallery = settings.receiptsInGallery.first()
+        gallery.clear()
+        try {
+            settings.setReceiptsInGallery(false)
+            backup().write(uri, null, today)
+            moveToNewPhone()
+            val repository = BudgetRepository(db)
+            val own = "${UUID.randomUUID()}.jpg"
+            val store = ReceiptStore(context, repository)
+            store.file(own).apply { parentFile!!.mkdirs(); writeBytes(photoBytes) }
+            repository.add(Entry(0, Kind.EXPENSE, 5, repository.categories.first().first().id, today, null, own, 10))
+            store.showInGallery(true)
+            assertEquals(listOf(own), gallery.names())
+            backup().open(uri, null)
+            backup().restore()
+            val end = System.currentTimeMillis() + 10_000
+            while (gallery.names() != listOf(photo) && System.currentTimeMillis() < end) delay(50)
+            assertEquals(listOf(photo), gallery.names())
+            assertTrue(settings.receiptsInGallery.first())
+        } finally {
+            settings.setReceiptsInGallery(inGallery)
+            gallery.clear()
+        }
     }
 
     @Test fun everythingComesBackWithoutAPassword() = everythingComesBack(null)

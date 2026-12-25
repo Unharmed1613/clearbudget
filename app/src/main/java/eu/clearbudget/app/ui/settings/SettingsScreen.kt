@@ -1,5 +1,8 @@
 package eu.clearbudget.app.ui.settings
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -50,11 +53,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import eu.clearbudget.app.BuildConfig
 import eu.clearbudget.app.R
 import eu.clearbudget.app.data.Appearance
+import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.reminders.NotificationPermission
 import eu.clearbudget.app.ui.BackButton
 import eu.clearbudget.app.ui.ClearTopBar
@@ -101,10 +106,12 @@ fun SettingsScreen(
             SectionTitle(stringResource(R.string.settings_reminders))
             Group { ReminderRow(data.dueReminders, viewModel::setDueReminders) }
             if (data.dueReminders) NotificationHint(Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            SectionTitle(stringResource(R.string.settings_photos))
+            Group { GalleryRow(data.receiptsInGallery, viewModel::setReceiptsInGallery, viewModel::storageDenied) }
             SectionTitle(stringResource(R.string.settings_backup))
             Group {
                 BackupRows(backup)
-                SwitchRow(stringResource(R.string.google_backup), stringResource(R.string.google_backup_hint), cloud.googleBackupOn, cloud::switchGoogleBackup)
+                SwitchRow(stringResource(R.string.google_backup), stringResource(R.string.google_backup_hint), cloud.googleBackupOn, onChange = cloud::switchGoogleBackup)
             }
             CloudSection(cloud, backup)
             SectionTitle(stringResource(R.string.settings_appearance))
@@ -194,13 +201,27 @@ private fun ReminderRow(on: Boolean, onChange: (Boolean) -> Unit) {
     }
 }
 
+/** Up to Android 9 it only goes on with the permission to write there. */
 @Composable
-private fun SwitchRow(title: String, detail: String, on: Boolean, onChange: (Boolean) -> Unit) {
+private fun GalleryRow(on: Boolean, onChange: (Boolean) -> Unit, onDenied: () -> Unit) {
+    val context = LocalContext.current
+    val copying by ReceiptStore.copying.collectAsStateWithLifecycle()
+    val permission = Manifest.permission.WRITE_EXTERNAL_STORAGE
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) onChange(true) else onDenied() }
+    SwitchRow(stringResource(R.string.photos_in_gallery), stringResource(R.string.photos_in_gallery_detail), on, enabled = !copying) {
+        val missing = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
+            ContextCompat.checkSelfPermission(context, permission) != PackageManager.PERMISSION_GRANTED
+        if (it && missing) request.launch(permission) else onChange(it)
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, detail: String, on: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     val c = clearColors
     Row(
         Modifier
             .fillMaxWidth()
-            .toggleable(value = on, role = Role.Switch, onValueChange = onChange)
+            .toggleable(value = on, enabled = enabled, role = Role.Switch, onValueChange = onChange)
             .heightIn(min = 56.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -210,7 +231,7 @@ private fun SwitchRow(title: String, detail: String, on: Boolean, onChange: (Boo
             Text(detail, style = MaterialTheme.typography.bodyMedium, color = c.body)
         }
         Spacer(Modifier.width(12.dp))
-        Switch(checked = on, onCheckedChange = null)
+        Switch(checked = on, onCheckedChange = null, enabled = enabled)
     }
 }
 

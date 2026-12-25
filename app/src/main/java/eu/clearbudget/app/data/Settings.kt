@@ -48,6 +48,9 @@ class Settings(private val store: DataStore<Preferences>) {
     /** Whether a notification comes when something is due. */
     val dueReminders: Flow<Boolean> = read { it[DUE_REMINDERS] ?: true }
 
+    /** Whether copies of the Receipts lie in the gallery (ADR 0004). Not part of a Backup: another phone decides for itself. */
+    val receiptsInGallery: Flow<Boolean> = read { it[RECEIPTS_IN_GALLERY] ?: false }
+
     /** The last day whose Due entries the user was reminded of or has seen; null before the first. */
     val remindedThrough: Flow<LocalDate?> = read { it[REMINDED_THROUGH]?.let(LocalDate::parse) }
 
@@ -69,6 +72,8 @@ class Settings(private val store: DataStore<Preferences>) {
     suspend fun setAppearance(value: Appearance) { store.edit { it[APPEARANCE] = value.name } }
 
     suspend fun setDueReminders(on: Boolean) { store.edit { it[DUE_REMINDERS] = on } }
+
+    suspend fun setReceiptsInGallery(on: Boolean) { store.edit { it[RECEIPTS_IN_GALLERY] = on } }
 
     suspend fun setRemindedThrough(date: LocalDate?) {
         store.edit { if (date == null) it -= REMINDED_THROUGH else it[REMINDED_THROUGH] = date.toString() }
@@ -94,6 +99,7 @@ class Settings(private val store: DataStore<Preferences>) {
         val SAVE_WITH_BUTTON = booleanPreferencesKey("save_with_button")
         val APPEARANCE = stringPreferencesKey("appearance")
         val DUE_REMINDERS = booleanPreferencesKey("due_reminders")
+        val RECEIPTS_IN_GALLERY = booleanPreferencesKey("receipts_in_gallery")
         val REMINDED_THROUGH = stringPreferencesKey("reminded_through")
     }
 }

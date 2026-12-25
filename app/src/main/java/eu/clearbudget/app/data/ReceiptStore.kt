@@ -10,6 +10,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.media.ExifInterface
 import android.net.Uri
+import android.util.Log
 import androidx.annotation.VisibleForTesting
 import eu.clearbudget.app.core.PixelSize
 import eu.clearbudget.app.core.receiptSize
@@ -17,15 +18,31 @@ import eu.clearbudget.app.core.sampleSize
 import java.io.File
 import java.io.IOException
 import java.util.UUID
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
  * The photos of Entries, in the private storage of the app (ADR 0004). An Entry only knows the file name.
  * A photo is stored as soon as it is chosen, so one that ends up in no Entry has to be [release]d or is
- * found by [cleanUp].
+ * found by [cleanUp]. On request copies of the photos that Entries use lie in the gallery.
  */
 class ReceiptStore(private val context: Context, private val repository: BudgetRepository) {
+    private val settings = Settings(context)
+
+    /** Settled here, so that work still going on after a test never reaches the copies of the app. */
+    private val gallery = GalleryCopies(context, if (testRoot == null) "clearbudget" else "clearbudget-test")
     private val folder get() = File(testRoot ?: context.filesDir, "receipts")
 
     fun file(name: String) = File(folder, name)
@@ -103,10 +120,75 @@ class ReceiptStore(private val context: Context, private val repository: BudgetR
         }
     }
 
-    /** Deletes the photo unless an Entry uses it. Null and a missing file are fine. */
+    /**
+     * Call after an Entry with [name] was stored: puts a copy into the gallery if that is switched on. Nobody has
+     * to wait for it; without the copy everything else still works.
+     */
+    fun stored(name: String?): Job = background.launch {
+        if (name == null) return@launch
+        galleryAccess.withLock {
+            // It may be undone already.
+            if (settings.receiptsInGallery.first() && repository.isReceiptUsed(name)) copyMissing(setOf(name))
+        }
+    }
+
+    /** After other Entries have taken the place of all: the gallery shows theirs if it is switched on. */
+    fun syncGallery(): Job = background.launch {
+        galleryAccess.withLock { if (settings.receiptsInGallery.first()) showOnlyUsed() }
+    }
+
+    /**
+     * Stores the setting and copies all photos of Entries or removes all copies. It goes on when the caller is gone,
+     * and does nothing while an earlier call is at work. If it fails, the switch stays as it was.
+     */
+    suspend fun showInGallery(on: Boolean) {
+        if (!_copying.compareAndSet(false, true)) return
+        background.async {
+            try {
+                galleryAccess.withLock { if (on) switchOn() else switchOff() }
+            } finally {
+                _copying.value = false
+            }
+        }.await()
+    }
+
+    private suspend fun switchOn() {
+        // Stored first: if the app ends on the way, the switch says that there are copies.
+        settings.setReceiptsInGallery(true)
+        try {
+            showOnlyUsed()
+        } catch (e: Exception) {
+            runCatching { switchOff() }.onFailure { Log.e(TAG, "Copies are left in the gallery", it) }
+            throw e
+        }
+    }
+
+    private suspend fun switchOff() {
+        gallery.remove(gallery.names())
+        settings.setReceiptsInGallery(false)
+    }
+
+    private suspend fun showOnlyUsed() {
+        val used = repository.usedReceipts()
+        gallery.remove(gallery.names() - used)
+        copyMissing(used)
+    }
+
+    private fun copyMissing(names: Set<String>) {
+        for (name in names - gallery.names()) file(name).takeIf { it.isFile }?.let(gallery::add)
+    }
+
+    /** Deletes the photo and its copy unless an Entry uses it. Null and a missing file are fine. */
     suspend fun release(name: String?) {
         if (name == null || repository.isReceiptUsed(name)) return
-        withContext(Dispatchers.IO) { file(name).delete() }
+        background.launch { deleteUnused(name) }.join()
+    }
+
+    private suspend fun deleteUnused(name: String) = galleryAccess.withLock {
+        if (repository.isReceiptUsed(name)) return@withLock
+        // The copy first: as long as the photo is there, cleanUp finds both.
+        runCatching { gallery.remove(setOf(name)) }.onFailure { Log.e(TAG, "A copy is left in the gallery", it) }
+        file(name).delete()
     }
 
     /**
@@ -118,7 +200,7 @@ class ReceiptStore(private val context: Context, private val repository: BudgetR
         CameraFiles(context).deleteOlderThan(limit)
         for (file in folder.listFiles().orEmpty()) if (file.lastModified() < limit) {
             // An interrupted import leaves a .tmp file, which no Entry uses either.
-            if (!repository.isReceiptUsed(file.name)) file.delete()
+            deleteUnused(file.name)
         }
     }
 
@@ -126,5 +208,20 @@ class ReceiptStore(private val context: Context, private val repository: BudgetR
         /** Tests put a folder of their own here, so they never touch the stored photos. */
         @VisibleForTesting
         @Volatile internal var testRoot: File? = null
+
+        private const val TAG = "Receipts"
+
+        /** One at a time: a copy must not appear after its photo was released. */
+        private val galleryAccess = Mutex()
+
+        /** For what goes on when a screen is gone. */
+        private val background = CoroutineScope(
+            SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.e(TAG, "The gallery could not be updated", e) },
+        )
+
+        private val _copying = MutableStateFlow(false)
+
+        /** True while [showInGallery] is at work. */
+        val copying: StateFlow<Boolean> = _copying.asStateFlow()
     }
 }

@@ -218,6 +218,10 @@
     <string name="remove_photo">Entfernen</string>
     <string name="reading_photo">Foto wird vorbereitet …</string>
     <string name="photo_failed">Dieses Bild lässt sich nicht lesen.</string>
+    <string name="settings_photos">Fotos</string>
+    <string name="photos_in_gallery">Auch in der Galerie zeigen</string>
+    <string name="photos_in_gallery_detail">Kopien in Bilder/clearbudget. Andere Apps und Foto-Backups können sie sehen.</string>
+    <string name="storage_denied">Ohne die Speicher-Berechtigung bleiben die Fotos in der App.</string>
     <string name="no_camera">Keine Kamera-App gefunden.</string>
     <string name="close">Schließen</string>
 

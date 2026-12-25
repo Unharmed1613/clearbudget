@@ -166,6 +166,7 @@ class Backup(context: Context, private val db: BudgetDb, private val settings: S
         }
         marker.delete()
         folder.deleteRecursively()
+        receipts.syncGallery()
     }
 
     /** One at a time, and never between the two halves of a restore. */

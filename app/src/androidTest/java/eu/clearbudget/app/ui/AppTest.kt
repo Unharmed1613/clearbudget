@@ -39,6 +39,7 @@ import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.Settings
 import eu.clearbudget.app.ui.theme.ClearBudgetTheme
 import java.io.File
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.rules.ExternalResource
@@ -65,6 +66,8 @@ abstract class AppTest {
     protected val repository get() = BudgetRepository(db)
     protected val settings = Settings(context)
 
+    private var inGallery = false
+
     private val database = object : ExternalResource() {
         override fun before() {
             db = Room.inMemoryDatabaseBuilder(context, BudgetDb::class.java).addCallback(BudgetDb.StarterSet).build()
@@ -81,11 +84,16 @@ abstract class AppTest {
                 settings.setAppearance(Appearance.SYSTEM)
                 // Neither a notification nor the question for the permission gets in the way.
                 settings.setDueReminders(false)
+                inGallery = settings.receiptsInGallery.first()
+                settings.setReceiptsInGallery(false)
             }
         }
 
         override fun after() {
-            runBlocking { settings.setDueReminders(true) }
+            runBlocking {
+                settings.setDueReminders(true)
+                settings.setReceiptsInGallery(inGallery)
+            }
             BudgetDb.instance = null
             CloudBackup.instance = null
             cloud.close()

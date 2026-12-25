@@ -70,7 +70,10 @@ abstract class CheckPermissions : DefaultTask() {
             "android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE",
             "android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED",
         )
-        val found = Regex("""<uses-permission[^>]*android:name="([^"]+)"""").findAll(manifest.get().asFile.readText()).map { it.groupValues[1] }
+        val found = Regex("""<uses-permission[^>]*android:name="([^"]+)"[^>]*>""").findAll(manifest.get().asFile.readText())
+            // Only for copies of photos in the gallery up to Android 9 (docs/adr/0004).
+            .filterNot { it.groupValues[1] == "android.permission.WRITE_EXTERNAL_STORAGE" && "android:maxSdkVersion=\"28\"" in it.value }
+            .map { it.groupValues[1] }
             .filterNot { it in allowed || it.endsWith(".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION") }.toList()
         if (found.isNotEmpty()) throw GradleException("The merged manifest must not ask for ${found.joinToString()}")
     }

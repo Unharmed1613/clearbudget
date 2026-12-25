@@ -130,7 +130,7 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
                 // Finished even if the app is closed right after the tap.
                 val id = withContext(NonCancellable) {
                     settings.pinCurrency(money.currencyCode)
-                    repository.add(entry)
+                    repository.add(entry).also { receipts.stored(entry.receiptFile) }
                 }
                 Messages.show(
                     savedMessage(repository, entry, category, money, LocalDate.now()) {

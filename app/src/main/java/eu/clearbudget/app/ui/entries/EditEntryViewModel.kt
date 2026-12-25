@@ -113,6 +113,7 @@ class EditEntryViewModel(private val application: Application, private val handl
                 addDue(entry.copy(createdAt = System.currentTimeMillis()), money)
             } else {
                 repository.update(entry)
+                receipts.stored(entry.receiptFile)
                 receipts.release(state.original.receiptFile)
             }
         }
@@ -121,6 +122,7 @@ class EditEntryViewModel(private val application: Application, private val handl
     private suspend fun addDue(entry: Entry, money: MoneyFormat) {
         // Fails if it was handled elsewhere meanwhile, instead of looking saved.
         val added = checkNotNull(repository.addDue(id, entry)) { "No due entry $id" }
+        receipts.stored(entry.receiptFile)
         Notifier.cancel(application)
         val category = repository.categories.first().firstOrNull { it.id == entry.categoryId }
         showAdded(repository, receipts, added, entry, category, money)

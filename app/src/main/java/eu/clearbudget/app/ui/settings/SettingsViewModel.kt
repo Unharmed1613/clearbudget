@@ -69,8 +69,6 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    /** Up to Android 9 the gallery needs a permission, and it was refused. */
-    fun storageDenied(on: Boolean) = Messages.show(Message({ stringResource(if (on) R.string.storage_denied else R.string.storage_denied_off) }))
 
     fun setAppearance(value: Appearance) { viewModelScope.launch { settings.setAppearance(value) } }
 

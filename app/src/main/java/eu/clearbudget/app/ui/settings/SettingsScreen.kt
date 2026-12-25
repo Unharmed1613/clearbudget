@@ -1,6 +1,5 @@
 package eu.clearbudget.app.ui.settings
 
-import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -56,7 +55,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import eu.clearbudget.app.BuildConfig
 import eu.clearbudget.app.R
 import eu.clearbudget.app.data.Appearance
-import eu.clearbudget.app.data.GalleryCopies
 import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.reminders.NotificationPermission
 import eu.clearbudget.app.ui.BackButton
@@ -105,7 +103,7 @@ fun SettingsScreen(
             Group { ReminderRow(data.dueReminders, viewModel::setDueReminders) }
             if (data.dueReminders) NotificationHint(Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
             SectionTitle(stringResource(R.string.settings_photos))
-            Group { GalleryRow(data.receiptsInGallery, viewModel::setReceiptsInGallery, viewModel::storageDenied) }
+            Group { GalleryRow(data.receiptsInGallery, viewModel::setReceiptsInGallery) }
             SectionTitle(stringResource(R.string.settings_backup))
             Group {
                 BackupRows(backup)
@@ -199,15 +197,10 @@ private fun ReminderRow(on: Boolean, onChange: (Boolean) -> Unit) {
     }
 }
 
-/** Up to Android 9 copies only come and go with the permission to write there. */
 @Composable
-private fun GalleryRow(on: Boolean, onChange: (Boolean) -> Unit, onDenied: (Boolean) -> Unit) {
-    val context = LocalContext.current
+private fun GalleryRow(on: Boolean, onChange: (Boolean) -> Unit) {
     val copying by ReceiptStore.copying.collectAsStateWithLifecycle()
-    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) onChange(!on) else onDenied(!on) }
-    SwitchRow(stringResource(R.string.photos_in_gallery), stringResource(R.string.photos_in_gallery_detail), on, enabled = !copying) {
-        if (GalleryCopies.isAllowed(context)) onChange(it) else request.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-    }
+    SwitchRow(stringResource(R.string.photos_in_gallery), stringResource(R.string.photos_in_gallery_detail), on, enabled = !copying, onChange = onChange)
 }
 
 @Composable

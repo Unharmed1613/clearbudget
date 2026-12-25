@@ -4,7 +4,7 @@ A plain Android app to log an expense in two seconds: type the amount, tap a cat
 
 Status: in development. Adding, changing and deleting entries, managing categories, budgets, the monthly overview, search and filter, recurring entries and their reminder, receipts and backup work. See [GLOSSARY.md](GLOSSARY.md) for the domain language and [docs/adr](docs/adr) for the key decisions.
 
-Kotlin and Jetpack Compose, Android 8.0 and newer.
+Kotlin and Jetpack Compose, Android 10 and newer.
 
 ## License
 

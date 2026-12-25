@@ -112,12 +112,11 @@ class OAuthTest {
 
     @Test
     fun googleBackupFollowsTheSwitch() {
-        assertTrue(mayBackUp(on = true, apiLevel = 26, transportFlags = 0))
-        assertFalse(mayBackUp(on = false, apiLevel = 36, transportFlags = 0))
+        assertTrue(mayBackUp(on = true, transportFlags = 0))
+        assertFalse(mayBackUp(on = false, transportFlags = 0))
         // Encrypted on the client, which is still a copy with Google.
-        assertFalse(mayBackUp(on = false, apiLevel = 36, transportFlags = 1))
-        assertTrue(mayBackUp(on = false, apiLevel = 28, transportFlags = 2))
-        assertFalse(mayBackUp(on = false, apiLevel = 27, transportFlags = 2))
+        assertFalse(mayBackUp(on = false, transportFlags = 1))
+        assertTrue(mayBackUp(on = false, transportFlags = 2))
     }
 
     @Test

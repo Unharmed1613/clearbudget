@@ -162,7 +162,7 @@ class GalleryCopiesTest {
         assertEquals(listOf(name), gallery.names())
     }
 
-    /** Like Android 9 after the permission was taken away. */
+    /** The gallery does not answer, for example because the storage is not mounted. */
     private inner class ClosedGallery : GalleryCopies(context, "clearbudget-test") {
         override fun names(): Set<String> = throw IOException("closed")
         override fun remove(names: Set<String>): Unit = throw IOException("closed")

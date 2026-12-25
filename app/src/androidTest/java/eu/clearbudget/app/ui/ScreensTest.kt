@@ -247,6 +247,11 @@ class ScreensTest : AppTest() {
         allScreens("font2")
     }
 
+    @Test fun smallPhoneWithDoubleFontSize() {
+        show(override = germanPhone then phone(360, 640) then DeviceConfigurationOverride.FontScale(2f))
+        allScreens("small-font2")
+    }
+
     private fun backupScreens(name: String) {
         openMenu("Einstellungen")
         tap("Sichern")

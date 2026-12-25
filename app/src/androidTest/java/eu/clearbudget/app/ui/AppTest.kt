@@ -41,6 +41,8 @@ import eu.clearbudget.app.ui.theme.ClearBudgetTheme
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.rules.ExternalResource
 import org.junit.rules.RuleChain
@@ -172,6 +174,11 @@ abstract class AppTest {
         tap("$amount\u00a0€ als $category speichern")
     }
 
+    /** Found on the way by [screenshot], so that one run shows them all. */
+    private val problems = mutableListOf<String>()
+
+    @After fun everythingShownIsUsable() = assertEquals("", problems.joinToString("\n"))
+
     protected fun screenshot(name: String) {
         rule.waitForIdle()
         val dir = File(context.filesDir, "screens").apply { mkdirs() }
@@ -180,5 +187,6 @@ abstract class AppTest {
         val image = if (roots.fetchSemanticsNodes().size == 1) roots.onFirst().captureToImage().asAndroidBitmap()
         else InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
         File(dir, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        problems += rule.usabilityProblems().map { "$name: $it" }
     }
 }

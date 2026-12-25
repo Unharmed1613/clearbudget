@@ -7,6 +7,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.ui.writeTillSlip
 import java.io.File
+import java.io.IOException
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -159,6 +160,59 @@ class GalleryCopiesTest {
         val name = photo().also { addEntry(it) }
         store.showInGallery(true)
         assertEquals(listOf(name), gallery.names())
+    }
+
+    /** Like Android 9 after the permission was taken away. */
+    private inner class ClosedGallery : GalleryCopies(context, "clearbudget-test") {
+        override fun names(): Set<String> = throw IOException("closed")
+        override fun remove(names: Set<String>): Unit = throw IOException("closed")
+    }
+
+    @Test fun aPhotoStaysForTheNextCleanUpWhileItsCopyCannotGo() = runBlocking {
+        val name = photo()
+        val id = addEntry(name)
+        store.showInGallery(true)
+        repository.delete(id)
+        ReceiptStore(context, repository, ClosedGallery()).release(name)
+        assertTrue(store.file(name).exists())
+        assertEquals(listOf(name), gallery.names())
+        store.cleanUp(System.currentTimeMillis() + 48 * 3_600_000L)
+        assertFalse(store.file(name).exists())
+        assertEquals(emptyList<String>(), gallery.names())
+    }
+
+    @Test fun withTheSwitchOffPhotosGoWithoutTheGallery() = runBlocking {
+        val name = photo()
+        ReceiptStore(context, repository, ClosedGallery()).release(name)
+        assertFalse(store.file(name).exists())
+    }
+
+    @Test fun switchingOffThatFailsLeavesTheSwitchOn() = runBlocking {
+        val name = photo().also { addEntry(it) }
+        store.showInGallery(true)
+        val error = runCatching { ReceiptStore(context, repository, ClosedGallery()).showInGallery(false) }.exceptionOrNull()
+        assertTrue("$error", error is IOException)
+        assertTrue(settings.receiptsInGallery.first())
+        assertFalse(ReceiptStore.copying.value)
+        assertEquals(listOf(name), gallery.names())
+    }
+
+    @Test fun undoTakesOnlyTheCopy() = runBlocking {
+        val name = photo()
+        val id = addEntry(name)
+        store.showInGallery(true)
+        store.undone(name).join()
+        assertEquals(listOf(name), gallery.names())
+        repository.delete(id)
+        store.undone(name).join()
+        assertEquals(emptyList<String>(), gallery.names())
+        assertTrue(store.file(name).exists())
+    }
+
+    /** Neither Google's backup nor moving to a new phone switches it on there. */
+    @Test fun theSwitchStaysOnThisPhone() = runBlocking {
+        settings.setReceiptsInGallery(true)
+        assertTrue(File(context.noBackupFilesDir, "phone.preferences_pb").exists())
     }
 
     @Test fun otherPicturesInTheFolderStay() = runBlocking {

@@ -223,6 +223,7 @@
     <string name="photos_in_gallery">Also show in the gallery</string>
     <string name="photos_in_gallery_detail">Copies in Pictures/clearbudget. Other apps and photo backups can see them.</string>
     <string name="storage_denied">Without the storage permission the photos stay in the app.</string>
+    <string name="storage_denied_off">Without the storage permission the copies cannot be removed.</string>
     <string name="no_camera">No camera app found.</string>
     <string name="close">Close</string>
 

@@ -144,11 +144,14 @@ class Backup(context: Context, private val db: BudgetDb, private val settings: S
     private suspend fun finish() {
         try {
             val data = (decodeBackup(unpackedData.readText()) as? DecodedBackup.Ok)?.data ?: throw IOException("Unpacked data are damaged")
-            for (photo in unpackedReceipts.listFiles().orEmpty()) {
-                val target = receipts.file(photo.name).apply { parentFile?.mkdirs() }
-                if (!photo.renameTo(target)) throw IOException("A photo could not be stored")
+            // Until the Entries are there, their photos look unused.
+            ReceiptStore.undisturbed {
+                for (photo in unpackedReceipts.listFiles().orEmpty()) {
+                    val target = receipts.file(photo.name).apply { parentFile?.mkdirs() }
+                    if (!photo.renameTo(target)) throw IOException("A photo could not be stored")
+                }
+                db.withTransaction { db.dao().replaceAll(data) }
             }
-            db.withTransaction { db.dao().replaceAll(data) }
             try {
                 settings.restore(data.settings)
             } catch (e: IOException) {

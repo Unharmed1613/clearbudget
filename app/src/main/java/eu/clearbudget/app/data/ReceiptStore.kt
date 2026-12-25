@@ -38,11 +38,13 @@ import kotlinx.coroutines.withContext
  * A photo is stored as soon as it is chosen, so one that ends up in no Entry has to be [release]d or is
  * found by [cleanUp]. On request copies of the photos that Entries use lie in the gallery.
  */
-class ReceiptStore(private val context: Context, private val repository: BudgetRepository) {
-    private val settings = Settings(context)
-
+class ReceiptStore(
+    private val context: Context,
+    private val repository: BudgetRepository,
     /** Settled here, so that work still going on after a test never reaches the copies of the app. */
-    private val gallery = GalleryCopies(context, if (testRoot == null) "clearbudget" else "clearbudget-test")
+    private val gallery: GalleryCopies = GalleryCopies(context, if (testRoot == null) "clearbudget" else "clearbudget-test"),
+) {
+    private val settings = Settings(context)
     private val folder get() = File(testRoot ?: context.filesDir, "receipts")
 
     fun file(name: String) = File(folder, name)
@@ -132,6 +134,14 @@ class ReceiptStore(private val context: Context, private val repository: BudgetR
         }
     }
 
+    /** Call after an Entry was undone and its photo went back into the form: until it is saved again it is private. */
+    fun undone(name: String?): Job = background.launch {
+        if (name == null) return@launch
+        galleryAccess.withLock {
+            if (settings.receiptsInGallery.first() && !repository.isReceiptUsed(name)) gallery.remove(setOf(name))
+        }
+    }
+
     /** After other Entries have taken the place of all: the gallery shows theirs if it is switched on. */
     fun syncGallery(): Job = background.launch {
         galleryAccess.withLock { if (settings.receiptsInGallery.first()) showOnlyUsed() }
@@ -186,9 +196,14 @@ class ReceiptStore(private val context: Context, private val repository: BudgetR
 
     private suspend fun deleteUnused(name: String) = galleryAccess.withLock {
         if (repository.isReceiptUsed(name)) return@withLock
-        // The copy first: as long as the photo is there, cleanUp finds both.
-        runCatching { gallery.remove(setOf(name)) }.onFailure { Log.e(TAG, "A copy is left in the gallery", it) }
-        file(name).delete()
+        // The copy first, and without that not the photo: as long as it is there, cleanUp tries both again.
+        // With the switch off there are no copies, and the gallery may not even be open to the app.
+        try {
+            if (settings.receiptsInGallery.first()) gallery.remove(setOf(name))
+            file(name).delete()
+        } catch (e: Exception) {
+            Log.e(TAG, "A photo and its copy are left", e)
+        }
     }
 
     /**
@@ -208,6 +223,9 @@ class ReceiptStore(private val context: Context, private val repository: BudgetR
         /** Tests put a folder of their own here, so they never touch the stored photos. */
         @VisibleForTesting
         @Volatile internal var testRoot: File? = null
+
+        /** Nothing is copied or deleted while [block] runs, so photos may lie there before their Entries are stored. */
+        suspend fun <T> undisturbed(block: suspend () -> T): T = galleryAccess.withLock { block() }
 
         private const val TAG = "Receipts"
 

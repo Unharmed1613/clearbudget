@@ -6,4 +6,4 @@ Android's own backup to Google is off until the user switches it on in the setti
 
 Android has no switch per app, so a backup agent hands over nothing while it is off. Moving to a new phone directly always works. What Google already has is not deleted at once.
 
-With the visible folder switched on, every photo that an entry uses has a copy there and the original stays private, so switching it off or losing a copy never loses a receipt. A copy goes when its photo goes. One deleted by hand comes back only when the switch is turned off and on again or a backup is restored. The switch is not part of a backup.
+With the visible folder switched on, every photo that an entry uses has a copy there and the original stays private, so switching it off or losing a copy never loses a receipt. A copy goes when its photo goes. One deleted by hand comes back only when the switch is turned off and on again or a backup is restored. The switch holds for one phone and is part of no backup. After the app was reinstalled, Android 10 and newer hide older copies from it; only the user can delete those.

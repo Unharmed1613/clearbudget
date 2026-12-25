@@ -1,8 +1,6 @@
 package eu.clearbudget.app.ui.settings
 
 import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -53,12 +51,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import eu.clearbudget.app.BuildConfig
 import eu.clearbudget.app.R
 import eu.clearbudget.app.data.Appearance
+import eu.clearbudget.app.data.GalleryCopies
 import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.reminders.NotificationPermission
 import eu.clearbudget.app.ui.BackButton
@@ -201,17 +199,14 @@ private fun ReminderRow(on: Boolean, onChange: (Boolean) -> Unit) {
     }
 }
 
-/** Up to Android 9 it only goes on with the permission to write there. */
+/** Up to Android 9 copies only come and go with the permission to write there. */
 @Composable
-private fun GalleryRow(on: Boolean, onChange: (Boolean) -> Unit, onDenied: () -> Unit) {
+private fun GalleryRow(on: Boolean, onChange: (Boolean) -> Unit, onDenied: (Boolean) -> Unit) {
     val context = LocalContext.current
     val copying by ReceiptStore.copying.collectAsStateWithLifecycle()
-    val permission = Manifest.permission.WRITE_EXTERNAL_STORAGE
-    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) onChange(true) else onDenied() }
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) onChange(!on) else onDenied(!on) }
     SwitchRow(stringResource(R.string.photos_in_gallery), stringResource(R.string.photos_in_gallery_detail), on, enabled = !copying) {
-        val missing = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
-            ContextCompat.checkSelfPermission(context, permission) != PackageManager.PERMISSION_GRANTED
-        if (it && missing) request.launch(permission) else onChange(it)
+        if (GalleryCopies.isAllowed(context)) onChange(it) else request.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
     }
 }
 

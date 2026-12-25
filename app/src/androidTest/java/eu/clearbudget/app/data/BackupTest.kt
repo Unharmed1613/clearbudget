@@ -19,10 +19,12 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 import kotlin.random.Random
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -46,6 +48,7 @@ class BackupTest {
     private val photo = "${UUID.randomUUID()}.jpg"
     private val photoBytes = Random(1).nextBytes(200_000)
     private lateinit var before: BackupSettings
+    private var inGallery = false
     private lateinit var db: BudgetDb
     private val stores = mutableListOf<BudgetDb>()
 
@@ -54,6 +57,8 @@ class BackupTest {
         root.deleteRecursively()
         root.mkdirs()
         before = settings.forBackup()
+        inGallery = settings.receiptsInGallery.first()
+        settings.setReceiptsInGallery(false)
         db = newDb()
         fill()
     }
@@ -61,6 +66,8 @@ class BackupTest {
     @After
     fun tearDown() = runBlocking {
         settings.restore(before)
+        settings.setReceiptsInGallery(inGallery)
+        Gallery(context).clear()
         stores.forEach { it.close() }
         root.deleteRecursively()
         ReceiptStore.testRoot = null
@@ -130,29 +137,41 @@ class BackupTest {
     @Test
     fun theGalleryShowsWhatWasRestored() = runBlocking {
         val gallery = Gallery(context)
-        val inGallery = settings.receiptsInGallery.first()
         gallery.clear()
-        try {
-            settings.setReceiptsInGallery(false)
-            backup().write(uri, null, today)
-            moveToNewPhone()
-            val repository = BudgetRepository(db)
-            val own = "${UUID.randomUUID()}.jpg"
-            val store = ReceiptStore(context, repository)
-            store.file(own).apply { parentFile!!.mkdirs(); writeBytes(photoBytes) }
-            repository.add(Entry(0, Kind.EXPENSE, 5, repository.categories.first().first().id, today, null, own, 10))
-            store.showInGallery(true)
-            assertEquals(listOf(own), gallery.names())
-            backup().open(uri, null)
-            backup().restore()
-            val end = System.currentTimeMillis() + 10_000
-            while (gallery.names() != listOf(photo) && System.currentTimeMillis() < end) delay(50)
-            assertEquals(listOf(photo), gallery.names())
-            assertTrue(settings.receiptsInGallery.first())
-        } finally {
-            settings.setReceiptsInGallery(inGallery)
-            gallery.clear()
+        backup().write(uri, null, today)
+        moveToNewPhone()
+        val repository = BudgetRepository(db)
+        val own = "${UUID.randomUUID()}.jpg"
+        val store = ReceiptStore(context, repository)
+        store.file(own).apply { parentFile!!.mkdirs(); writeBytes(photoBytes) }
+        repository.add(Entry(0, Kind.EXPENSE, 5, repository.categories.first().first().id, today, null, own, 10))
+        store.showInGallery(true)
+        assertEquals(listOf(own), gallery.names())
+        backup().open(uri, null)
+        backup().restore()
+        val end = System.currentTimeMillis() + 10_000
+        while (gallery.names() != listOf(photo) && System.currentTimeMillis() < end) delay(50)
+        assertEquals(listOf(photo), gallery.names())
+        assertTrue(settings.receiptsInGallery.first())
+    }
+
+    /** Otherwise a photo released at that moment could be deleted right after it was restored. */
+    @Test
+    fun aRestoreWaitsUntilNoPhotoIsBeingDeleted() = runBlocking {
+        backup().write(uri, null, today)
+        moveToNewPhone()
+        backup().open(uri, null)
+        val restored = File(ReceiptStore.testRoot, "receipts/$photo")
+        val restoring = ReceiptStore.undisturbed {
+            launch(Dispatchers.IO) { backup().restore() }.also {
+                delay(500)
+                assertFalse(restored.exists())
+                assertEquals(1, db.dao().entries().size)
+            }
         }
+        restoring.join()
+        assertArrayEquals(photoBytes, restored.readBytes())
+        assertEquals(3, db.dao().entries().size)
     }
 
     @Test fun everythingComesBackWithoutAPassword() = everythingComesBack(null)

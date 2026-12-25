@@ -27,7 +27,9 @@ import eu.clearbudget.app.core.Interval
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.Entry
+import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.RecurringDraft
+import java.io.File
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -56,14 +58,17 @@ class ScreensTest : AppTest() {
         return DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, height.dp)) then DeviceConfigurationOverride.WindowInsets(insets)
     }
 
+    private val slip = "3f2504e0-4f89-41d3-9a0c-0305e82c3301.jpg"
+
     @Before fun someEntries() = runBlocking {
         val categories = repository.categories.first().associateBy { it.key }
         val today = LocalDate.now()
-        suspend fun add(key: String, amount: Long, daysAgo: Long, note: String? = null) {
+        suspend fun add(key: String, amount: Long, daysAgo: Long, note: String? = null, receipt: String? = null) {
             val category = categories.getValue(key)
-            repository.add(Entry(kind = category.kind, amount = amount, categoryId = category.id, date = today.minusDays(daysAgo), note = note, createdAt = amount))
+            repository.add(Entry(kind = category.kind, amount = amount, categoryId = category.id, date = today.minusDays(daysAgo), note = note, receiptFile = receipt, createdAt = amount))
         }
-        add("groceries", 1250, 0, "Wochenmarkt")
+        File(ReceiptStore.testRoot, "receipts/$slip").apply { parentFile!!.mkdirs() }.outputStream().use(::writeTillSlip)
+        add("groceries", 1250, 0, "Wochenmarkt", slip)
         add("transport", 2590, 0)
         add("housing", 42000, 1, "Miete Dezember, Überweisung an die Hausverwaltung mit einem langen Zusatz")
         add("salary", 285000, 1)
@@ -130,6 +135,14 @@ class ScreensTest : AppTest() {
         tap("Wochenmarkt")
         waitFor("Buchung ändern")
         screenshot("$name-edit")
+        tap("Foto")
+        waitFor("Ersetzen")
+        screenshot("$name-photo")
+        tap("Ersetzen")
+        waitFor("Aufnehmen")
+        screenshot("$name-photo-source")
+        tapLast("Abbrechen")
+        waitGone("Aufnehmen")
         tap("Zurück")
         tap("Filter")
         waitFor("Fertig")
@@ -189,6 +202,8 @@ class ScreensTest : AppTest() {
         openMenu("Einstellungen")
         waitFor("Darstellung")
         screenshot("$name-settings")
+        rule.onNode(hasText("Auch in der Galerie zeigen")).performScrollTo()
+        screenshot("$name-settings-photos")
     }
 
     @Test fun germanDark() { show(dark = true, override = germanPhone); allScreens("dark") }
@@ -285,6 +300,11 @@ class ScreensTest : AppTest() {
         waitFor("Buchung ändern")
         assertKeysLargeEnough(pixelsPerDp(800, 360))
         screenshot("land-edit")
+        tap("Foto")
+        waitFor("Ersetzen")
+        screenshot("land-photo")
+        tap("Schließen")
+        waitGone("Ersetzen")
         tap("Zurück")
         tap("Übersicht")
         waitFor("Voriger Monat")
@@ -321,6 +341,10 @@ class ScreensTest : AppTest() {
         tap("Entries")
         waitFor("Wochenmarkt")
         screenshot("rtl-entries")
+        tap("Wochenmarkt")
+        waitFor("Delete")
+        screenshot("rtl-edit")
+        tap("Back")
         tap("Overview")
         waitFor("Previous month")
         waitFor("Groceries")

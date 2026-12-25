@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.annotation.VisibleForTesting
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -11,6 +12,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import eu.clearbudget.app.core.BackupSettings
+import java.io.File
 import java.time.LocalDate
 import java.util.Currency
 import java.util.Locale
@@ -31,9 +33,20 @@ fun defaultCurrencyCode(locale: Locale = Locale.getDefault()): String =
 
 enum class Appearance { SYSTEM, LIGHT, DARK }
 
+/** What holds only for this phone: neither Google's backup nor moving to a new phone takes it along. */
+private object PhoneStore {
+    @Volatile private var store: DataStore<Preferences>? = null
+
+    fun of(context: Context): DataStore<Preferences> = store ?: synchronized(this) {
+        store ?: PreferenceDataStoreFactory.create(ReplaceFileCorruptionHandler { emptyPreferences() }) {
+            File(context.applicationContext.noBackupFilesDir, "phone.preferences_pb")
+        }.also { store = it }
+    }
+}
+
 /** App settings in DataStore. */
-class Settings(private val store: DataStore<Preferences>) {
-    constructor(context: Context) : this(context.applicationContext.settingsStore)
+class Settings(private val store: DataStore<Preferences>, private val phoneStore: DataStore<Preferences> = store) {
+    constructor(context: Context) : this(context.applicationContext.settingsStore, PhoneStore.of(context))
 
     /** The stored currency, or null while it still follows the phone's region. */
     val chosenCurrency: Flow<String?> = read { it[CURRENCY] }
@@ -48,8 +61,8 @@ class Settings(private val store: DataStore<Preferences>) {
     /** Whether a notification comes when something is due. */
     val dueReminders: Flow<Boolean> = read { it[DUE_REMINDERS] ?: true }
 
-    /** Whether copies of the Receipts lie in the gallery (ADR 0004). Not part of a Backup: another phone decides for itself. */
-    val receiptsInGallery: Flow<Boolean> = read { it[RECEIPTS_IN_GALLERY] ?: false }
+    /** Whether copies of the Receipts lie in the gallery (ADR 0004). Another phone decides for itself. */
+    val receiptsInGallery: Flow<Boolean> = read(phoneStore) { it[RECEIPTS_IN_GALLERY] ?: false }
 
     /** The last day whose Due entries the user was reminded of or has seen; null before the first. */
     val remindedThrough: Flow<LocalDate?> = read { it[REMINDED_THROUGH]?.let(LocalDate::parse) }
@@ -73,7 +86,7 @@ class Settings(private val store: DataStore<Preferences>) {
 
     suspend fun setDueReminders(on: Boolean) { store.edit { it[DUE_REMINDERS] = on } }
 
-    suspend fun setReceiptsInGallery(on: Boolean) { store.edit { it[RECEIPTS_IN_GALLERY] = on } }
+    suspend fun setReceiptsInGallery(on: Boolean) { phoneStore.edit { it[RECEIPTS_IN_GALLERY] = on } }
 
     suspend fun setRemindedThrough(date: LocalDate?) {
         store.edit { if (date == null) it -= REMINDED_THROUGH else it[REMINDED_THROUGH] = date.toString() }
@@ -92,7 +105,7 @@ class Settings(private val store: DataStore<Preferences>) {
         }
     }
 
-    private fun <T> read(value: (Preferences) -> T): Flow<T> = store.data.map { value(it) }.distinctUntilChanged()
+    private fun <T> read(from: DataStore<Preferences> = store, value: (Preferences) -> T): Flow<T> = from.data.map { value(it) }.distinctUntilChanged()
 
     private companion object {
         val CURRENCY = stringPreferencesKey("currency")

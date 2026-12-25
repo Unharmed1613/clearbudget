@@ -224,6 +224,14 @@ class ReceiptFlowTest : AppTest() {
         waitForCopy(gallery, null)
     }
 
+    @Test fun undoTakesThePhotoOutOfTheGallery() = inGallery { gallery ->
+        addWithPhoto()
+        waitForCopy(gallery, entries().single().receiptFile)
+        tap("Rückgängig")
+        waitForCopy(gallery, null)
+        assertEquals(1, files().size)
+    }
+
     @Test fun thePhotoOfADueEntryIsInTheGallery() = inGallery { gallery ->
         runBlocking {
             val housing = repository.categories.first().first { it.key == "housing" }.id

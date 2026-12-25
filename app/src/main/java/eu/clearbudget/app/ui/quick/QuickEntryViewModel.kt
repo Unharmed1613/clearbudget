@@ -136,7 +136,7 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
                     savedMessage(repository, entry, category, money, LocalDate.now()) {
                         repository.delete(id)
                         change { stateAfterUndo(it, typed) }
-                        if (_state.value.receipt != typed.receipt) receipts.release(typed.receipt)
+                        if (_state.value.receipt != typed.receipt) receipts.release(typed.receipt) else receipts.undone(typed.receipt)
                     },
                 )
             } catch (e: CancellationException) {

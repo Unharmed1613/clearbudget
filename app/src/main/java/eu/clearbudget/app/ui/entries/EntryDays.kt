@@ -32,6 +32,7 @@ import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.data.Entry
 import eu.clearbudget.app.ui.CategoryBadge
 import eu.clearbudget.app.ui.MoneyFormat
+import eu.clearbudget.app.ui.NameAndAmount
 import eu.clearbudget.app.ui.categoryName
 import eu.clearbudget.app.ui.dayName
 import eu.clearbudget.app.ui.groupShape
@@ -94,19 +95,11 @@ private fun EntryRow(entry: Entry, category: Category?, money: MoneyFormat, shap
         if (category != null) CategoryBadge(category.color, category.symbol, 36.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(
-                category?.let { categoryName(it) }.orEmpty(),
-                style = MaterialTheme.typography.bodyLarge, color = c.heading, maxLines = 2, overflow = TextOverflow.Ellipsis,
-            )
+            val amount = money.format(entry.amount)
+            NameAndAmount(category?.let { categoryName(it) }.orEmpty(), if (entry.kind == Kind.INCOME) "+$amount" else amount)
             entry.note?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = c.body, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
-        Spacer(Modifier.width(12.dp))
-        val amount = money.format(entry.amount)
-        Text(
-            if (entry.kind == Kind.INCOME) "+$amount" else amount,
-            style = MaterialTheme.typography.bodyLarge.tabular(), color = c.heading, maxLines = 1,
-        )
     }
 }

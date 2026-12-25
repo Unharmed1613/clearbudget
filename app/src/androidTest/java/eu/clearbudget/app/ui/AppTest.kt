@@ -185,7 +185,11 @@ abstract class AppTest {
         // A dialog or a sheet is a window of its own, which captureToImage() misses: then the whole screen.
         val roots = rule.onAllNodes(isRoot())
         val image = if (roots.fetchSemanticsNodes().size == 1) roots.onFirst().captureToImage().asAndroidBitmap()
-        else InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+        else {
+            // What was drawn last reaches the screen a few frames later.
+            Thread.sleep(300)
+            InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+        }
         File(dir, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
         problems += rule.usabilityProblems().map { "$name: $it" }
     }

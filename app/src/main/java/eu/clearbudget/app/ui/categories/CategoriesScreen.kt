@@ -2,7 +2,9 @@ package eu.clearbudget.app.ui.categories
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -113,12 +115,14 @@ private fun CategoryRow(
     ) {
         CategoryBadge(category.color, category.symbol, 36.dp)
         Spacer(Modifier.width(12.dp))
-        Text(
-            name, style = MaterialTheme.typography.bodyLarge, color = c.heading,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-        )
-        MoveButton(Icons.Outlined.KeyboardArrowUp, stringResource(R.string.move_up, name), enabled = !isFirst) { onMove(-1) }
-        MoveButton(Icons.Outlined.KeyboardArrowDown, stringResource(R.string.move_down, name), enabled = !isLast) { onMove(1) }
+        // With a large system font the arrows move below the name instead of breaking it.
+        FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+            Text(name, style = MaterialTheme.typography.bodyLarge, color = c.heading, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Row {
+                MoveButton(Icons.Outlined.KeyboardArrowUp, stringResource(R.string.move_up, name), enabled = !isFirst) { onMove(-1) }
+                MoveButton(Icons.Outlined.KeyboardArrowDown, stringResource(R.string.move_down, name), enabled = !isLast) { onMove(1) }
+            }
+        }
     }
 }
 

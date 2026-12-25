@@ -289,6 +289,17 @@ class ScreensTest : AppTest() {
         assertOneLine("Gesundheit")
     }
 
+    @Test fun smallPhoneWithDoubleFontSizeBreaksNoWord() {
+        show(override = germanPhone then phone(360, 640) then DeviceConfigurationOverride.FontScale(2f))
+        assertOneLine("Buchungen")
+        tap("Buchungen")
+        waitFor("Wochenmarkt")
+        assertOneLine("Lebensmittel")
+        openMenu("Kategorien")
+        waitFor("Wohnen")
+        assertOneLine("Lebensmittel")
+    }
+
     private fun assertOneLine(text: String) {
         val layouts = mutableListOf<TextLayoutResult>()
         rule.onNode(hasText(text), useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }

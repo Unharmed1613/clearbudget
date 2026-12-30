@@ -194,7 +194,7 @@
     <string name="save_on_tap">Sofort beim Antippen der Kategorie</string>
     <string name="save_with_button">Kategorie wählen, dann Speichern tippen</string>
     <string name="settings_currency">Währung</string>
-    <string name="currency_fixed">Fest, seit Beträge gespeichert sind</string>
+    <string name="currency_fixed">Fest, weil Beträge gespeichert sind</string>
     <string name="search_currency">Währung suchen</string>
     <string name="settings_appearance">Darstellung</string>
     <string name="appearance_system">Wie das Handy</string>
@@ -206,6 +206,8 @@
     <string name="info_rights">© 2026 Timo Genzen. Alle Rechte vorbehalten.</string>
     <string name="info_libraries">Enthält AndroidX-, Kotlin- und Tink-Bibliotheken unter der Apache License 2.0 und die Google-Play-Dienste.</string>
     <string name="info_privacy">Keine Werbung, kein Konto. Deine Daten verlassen das Handy nur für Sicherungen, die du einschaltest: zu Google oder zu dem Cloud-Dienst, den du verbindest. Für etwas anderes nutzt clearbudget das Internet nicht.</string>
+    <!-- While no cloud service is offered. -->
+    <string name="info_privacy_local">Keine Werbung, kein Konto. Deine Daten verlassen das Handy nur, wenn du eine Sicherung woanders speicherst oder das Google-Backup einschaltest.</string>
 
     <!-- Photos -->
     <string name="photo">Foto</string>
@@ -237,7 +239,10 @@
     <string name="password_repeat">Passwort wiederholen</string>
     <string name="password_show">Passwort zeigen</string>
     <string name="password_hide">Passwort verbergen</string>
-    <string name="password_short">Mindestens %d Zeichen</string>
+    <plurals name="password_short">
+        <item quantity="one">Mindestens %d Zeichen</item>
+        <item quantity="other">Mindestens %d Zeichen</item>
+    </plurals>
     <string name="password_differs">Die Passwörter sind verschieden</string>
     <string name="password_wrong">Passwort falsch oder Datei beschädigt</string>
     <string name="backup_working">Bitte warten …</string>

@@ -207,6 +207,8 @@
     <string name="info_rights">© 2026 Timo Genzen. All rights reserved.</string>
     <string name="info_libraries">Contains AndroidX, Kotlin and Tink libraries, licensed under the Apache License 2.0, and Google Play services.</string>
     <string name="info_privacy">No ads, no account. Your data leave the phone only for backups you switch on: with Google or with the cloud service you connect. clearbudget uses the internet for nothing else.</string>
+    <!-- While no cloud service is offered. -->
+    <string name="info_privacy_local">No ads, no account. Your data leave the phone only if you save a backup elsewhere or switch on the Google backup.</string>
 
     <!-- Photos -->
     <string name="photo">Photo</string>
@@ -238,7 +240,10 @@
     <string name="password_repeat">Repeat password</string>
     <string name="password_show">Show password</string>
     <string name="password_hide">Hide password</string>
-    <string name="password_short">At least %d characters</string>
+    <plurals name="password_short">
+        <item quantity="one">At least %d character</item>
+        <item quantity="other">At least %d characters</item>
+    </plurals>
     <string name="password_differs">The passwords are not the same</string>
     <string name="password_wrong">Wrong password, or the file is damaged</string>
     <string name="backup_working">Please wait …</string>

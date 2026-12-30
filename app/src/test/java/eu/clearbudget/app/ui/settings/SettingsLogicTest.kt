@@ -1,5 +1,7 @@
 package eu.clearbudget.app.ui.settings
 
+import eu.clearbudget.app.R
+import eu.clearbudget.app.cloud.CloudService
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -7,6 +9,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SettingsLogicTest {
+    @Test fun theCloudIsOnlyMentionedWhenOffered() {
+        assertEquals(R.string.info_privacy_local, privacyText(emptyList()))
+        assertEquals(R.string.info_privacy, privacyText(listOf(CloudService.KOOFR)))
+    }
+
     private val names = mapOf("EUR" to "Euro", "USD" to "US-Dollar", "CHF" to "Schweizer Franken", "DEM" to "Deutsche Mark", "XAU" to "Gold")
 
     @Test fun currenciesInUseSortedByName() {

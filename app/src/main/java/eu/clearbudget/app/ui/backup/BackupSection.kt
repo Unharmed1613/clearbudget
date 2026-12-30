@@ -150,7 +150,7 @@ internal fun NewPasswordDialog(title: String, onNext: (String?) -> Unit, onDismi
                 if (encrypt) {
                     PasswordField(
                         password, { password = it }, stringResource(R.string.password), visible, { visible = !visible },
-                        error = if (checked && short) stringResource(R.string.password_short, BackupCrypto.MIN_PASSWORD_LENGTH) else null,
+                        error = if (checked && short) pluralStringResource(R.plurals.password_short, BackupCrypto.MIN_PASSWORD_LENGTH, BackupCrypto.MIN_PASSWORD_LENGTH) else null,
                         last = false,
                     )
                     PasswordField(

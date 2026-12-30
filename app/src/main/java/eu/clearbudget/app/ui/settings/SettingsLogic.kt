@@ -1,8 +1,13 @@
 package eu.clearbudget.app.ui.settings
 
+import eu.clearbudget.app.R
+import eu.clearbudget.app.cloud.CloudService
 import java.text.Collator
 import java.util.Currency
 import java.util.Locale
+
+/** What the app says about the data; the cloud only where a service is offered. */
+internal fun privacyText(services: List<CloudService>): Int = if (services.isEmpty()) R.string.info_privacy_local else R.string.info_privacy
 
 /** A currency to choose: ISO 4217 [code] and its [name] in the user's language. */
 data class CurrencyOption(val code: String, val name: String)

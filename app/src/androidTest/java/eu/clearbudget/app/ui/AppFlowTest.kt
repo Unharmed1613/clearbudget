@@ -195,12 +195,12 @@ class AppFlowTest : AppTest() {
     @Test fun currencyIsFixedByTheFirstEntry() {
         openMenu("Einstellungen")
         waitFor("Euro (EUR)")
-        assertFalse(isShown("Fest, seit Beträge gespeichert sind"))
+        assertFalse(isShown("Fest, weil Beträge gespeichert sind"))
         runBlocking {
             val category = repository.categories.first().first()
             repository.add(Entry(kind = Kind.EXPENSE, amount = 1, categoryId = category.id, date = LocalDate.now(), createdAt = 1))
         }
-        waitFor("Fest, seit Beträge gespeichert sind")
+        waitFor("Fest, weil Beträge gespeichert sind")
     }
 
     @Test fun remindersCanBeSwitchedOn() {
@@ -224,9 +224,9 @@ class AppFlowTest : AppTest() {
     @Test fun currencyIsFixedByABudget() {
         openMenu("Einstellungen")
         waitFor("Euro (EUR)")
-        assertFalse(isShown("Fest, seit Beträge gespeichert sind"))
+        assertFalse(isShown("Fest, weil Beträge gespeichert sind"))
         runBlocking { repository.setBudget(null, 50_000, budgetMonthOf(LocalDate.now(), 1)) }
-        waitFor("Fest, seit Beträge gespeichert sind")
+        waitFor("Fest, weil Beträge gespeichert sind")
     }
 
     /** Its "Undo" would lie over "Save" and delete the very Entry that is open. */

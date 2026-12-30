@@ -126,7 +126,7 @@ fun SettingsScreen(
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                     Text(stringResource(R.string.info_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyLarge, color = c.heading)
                     Spacer(Modifier.height(8.dp))
-                    for (text in listOf(R.string.info_license, R.string.info_rights, R.string.info_libraries, R.string.info_privacy)) {
+                    for (text in listOf(R.string.info_license, R.string.info_rights, R.string.info_libraries, privacyText(cloud.services))) {
                         Text(stringResource(text), style = MaterialTheme.typography.bodyMedium, color = c.body, modifier = Modifier.padding(bottom = 6.dp))
                     }
                 }

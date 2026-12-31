@@ -1,6 +1,5 @@
 package eu.clearbudget.app.ui
 
-import android.content.res.Resources
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.clearbudget.app.core.Budgets
 import eu.clearbudget.app.core.Interval
@@ -8,7 +7,6 @@ import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.Entry
 import eu.clearbudget.app.data.RecurringDraft
-import eu.clearbudget.app.data.defaultCurrencyCode
 import java.time.LocalDate
 import java.util.Locale
 import kotlinx.coroutines.flow.first
@@ -132,7 +130,6 @@ class BudgetFlowTest : AppTest() {
         type("5")
         tap("Speichern")
         waitGone("Speichern")
-        val region = defaultCurrencyCode(Resources.getSystem().configuration.locales[0])
-        assertEquals(region, runBlocking { settings.chosenCurrency.first() })
+        assertEquals(currencyOfTheRegion(), runBlocking { settings.chosenCurrency.first() })
     }
 }

@@ -314,7 +314,7 @@ class ScreensTest : AppTest() {
         val layouts = mutableListOf<TextLayoutResult>()
         message.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
         assertTrue("${layouts.single().lineCount} lines", layouts.single().lineCount <= 3)
-        screenshot("small-font2-saved")
+        screenshot("small-font2-saved", covered = true)
     }
 
     private fun assertOneLine(text: String) {

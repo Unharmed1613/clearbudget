@@ -1,5 +1,7 @@
 package eu.clearbudget.app.ui
 
+import android.app.LocaleManager
+import android.content.res.Resources
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.ParcelFileDescriptor
@@ -37,6 +39,7 @@ import eu.clearbudget.app.data.BudgetRepository
 import eu.clearbudget.app.data.GoogleBackup
 import eu.clearbudget.app.data.ReceiptStore
 import eu.clearbudget.app.data.Settings
+import eu.clearbudget.app.data.defaultCurrencyCode
 import eu.clearbudget.app.ui.theme.ClearBudgetTheme
 import java.io.File
 import kotlinx.coroutines.flow.first
@@ -133,6 +136,13 @@ abstract class AppTest {
         waitFor(firstKey)
     }
 
+    /** The currency of the phone's region, whatever language the app itself is set to. */
+    protected fun currencyOfTheRegion(): String {
+        val locales = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) context.getSystemService(LocaleManager::class.java).systemLocales
+        else Resources.getSystem().configuration.locales
+        return defaultCurrencyCode(locales[0])
+    }
+
     protected fun waitFor(label: String) = rule.waitUntil("\"$label\" is shown", 20_000) { isShown(label) }
 
     protected fun waitGone(label: String) = rule.waitUntil("\"$label\" is gone", 20_000) { !isShown(label) }
@@ -179,7 +189,8 @@ abstract class AppTest {
 
     @After fun everythingShownIsUsable() = assertEquals("", problems.joinToString("\n"))
 
-    protected fun screenshot(name: String) {
+    /** [covered]: something lies over the screen on purpose and goes away again, like the message after saving. */
+    protected fun screenshot(name: String, covered: Boolean = false) {
         rule.waitForIdle()
         val dir = File(context.filesDir, "screens").apply { mkdirs() }
         // A dialog or a sheet is a window of its own, which captureToImage() misses: then the whole screen.
@@ -191,6 +202,6 @@ abstract class AppTest {
             InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
         }
         File(dir, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        problems += rule.usabilityProblems().map { "$name: $it" }
+        if (!covered) problems += rule.usabilityProblems().map { "$name: $it" }
     }
 }

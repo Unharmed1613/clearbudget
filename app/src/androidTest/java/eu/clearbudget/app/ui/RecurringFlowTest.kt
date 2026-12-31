@@ -1,9 +1,7 @@
 package eu.clearbudget.app.ui
 
-import android.content.res.Resources
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.clearbudget.app.core.Interval
-import eu.clearbudget.app.data.defaultCurrencyCode
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -82,8 +80,7 @@ class RecurringFlowTest : AppTest() {
 
     @Test fun aRecurringEntryFixesTheCurrencyOfTheRegion() {
         runBlocking { settings.clearCurrency() }
-        val region = defaultCurrencyCode(Resources.getSystem().configuration.locales[0])
         createRent()
-        assertEquals(region, runBlocking { settings.chosenCurrency.first() })
+        assertEquals(currencyOfTheRegion(), runBlocking { settings.chosenCurrency.first() })
     }
 }

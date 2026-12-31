@@ -43,7 +43,9 @@ private fun SemanticsNode.canBeScrolledTo() = generateSequence(parent) { it.pare
 private fun SemanticsNode.coversPartOf(other: SemanticsNode): Boolean {
     if (window() != other.window() || isInside(other) || other.isInside(this)) return false
     val both = boundsInRoot.intersect(other.boundsInRoot)
-    return both.width > 1 && both.height > 1 && both != boundsInRoot && both != other.boundsInRoot
+    // The parts of a segmented button share their border.
+    val border = with(layoutInfo.density) { 2.dp.toPx() }
+    return both.width > border && both.height > border && both != boundsInRoot && both != other.boundsInRoot
 }
 
 private fun SemanticsNode.crowds(other: SemanticsNode): Boolean {

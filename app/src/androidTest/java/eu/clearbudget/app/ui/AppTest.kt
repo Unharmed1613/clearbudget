@@ -62,6 +62,8 @@ fun allowNotifications() {
     ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(command)).use { it.readBytes() }
 }
 
+const val LONG = 90_000L
+
 /** Runs the real app on a database in memory, in German and with the euro. */
 abstract class AppTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -143,7 +145,8 @@ abstract class AppTest {
         return defaultCurrencyCode(locales[0])
     }
 
-    protected fun waitFor(label: String) = rule.waitUntil("\"$label\" is shown", 20_000) { isShown(label) }
+    /** Turning a password into a key is slow on purpose, and takes [LONG] on a busy computer. */
+    protected fun waitFor(label: String, millis: Long = 20_000) = rule.waitUntil("\"$label\" is shown", millis) { isShown(label) }
 
     protected fun waitGone(label: String) = rule.waitUntil("\"$label\" is gone", 20_000) { !isShown(label) }
 

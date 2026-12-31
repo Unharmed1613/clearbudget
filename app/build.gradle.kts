@@ -66,8 +66,7 @@ abstract class CheckPermissions : DefaultTask() {
     @TaskAction
     fun check() {
         val allowed = setOf(
-            // Only for the cloud backup (docs/adr/0007).
-            "android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE",
+            // No internet: the cloud backup is not offered yet (docs/cloud-registration.md).
             "android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED",
         )
         val found = Regex("""<uses-permission[^>]*android:name="([^"]+)"[^>]*>""").findAll(manifest.get().asFile.readText())

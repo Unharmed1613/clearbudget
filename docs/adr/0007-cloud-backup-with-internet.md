@@ -2,6 +2,8 @@
 
 People can connect Koofr, Google Drive or Dropbox, and clearbudget then keeps a **Backup** there by itself. This gives up the promise of having no internet permission. The owner decided so on 24 December 2026. The connection follows that of clearhabits (its ADR 0005).
 
+On 31 December 2026 the owner decided that version 1.0 starts without the cloud backup. Until a service is offered, the app has no internet permission; the code stays.
+
 ## Considered Options
 
 - **Through the apps of the cloud services**, with Android's file dialog. Needs no permission and no registration, but someone has to think of it each time.

@@ -208,7 +208,7 @@
     <string name="info_libraries">Contains AndroidX, Kotlin and Tink libraries, licensed under the Apache License 2.0, and Google Play services.</string>
     <string name="info_privacy">No ads, no account. Your data leave the phone only for backups you switch on: with Google or with the cloud service you connect. clearbudget uses the internet for nothing else.</string>
     <!-- While no cloud service is offered. -->
-    <string name="info_privacy_local">No ads, no account. Your data stay on the phone, unless you save a backup elsewhere, switch on the Google backup, or show photos in the gallery and another app backs them up.</string>
+    <string name="info_privacy_local">No ads, no account, no internet access. Your data stay on the phone, unless you save a backup elsewhere, switch on the Google backup, or show photos in the gallery and another app backs them up.</string>
 
     <!-- Photos -->
     <string name="photo">Photo</string>

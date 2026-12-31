@@ -148,13 +148,13 @@ class BackupFlowTest : AppTest() {
         runBlocking { cloud.connect("test-passwort") }
         waitFor("Jetzt sichern")
         tap("Jetzt sichern")
-        waitFor("Sicherung gespeichert.")
+        waitFor("Sicherung gespeichert.", LONG)
         assertEquals(1, cloud.dropbox.files.size)
         runBlocking { repository.delete(entries().single().id) }
         tap("Aus der Cloud wiederherstellen")
         tap("Dieses Gerät")
         // The password of the connection is known.
-        waitFor("Alles ersetzen?")
+        waitFor("Alles ersetzen?", LONG)
         tapLast("Wiederherstellen")
         waitFor("1 Buchung und 0 Fotos wiederhergestellt")
         assertEquals(1_250L, entries().single().amount)

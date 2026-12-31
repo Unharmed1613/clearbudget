@@ -1,5 +1,6 @@
 package eu.clearbudget.app.cloud
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Uri
@@ -250,6 +251,7 @@ class CloudBackup(
         fun shared(context: Context): CloudBackup =
             instance ?: synchronized(this) { instance ?: create(context.applicationContext).also { instance = it } }
 
+        @SuppressLint("MissingPermission") // Needed only while connected, and a service is offered only with the permission (InternetTest).
         private fun create(app: Context) = CloudBackup(
             config = CloudConfig.REGISTERED,
             store = LinkStore(linkFile(app), KeystoreSealer),

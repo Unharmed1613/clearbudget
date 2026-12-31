@@ -58,6 +58,11 @@ class ManyReceiptsTest {
             val wanted = BackupSummary(today, 10_000, 500)
             val writing = measureTimeMillis { assertEquals(wanted, writer.write(file, "test-passwort", today)) }
 
+            // Kept on request, so that it can be restored on another phone.
+            if (InstrumentationRegistry.getArguments().getString("keep") == "true") {
+                File(root, "backup").copyTo(File(context.cacheDir, "many-receipts.clearbudget"), overwrite = true)
+            }
+
             val (new, reader) = phone(1)
             val opening = measureTimeMillis { assertEquals(OpenedBackup.Ready(wanted), reader.open(file, "test-passwort")) }
             val restoring = measureTimeMillis { reader.restore() }

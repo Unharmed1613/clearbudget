@@ -207,7 +207,7 @@
     <string name="info_libraries">Enthält AndroidX-, Kotlin- und Tink-Bibliotheken unter der Apache License 2.0 und die Google-Play-Dienste.</string>
     <string name="info_privacy">Keine Werbung, kein Konto. Deine Daten verlassen das Handy nur für Sicherungen, die du einschaltest: zu Google oder zu dem Cloud-Dienst, den du verbindest. Für etwas anderes nutzt clearbudget das Internet nicht.</string>
     <!-- While no cloud service is offered. -->
-    <string name="info_privacy_local">Keine Werbung, kein Konto. Deine Daten verlassen das Handy nur, wenn du eine Sicherung woanders speicherst oder das Google-Backup einschaltest.</string>
+    <string name="info_privacy_local">Keine Werbung, kein Konto. Deine Daten bleiben auf dem Handy, außer du speicherst eine Sicherung woanders, schaltest das Google-Backup ein oder zeigst Fotos in der Galerie und eine andere App sichert sie von dort.</string>
 
     <!-- Photos -->
     <string name="photo">Foto</string>

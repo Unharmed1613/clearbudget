@@ -10,6 +10,7 @@ import androidx.compose.ui.test.Locales
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
@@ -298,6 +299,22 @@ class ScreensTest : AppTest() {
         openMenu("Kategorien")
         waitFor("Wohnen")
         assertOneLine("Lebensmittel")
+    }
+
+    /** What was saved stays for a while, so it must leave room for the next amount. */
+    @Test fun smallPhoneWithDoubleFontSizeKeepsTheNumberPadFreeWhenSaved() {
+        runBlocking { repository.setBudget(repository.categories.first().first { it.key == "groceries" }.id, 100, budgetMonthOf(LocalDate.now(), 1)) }
+        show(override = germanPhone then phone(360, 640) then DeviceConfigurationOverride.FontScale(2f))
+        add("999,99", "Lebensmittel")
+        waitFor("Rückgängig")
+        val message = rule.onNode(hasText("gespeichert. ", substring = true), useUnmergedTree = true)
+        val undo = rule.onNode(hasText("Rückgängig")).fetchSemanticsNode().boundsInRoot
+        val pad = rule.onNode(hasText("1") and hasClickAction()).fetchSemanticsNode().boundsInRoot
+        assertTrue("The message ends at ${undo.bottom}, the number pad starts at ${pad.top}", maxOf(undo.bottom, message.fetchSemanticsNode().boundsInRoot.bottom) <= pad.top)
+        val layouts = mutableListOf<TextLayoutResult>()
+        message.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertTrue("${layouts.single().lineCount} lines", layouts.single().lineCount <= 3)
+        screenshot("small-font2-saved")
     }
 
     private fun assertOneLine(text: String) {

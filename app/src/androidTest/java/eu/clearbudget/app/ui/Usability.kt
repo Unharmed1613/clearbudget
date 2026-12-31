@@ -14,11 +14,14 @@ fun SemanticsNodeInteractionsProvider.usabilityProblems(): List<String> {
     val unnamed = nodes.filter { it.spoken().isBlank() }.map { "no label at ${it.boundsInRoot}" }
     // Compose stretches the touch area of anything small to 48 dp, so what is too close together overlaps.
     val crowded = nodes.withIndex().flatMap { (i, a) -> nodes.drop(i + 1).filter { b -> a.crowds(b) }.map { b -> "${a.spoken()} and ${b.spoken()} are too close" } }
+    val covered = nodes.withIndex().flatMap { (i, a) -> nodes.drop(i + 1).filter { b -> a.coversPartOf(b) }.map { b -> "${a.spoken()} and ${b.spoken()} lie over each other" } }
+    // What scrolls can be brought into view.
+    val cutOff = nodes.filter { it.isCutOff() && !it.canBeScrolledTo() }.map { "${it.spoken()} is cut off" }
     // Per window: a dialog may repeat a button of the screen behind it.
     val alike = nodes.filter { it.config.getOrNull(SemanticsProperties.Role) == Role.Button && it.spoken().isNotBlank() }
         .groupBy { node -> node.window() to node.spoken() }
         .filterValues { it.size > 1 }.keys.map { "${it.second} twice" }
-    return unnamed + crowded + alike
+    return unnamed + crowded + covered + cutOff + alike
 }
 
 private fun SemanticsNode.spoken(): String =
@@ -31,6 +34,17 @@ private fun SemanticsNode.window() = generateSequence(this) { it.parent }.last()
 private fun SemanticsNode.isInside(other: SemanticsNode) = generateSequence(this) { it.parent }.any { it.id == other.id }
 
 private fun SemanticsNode.isCutOff() = boundsInRoot.width < size.width - 1 || boundsInRoot.height < size.height - 1
+
+private fun SemanticsNode.canBeScrolledTo() = generateSequence(parent) { it.parent }.any {
+    SemanticsProperties.VerticalScrollAxisRange in it.config || SemanticsProperties.HorizontalScrollAxisRange in it.config
+}
+
+/** Not if one holds the other completely, like what closes a sheet does with the sheet. */
+private fun SemanticsNode.coversPartOf(other: SemanticsNode): Boolean {
+    if (window() != other.window() || isInside(other) || other.isInside(this)) return false
+    val both = boundsInRoot.intersect(other.boundsInRoot)
+    return both.width > 1 && both.height > 1 && both != boundsInRoot && both != other.boundsInRoot
+}
 
 private fun SemanticsNode.crowds(other: SemanticsNode): Boolean {
     if (window() != other.window() || isInside(other) || other.isInside(this)) return false

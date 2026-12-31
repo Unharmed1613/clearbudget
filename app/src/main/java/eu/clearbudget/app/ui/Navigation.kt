@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -24,16 +25,23 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.List
 import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarData
+import androidx.compose.material3.SnackbarDefaults
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,7 +50,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -298,7 +309,40 @@ private fun MessageHost(modifier: Modifier) {
         )
         if (result == SnackbarResult.ActionPerformed) Messages.undo(shown) else Messages.dismiss(shown)
     }
-    SnackbarHost(host, modifier)
+    SnackbarHost(host, modifier) { MessageBar(it) }
+}
+
+/** Like Material's, but a large system font gets the whole width and at most three lines, so the number pad stays free. */
+@Composable
+private fun MessageBar(data: SnackbarData) {
+    val visuals = data.visuals
+    Snackbar(
+        modifier = Modifier.padding(12.dp),
+        action = visuals.actionLabel?.let { label ->
+            {
+                TextButton(onClick = data::performAction, colors = ButtonDefaults.textButtonColors(contentColor = SnackbarDefaults.actionColor)) {
+                    Text(label)
+                }
+            }
+        },
+        dismissAction = if (!visuals.withDismissAction) null else {
+            {
+                IconButton(onClick = data::dismiss) {
+                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            }
+        },
+        actionOnNewLine = LocalDensity.current.fontScale >= 1.3f,
+    ) {
+        val style = LocalTextStyle.current
+        BasicText(
+            visuals.message,
+            style = style.copy(color = LocalContentColor.current, lineHeight = TextUnit.Unspecified),
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            autoSize = TextAutoSize.StepBased(style.fontSize * 0.5f, style.fontSize, 0.5.sp),
+        )
+    }
 }
 
 /**

@@ -39,6 +39,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -200,7 +201,7 @@ private fun PasswordField(
         label = { Text(label) },
         singleLine = true,
         isError = error != null,
-        supportingText = error?.let { { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) } },
+        supportingText = error?.let { { Text(it) } },
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = if (last) ImeAction.Done else ImeAction.Next),
         trailingIcon = onToggle?.let {
@@ -213,7 +214,8 @@ private fun PasswordField(
                 }
             }
         },
-        modifier = Modifier.fillMaxWidth(),
+        // Without the text TalkBack only says that the input is invalid.
+        modifier = Modifier.fillMaxWidth().semantics { if (error != null) this.error(error) },
     )
 }
 

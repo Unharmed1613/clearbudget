@@ -73,6 +73,7 @@ class SearchFlowTest : AppTest() {
         filter("Dieser Monat")
         waitFor("Ausgaben: 38,40\u00a0€")
         waitFor("Einnahmen: 500,00\u00a0€")
+        rule.onNode(hasText("Ausgaben: 38,40\u00a0€") and SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).assertExists()
     }
 
     @Test fun filterStaysWhileSwitchingTabs() {

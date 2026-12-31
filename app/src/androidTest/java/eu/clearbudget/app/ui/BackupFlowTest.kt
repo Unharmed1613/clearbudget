@@ -1,5 +1,7 @@
 package eu.clearbudget.app.ui
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import android.net.Uri
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.test.hasSetTextAction
@@ -74,6 +76,8 @@ class BackupFlowTest : AppTest() {
         enterPasswords("kurz", "kurz")
         tap("Weiter")
         waitFor("Mindestens 8 Zeichen")
+        // TalkBack would only say "invalid input" otherwise.
+        rule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Error, "Mindestens 8 Zeichen")).assertExists()
         enterPasswords("lang-genug", "anders-genug")
         tap("Weiter")
         waitFor("Die Passwörter sind verschieden")

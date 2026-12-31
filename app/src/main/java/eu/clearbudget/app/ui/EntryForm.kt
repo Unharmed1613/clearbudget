@@ -219,7 +219,8 @@ internal fun AmountLine(amount: String, input: AmountInput, missing: Missing?, h
         if (hint == null || both) {
             BasicText(
                 amount,
-                modifier = Modifier.weight(1f, fill = false),
+                // A changed text is read out only if it is a live region itself, not just its parent.
+                modifier = Modifier.weight(1f, fill = false).semantics { liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.displaySmall.tabular()
                     .copy(
                         color = if (input.text.isEmpty()) c.body else c.heading,

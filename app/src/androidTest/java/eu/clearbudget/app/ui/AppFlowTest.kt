@@ -1,5 +1,7 @@
 package eu.clearbudget.app.ui
 
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.semantics.SemanticsProperties
 import android.content.res.Resources
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasContentDescription
@@ -295,5 +297,17 @@ class AppFlowTest : AppTest() {
         openMenu("Einstellungen")
         tap("Dunkel")
         rule.waitUntil(20_000) { runBlocking { settings.appearance.first() } == Appearance.DARK }
+    }
+
+    @Test fun theAmountIsReadOutWhileTyping() {
+        type("12")
+        rule.onNode(hasText("12\u00a0€") and SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).assertExists()
+    }
+
+    @Test fun aMissingCategoryNameIsReadOut() {
+        openMenu("Kategorien")
+        tap("Neue Kategorie")
+        tap("Speichern")
+        rule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Error, "Namen eingeben")).assertExists()
     }
 }

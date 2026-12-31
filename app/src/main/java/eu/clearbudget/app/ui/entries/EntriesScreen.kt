@@ -166,9 +166,11 @@ private fun FilterButton(active: Boolean, onClick: () -> Unit) {
 private fun SumsRow(sums: MatchSums, money: MoneyFormat, onReset: () -> Unit) {
     val style = MaterialTheme.typography.titleSmall.tabular()
     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }) {
-            if (sums.expenses > 0) Text(stringResource(R.string.sum_expenses, money.format(sums.expenses)), style = style, color = clearColors.heading)
-            if (sums.income > 0) Text(stringResource(R.string.sum_income, money.format(sums.income)), style = style, color = clearColors.heading)
+        // A changed text is read out only if it is a live region itself, not just its parent.
+        val announced = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+        Column(Modifier.weight(1f).then(announced)) {
+            if (sums.expenses > 0) Text(stringResource(R.string.sum_expenses, money.format(sums.expenses)), announced, style = style, color = clearColors.heading)
+            if (sums.income > 0) Text(stringResource(R.string.sum_income, money.format(sums.income)), announced, style = style, color = clearColors.heading)
         }
         TextButton(onClick = onReset, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.reset)) }
     }

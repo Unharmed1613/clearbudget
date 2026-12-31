@@ -1,5 +1,6 @@
 package eu.clearbudget.app.ui
 
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -270,21 +271,30 @@ fun ClearBudgetApp(
     }
 }
 
+/** With TalkBack, "Undo" is reached by swiping, which takes longer than any fixed time; so it stays until it is answered or replaced. */
+internal fun messageDuration(canUndo: Boolean, touchExploration: Boolean): SnackbarDuration = when {
+    !canUndo -> SnackbarDuration.Short
+    touchExploration -> SnackbarDuration.Indefinite
+    else -> SnackbarDuration.Long
+}
+
 @Composable
 private fun MessageHost(modifier: Modifier) {
     val message by Messages.current.collectAsStateWithLifecycle()
     val host = remember { SnackbarHostState() }
     val text = message?.text?.invoke()
     val undo = stringResource(R.string.undo)
+    val accessibility = LocalContext.current.getSystemService(AccessibilityManager::class.java)
     LaunchedEffect(message) {
         val shown = message
         if (shown == null || text == null) return@LaunchedEffect
         val canUndo = shown.undo != null
-        // Material keeps it longer by itself while TalkBack is on.
+        val duration = messageDuration(canUndo, accessibility?.isTouchExplorationEnabled == true)
         val result = host.showSnackbar(
             message = text,
             actionLabel = undo.takeIf { canUndo },
-            duration = if (canUndo) SnackbarDuration.Long else SnackbarDuration.Short,
+            withDismissAction = duration == SnackbarDuration.Indefinite,
+            duration = duration,
         )
         if (result == SnackbarResult.ActionPerformed) Messages.undo(shown) else Messages.dismiss(shown)
     }

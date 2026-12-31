@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -122,6 +123,7 @@ private fun CategoryForm(category: Category, onSave: (Category) -> Unit, modifie
     var color by rememberSaveable { mutableStateOf(category.color) }
     var symbol by rememberSaveable { mutableStateOf(category.symbol) }
     var nameMissing by rememberSaveable { mutableStateOf(false) }
+    val enterName = stringResource(R.string.enter_name)
     Column(modifier.fillMaxSize().imePadding()) {
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
@@ -139,9 +141,10 @@ private fun CategoryForm(category: Category, onSave: (Category) -> Unit, modifie
                     label = { Text(stringResource(R.string.category_name)) },
                     singleLine = true,
                     isError = nameMissing,
-                    supportingText = if (nameMissing) ({ Text(stringResource(R.string.enter_name)) }) else null,
+                    supportingText = if (nameMissing) ({ Text(enterName) }) else null,
                     keyboardOptions = sentenceKeyboard,
-                    modifier = Modifier.weight(1f),
+                    // Without the text TalkBack only says that the input is invalid.
+                    modifier = Modifier.weight(1f).semantics { if (nameMissing) error(enterName) },
                 )
             }
             Heading(stringResource(R.string.color))

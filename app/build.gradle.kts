@@ -1,10 +1,17 @@
 import com.android.build.api.artifact.SingleArtifact
+import java.util.Properties
+import java.util.zip.ZipFile
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
+}
+
+// Machine-specific settings: SDK path, where the signing key and the Play bundles live.
+val localProperties = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
 android {
@@ -29,6 +36,21 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // App signing key for the Play bundle. Key and password are kept outside the repo:
+        // appSigning.keystoreProperties in local.properties names the file with storeFile
+        // (relative to that file), passwords and alias. Without that entry release builds stay
+        // unsigned and copyReleaseBundle fails.
+        val releaseProps = localProperties.getProperty("appSigning.keystoreProperties")?.let { file(it) }
+        if (releaseProps != null && releaseProps.exists()) {
+            val p = Properties()
+            releaseProps.inputStream().use { p.load(it) }
+            create("release") {
+                storeFile = releaseProps.resolveSibling(p.getProperty("storeFile"))
+                storePassword = p.getProperty("storePassword")
+                keyAlias = p.getProperty("keyAlias")
+                keyPassword = p.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -38,6 +60,7 @@ android {
             applicationIdSuffix = ".debug"
         }
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
@@ -119,3 +142,21 @@ dependencies {
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)
 }
+
+// Copy the Play Store app bundle to playStore.bundleDir from local.properties, else to apk/,
+// named with version name and code (clearbudget-1.0-1.aab).
+val copyReleaseBundle = tasks.register<Copy>("copyReleaseBundle") {
+    // Look into the file itself: an unsigned bundle of an earlier run may still lie there.
+    doFirst {
+        source.files.forEach { bundle ->
+            val signed = ZipFile(bundle).use { zip ->
+                zip.entries().asSequence().any { it.name.matches(Regex("META-INF/[^/]+\\.(RSA|EC|DSA)")) }
+            }
+            if (!signed) throw GradleException("Release bundle is unsigned: set appSigning.keystoreProperties")
+        }
+    }
+    from(layout.buildDirectory.dir("outputs/bundle/release")) { include("*.aab") }
+    into(localProperties.getProperty("playStore.bundleDir")?.let { file(it) } ?: rootProject.file("apk"))
+    rename { "clearbudget-${android.defaultConfig.versionName}-${android.defaultConfig.versionCode}.aab" }
+}
+tasks.matching { it.name == "bundleRelease" }.configureEach { finalizedBy(copyReleaseBundle) }

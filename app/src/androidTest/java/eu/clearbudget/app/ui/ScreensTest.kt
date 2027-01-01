@@ -205,6 +205,15 @@ class ScreensTest : AppTest() {
         screenshot("$name-settings")
         rule.onNode(hasText("Auch in der Galerie zeigen")).performScrollTo()
         screenshot("$name-settings-photos")
+        tap("Zurück")
+        openMenu("Info")
+        waitFor("Entwickelt von Timo Genzen")
+        screenshot("$name-info")
+        rule.onNode(hasText("Verwendete Bibliotheken")).performScrollTo()
+        screenshot("$name-info-end")
+        tap("Verwendete Bibliotheken")
+        waitFor("Gson")
+        screenshot("$name-libraries")
     }
 
     @Test fun germanDark() { show(dark = true, override = germanPhone); allScreens("dark") }

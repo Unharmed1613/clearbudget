@@ -200,14 +200,6 @@
     <string name="appearance_system">Wie das Handy</string>
     <string name="appearance_light">Hell</string>
     <string name="appearance_dark">Dunkel</string>
-    <string name="settings_info">Info</string>
-    <string name="info_version">Version %1$s</string>
-    <string name="info_license">Quellcode einsehbar, nicht Open Source. Der Code ist öffentlich zum Lesen und Prüfen, jede andere Nutzung braucht eine schriftliche Erlaubnis.</string>
-    <string name="info_rights">© 2026 Timo Genzen. Alle Rechte vorbehalten.</string>
-    <string name="info_libraries">Enthält AndroidX-, Kotlin- und Tink-Bibliotheken unter der Apache License 2.0 und die Google-Play-Dienste.</string>
-    <string name="info_privacy">Keine Werbung, kein Konto. Deine Daten verlassen das Handy nur für Sicherungen, die du einschaltest: zu Google oder zu dem Cloud-Dienst, den du verbindest. Für etwas anderes nutzt clearbudget das Internet nicht.</string>
-    <!-- While no cloud service is offered. -->
-    <string name="info_privacy_local">Keine Werbung, kein Konto, kein Internetzugriff. Deine Daten bleiben auf dem Handy, außer du speicherst eine Sicherung woanders, schaltest das Google-Backup ein oder zeigst Fotos in der Galerie und eine andere App sichert sie von dort.</string>
 
     <!-- Photos -->
     <string name="photo">Foto</string>

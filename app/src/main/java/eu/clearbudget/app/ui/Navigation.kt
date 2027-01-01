@@ -68,6 +68,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.info.InfoScreen
+import eu.clearbudget.app.info.ThisApp
 import eu.clearbudget.app.reminders.Reminders
 import eu.clearbudget.app.ui.budgets.BudgetsScreen
 import eu.clearbudget.app.ui.budgets.EditBudgetScreen
@@ -123,6 +125,9 @@ sealed interface Route {
     @Serializable data class EditBudget(val categoryId: Long) : Route
 
     @Serializable data object Settings : Route
+
+    /** About the app: website, privacy, licenses. */
+    @Serializable data object Info : Route
 }
 
 private class Tab(val route: Route, val label: Int, val icon: ImageVector)
@@ -158,6 +163,7 @@ fun ClearBudgetApp(
                 R.string.menu_categories to { navController.navigate(Route.Categories) { launchSingleTop = true } },
                 R.string.menu_budgets to { navController.navigate(Route.Budgets) { launchSingleTop = true } },
                 R.string.menu_settings to { navController.navigate(Route.Settings) { launchSingleTop = true } },
+                R.string.info_page_title to { navController.navigate(Route.Info) { launchSingleTop = true } },
             ),
         )
     }
@@ -236,6 +242,7 @@ fun ClearBudgetApp(
                 composable<Route.Settings> { entry ->
                     SettingsScreen(onBack = { navController.from(entry) { popBackStack() } })
                 }
+                composable<Route.Info> { entry -> InfoScreen(ThisApp, onBack = { navController.from(entry) { popBackStack() } }) }
             }
             // After the NavHost, which sets the start screen first.
             LaunchedEffect(openDue) {

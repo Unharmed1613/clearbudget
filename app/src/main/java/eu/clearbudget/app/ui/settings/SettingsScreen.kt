@@ -52,7 +52,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import eu.clearbudget.app.BuildConfig
 import eu.clearbudget.app.R
 import eu.clearbudget.app.data.Appearance
 import eu.clearbudget.app.data.ReceiptStore
@@ -119,16 +118,6 @@ fun SettingsScreen(
                         Appearance.DARK -> R.string.appearance_dark
                     }
                     ChoiceRow(stringResource(label), option == data.appearance) { viewModel.setAppearance(option) }
-                }
-            }
-            SectionTitle(stringResource(R.string.settings_info))
-            Group {
-                Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    Text(stringResource(R.string.info_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyLarge, color = c.heading)
-                    Spacer(Modifier.height(8.dp))
-                    for (text in listOf(R.string.info_license, R.string.info_rights, R.string.info_libraries, privacyText(cloud.services))) {
-                        Text(stringResource(text), style = MaterialTheme.typography.bodyMedium, color = c.body, modifier = Modifier.padding(bottom = 6.dp))
-                    }
                 }
             }
         }

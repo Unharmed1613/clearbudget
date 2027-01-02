@@ -6,7 +6,9 @@ import eu.clearbudget.app.R
 val ThisApp = InfoApp(
     name = "clearbudget",
     icon = R.mipmap.ic_launcher_foreground,
-    websiteLanguages = setOf("en", "de"),
+    websiteLanguages = setOf(
+        "en", "ar", "de", "es", "fr", "hi", "id", "it", "nl", "pl", "pt-br", "ru", "sl", "tr", "uk", "zh-hans", "zh-hant",
+    ),
     // From `gradlew :app:dependencies --configuration releaseRuntimeClasspath`.
     libraries = listOf(
         InfoLibrary("Jetpack Compose, Material 3, Material Icons", Apache2),

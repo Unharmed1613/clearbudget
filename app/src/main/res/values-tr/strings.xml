@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">Diğer seçenekler</string>
+    <string name="back">Geri</string>
+    <string name="save">Kaydet</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">İptal</string>
+    <string name="delete">Sil</string>
+    <string name="undo">Geri al</string>
+    <string name="save_failed">Kaydedilemedi. Hiçbir şey değiştirilmedi.</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">Ekle</string>
+    <string name="tab_entries">Kayıtlar</string>
+    <string name="tab_overview">Özet</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">Bu ay %s harcandı</string>
+    <string name="enter_amount_first">Önce tutarı girin</string>
+    <string name="choose_category">Kategori seçin</string>
+    <string name="saved_as">%1$s, %2$s olarak kaydedildi</string>
+    <string name="saved_left">%1$s kaydedildi. %2$s: %3$s kaldı</string>
+    <string name="saved_over">%1$s kaydedildi. %2$s: bütçe %3$s aşıldı</string>
+    <string name="save_as_spoken">%1$s tutarını %2$s olarak kaydet</string>
+    <string name="today">Bugün</string>
+    <string name="yesterday">Dün</string>
+    <string name="expense">Gider</string>
+    <string name="income">Gelir</string>
+    <string name="note">Not</string>
+    <string name="change_date">Tarihi değiştir</string>
+    <string name="change_note">Notu değiştir</string>
+    <string name="switch_to_income">Gelire geç</string>
+    <string name="switch_to_expense">Gidere geç</string>
+    <string name="key_decimal">Ondalık virgülü</string>
+    <string name="key_backspace">Son rakamı sil</string>
+    <string name="key_clear">Tutarı temizle</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">Market</string>
+    <string name="category_eating_out">Yeme içme</string>
+    <string name="category_housing">Konut</string>
+    <string name="category_transport">Ulaşım</string>
+    <string name="category_shopping">Alışveriş</string>
+    <string name="category_leisure">Eğlence</string>
+    <string name="category_health">Sağlık</string>
+    <string name="category_insurance">Sigorta</string>
+    <string name="category_subscriptions">Abonelikler</string>
+    <string name="category_expense_other">Diğer</string>
+    <string name="category_salary">Maaş</string>
+    <string name="category_gift">Hediye</string>
+    <string name="category_income_other">Diğer</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">Yeşil</string>
+    <string name="color_orange">Turuncu</string>
+    <string name="color_blue">Mavi</string>
+    <string name="color_teal">Camgöbeği</string>
+    <string name="color_violet">Mor</string>
+    <string name="color_pink">Pembe</string>
+    <string name="color_red">Kırmızı</string>
+    <string name="color_indigo">Çivit mavisi</string>
+    <string name="color_ochre">Hardal</string>
+    <string name="color_grey">Gri</string>
+    <string name="color_olive">Zeytin yeşili</string>
+    <string name="color_brown">Kahverengi</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">Alışveriş sepeti</string>
+    <string name="symbol_cutlery">Çatal bıçak</string>
+    <string name="symbol_home">Ev</string>
+    <string name="symbol_bus">Otobüs</string>
+    <string name="symbol_bag">Alışveriş çantası</string>
+    <string name="symbol_ticket">Bilet</string>
+    <string name="symbol_heart">Kalp</string>
+    <string name="symbol_umbrella">Şemsiye</string>
+    <string name="symbol_cycle">Dairesel oklar</string>
+    <string name="symbol_dots">Üç nokta</string>
+    <string name="symbol_banknote">Banknot</string>
+    <string name="symbol_gift">Hediye</string>
+    <string name="symbol_car">Araba</string>
+    <string name="symbol_fuel">Yakıt pompası</string>
+    <string name="symbol_phone">Telefon</string>
+    <string name="symbol_book">Kitap</string>
+    <string name="symbol_child">Çocuk</string>
+    <string name="symbol_pet">Pati</string>
+    <string name="symbol_plane">Uçak</string>
+    <string name="symbol_sport">Dambıl</string>
+    <string name="symbol_music">Nota</string>
+    <string name="symbol_tools">İngiliz anahtarı</string>
+    <string name="symbol_coffee">Kahve fincanı</string>
+    <string name="symbol_bank">Banka</string>
+
+    <!-- Entries -->
+    <string name="no_entries">Henüz kayıt yok</string>
+    <string name="entry_deleted">Kayıt silindi</string>
+    <string name="edit_entry">Kaydı düzenle</string>
+
+    <!-- Search and filter -->
+    <string name="search">Ara</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="filter">Filtre</string>
+    <string name="filter_active">Filtre etkin</string>
+    <string name="reset">Sıfırla</string>
+    <string name="nothing_found">Sonuç bulunamadı</string>
+    <string name="period">Dönem</string>
+    <string name="period_all">Tümü</string>
+    <string name="period_this_month">Bu ay</string>
+    <string name="period_last_month">Geçen ay</string>
+    <string name="period_range">Özel dönem</string>
+    <string name="sum_expenses">Giderler: %s</string>
+    <string name="sum_income">Gelirler: %s</string>
+    <string name="done">Bitti</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Önceki ay</string>
+    <string name="next_month">Sonraki ay</string>
+    <string name="no_entries_in_month">Bu ayda kayıt yok</string>
+    <string name="show_entries">Kayıtları göster</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">Kategoriler</string>
+    <string name="expenses">Giderler</string>
+    <string name="incomes">Gelirler</string>
+    <string name="new_category">Yeni kategori</string>
+    <string name="edit_category">Kategoriyi düzenle</string>
+    <string name="category_name">Ad</string>
+    <string name="enter_name">Bir ad girin</string>
+    <string name="color">Renk</string>
+    <string name="symbol">Simge</string>
+    <string name="move_up">Yukarı taşı: %s</string>
+    <string name="move_down">Aşağı taşı: %s</string>
+    <string name="move_entries_to">Kayıtların taşınacağı kategori</string>
+    <string name="last_category">En az bir kategori kalmalı</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">Bütçeler</string>
+    <string name="budget_left">%s kaldı</string>
+    <string name="budget_over">Bütçe %s aşıldı</string>
+    <string name="budget_left_of">%2$s bütçeden %1$s kaldı</string>
+    <string name="budget_over_of">%2$s bütçe %1$s aşıldı</string>
+    <string name="total_budget">Toplam bütçe</string>
+    <string name="no_budget">Bütçe yok</string>
+    <string name="budget_title">Bütçe: %s</string>
+    <string name="delete_budget">Bütçeyi kaldır</string>
+    <string name="budgets_from_now">Bütçeler isteğe bağlıdır ve bu aydan itibaren geçerlidir. Önceki aylar olduğu gibi kalır.</string>
+    <string name="budgets_exceed_total">Kategori bütçelerinin toplamı %1$s. Bu, toplam bütçeden fazla.</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="one">%d bekleyen</item>
+        <item quantity="other">%d bekleyen</item>
+    </plurals>
+    <string name="show_due">Bekleyen kayıtları göster</string>
+    <string name="due_title">Bekleyenler</string>
+    <string name="nothing_due">Bekleyen kayıt yok</string>
+    <string name="due_add">Ekle</string>
+    <string name="due_change">Değiştir</string>
+    <string name="due_skip">Atla</string>
+    <string name="due_skipped">%s atlandı</string>
+    <string name="add_due_entry">Bekleyen kaydı ekle</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">Tekrarlayanlar</string>
+    <string name="no_recurring">Henüz tekrarlayan kayıt yok. Kira, maaş veya sigortayı bir kez ekleyin, günü geldiğinde yalnızca onaylayın.</string>
+    <string name="new_recurring">Yeni tekrarlayan kayıt</string>
+    <string name="edit_recurring">Tekrarlayan kaydı değiştir</string>
+    <string name="recurring_deleted">%s silindi</string>
+    <string name="recurring_line">%1$s, sıradaki: %2$s</string>
+    <string name="next_due">Sıradaki: %s</string>
+    <string name="change_name">Adı değiştir</string>
+    <string name="change_interval">Sıklığı değiştir</string>
+    <string name="interval">Sıklık</string>
+    <string name="interval_weekly">Haftalık</string>
+    <string name="interval_monthly">Aylık</string>
+    <string name="interval_quarterly">Üç ayda bir</string>
+    <string name="interval_half_yearly">Altı ayda bir</string>
+    <string name="interval_yearly">Yıllık</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">Bildirimler</string>
+    <string name="remind_when_due">Onay bekleyen kayıt olduğunda hatırlat</string>
+    <string name="remind_detail">Sabah 9 civarında</string>
+    <string name="notifications_blocked">Android, clearbudget bildirimlerini engelliyor. İzin vermek için dokunun.</string>
+    <string name="reminder_channel">Bekleyen kayıtlar</string>
+    <string name="reminder_one">%s onay bekliyor</string>
+    <plurals name="reminder_many">
+        <item quantity="one">%d kayıt onay bekliyor</item>
+        <item quantity="other">%d kayıt onay bekliyor</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">Ayarlar</string>
+    <string name="settings_saving">Kaydetme şekli</string>
+    <string name="save_on_tap">Kategoriye dokununca hemen</string>
+    <string name="save_with_button">Kategori seçin, sonra Kaydet’e dokunun</string>
+    <string name="settings_currency">Para birimi</string>
+    <string name="currency_fixed">Kayıtlı tutarlar olduğu için değiştirilemez</string>
+    <string name="search_currency">Para birimi ara</string>
+    <string name="settings_appearance">Görünüm</string>
+    <string name="appearance_system">Telefonla aynı</string>
+    <string name="appearance_light">Açık</string>
+    <string name="appearance_dark">Koyu</string>
+
+    <!-- Photos -->
+    <string name="photo">Fotoğraf</string>
+    <string name="photo_missing">Fotoğraf mevcut değil</string>
+    <string name="add_photo">Fotoğraf ekle</string>
+    <string name="show_photo">Fotoğrafı göster</string>
+    <string name="take_photo">Fotoğraf çek</string>
+    <string name="pick_photo">Galeriden seç</string>
+    <string name="replace_photo">Değiştir</string>
+    <string name="remove_photo">Kaldır</string>
+    <string name="reading_photo">Fotoğraf hazırlanıyor …</string>
+    <string name="photo_failed">Bu resim okunamadı.</string>
+    <string name="settings_photos">Fotoğraflar</string>
+    <string name="photos_in_gallery">Galeride de göster</string>
+    <string name="photos_in_gallery_detail">Kopyalar Pictures/clearbudget klasöründedir. Diğer uygulamalar ve fotoğraf yedekleri bunları görebilir.</string>
+    <string name="no_camera">Kamera uygulaması bulunamadı.</string>
+    <string name="close">Kapat</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">Yedekleme</string>
+    <string name="backup_write">Yedekle</string>
+    <string name="backup_write_detail">Fotoğraflar dahil her şey tek dosyada</string>
+    <string name="backup_restore">Geri yükle</string>
+    <string name="backup_restore_detail">Bu uygulamadaki her şeyin yerini alır</string>
+    <string name="backup_encrypt">Parolayla şifrele</string>
+    <string name="backup_password_hint">Parola olmadan yedeği kimse açamaz, biz bile. Parolayı güvenli bir yerde saklayın.</string>
+    <string name="backup_plain_hint">Dosyaya sahip olan herkes kayıtlarınızı okuyabilir.</string>
+    <string name="password">Parola</string>
+    <string name="password_repeat">Parolayı tekrarlayın</string>
+    <string name="password_show">Parolayı göster</string>
+    <string name="password_hide">Parolayı gizle</string>
+    <plurals name="password_short">
+        <item quantity="one">En az %d karakter</item>
+        <item quantity="other">En az %d karakter</item>
+    </plurals>
+    <string name="password_differs">Parolalar aynı değil</string>
+    <string name="password_wrong">Parola yanlış veya dosya bozuk</string>
+    <string name="backup_working">Lütfen bekleyin …</string>
+    <string name="backup_written">Yedek kaydedildi ve kontrol edildi: %1$s, %2$s</string>
+    <string name="backup_confirm_title">Her şey değiştirilsin mi?</string>
+    <string name="backup_confirm">%1$s tarihli yedekte %2$s ve %3$s var. Şu anda uygulamada olan her şey silinecek.</string>
+    <string name="backup_restored">%1$s ve %2$s geri yüklendi</string>
+    <string name="backup_failed">Yedek kaydedilemedi. Yeterli boş alan var mı?</string>
+    <string name="backup_lost_password">Uygulama bu arada kapandı. Lütfen yedeklemeyi yeniden başlatın.</string>
+    <string name="restore_failed">Geri yükleme başarısız oldu.</string>
+    <string name="restore_unfinished">Geri yükleme henüz bitmedi.</string>
+    <string name="continue_action">Devam</string>
+    <string name="no_file_dialog">Bu telefonda dosya seçmek için uygulama yok.</string>
+    <string name="backup_damaged">Bu yedek bozuk. Hiçbir şey değiştirilmedi.</string>
+    <string name="backup_too_new">Bu yedek, clearbudget uygulamasının daha yeni bir sürümünden. Lütfen uygulamayı güncelleyin.</string>
+    <string name="backup_unknown">Bu bir clearbudget yedeği değil.</string>
+    <string name="google_backup">Google yedeklemesi</string>
+    <string name="google_backup_hint">Telefonunuzda yedekleme açıksa Android, kayıtları ve ayarları fotoğraflar olmadan Google’a yedekler. Bunu kapatmak mevcut kopyayı hemen silmez.</string>
+    <string name="cloud_backup">Bulut yedeklemesi</string>
+    <string name="cloud_backup_hint">Değişikliklerden sonra kendi hesabınıza yedekler ve son 3 günü saklar. Çok fotoğraf varsa günde bir kez ve yalnızca Wi-Fi ile.</string>
+    <string name="cloud_connect">%1$s hesabını bağla</string>
+    <string name="cloud_connected">Bağlı: %1$s</string>
+    <string name="cloud_encrypted">Parolanızla şifrelendi</string>
+    <string name="cloud_plain">Şifrelenmedi</string>
+    <string name="cloud_saved_at">Son yedek: %1$s</string>
+    <string name="cloud_never_saved">Henüz yedek yok</string>
+    <string name="cloud_failed">Son deneme başarısız oldu. Uygulama yeniden deneyecek.</string>
+    <string name="cloud_signed_out">Bağlantının süresi doldu. Yeniden oturum açın.</string>
+    <string name="cloud_sign_in_again">Yeniden oturum aç</string>
+    <string name="cloud_save_now">Şimdi yedekle</string>
+    <string name="cloud_restore">Buluttan geri yükle</string>
+    <string name="cloud_choose">Hangi yedek?</string>
+    <string name="cloud_this_device">Bu cihaz</string>
+    <string name="cloud_other_device">Başka bir cihaz veya önceki bir yükleme</string>
+    <string name="cloud_disconnect">Bağlantıyı kes</string>
+    <string name="cloud_disconnect_hint">Buluttaki yedekler korunur</string>
+    <string name="cloud_now_connected">Bağlandı.</string>
+    <string name="cloud_not_connected">Bağlanılamadı.</string>
+    <string name="cloud_nothing_to_save">Henüz yedeklenecek bir şey yok.</string>
+    <string name="cloud_saved">Yedek kaydedildi.</string>
+    <string name="cloud_not_saved">Yedek kaydedilemedi. İnternet bağlantınızı kontrol edin.</string>
+    <string name="cloud_no_backups">Bulutta henüz yedek yok.</string>
+    <string name="cloud_not_read">Yedekler yüklenemedi. İnternet bağlantınızı kontrol edin.</string>
+    <string name="cloud_no_play_services">Google Drive için Google Play Hizmetleri gerekir.</string>
+    <plurals name="count_entries">
+        <item quantity="one">%d kayıt</item>
+        <item quantity="other">%d kayıt</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="one">%d fotoğraf</item>
+        <item quantity="other">%d fotoğraf</item>
+    </plurals>
+</resources>

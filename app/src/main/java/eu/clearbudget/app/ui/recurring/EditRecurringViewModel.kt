@@ -10,6 +10,7 @@ import eu.clearbudget.app.R
 import eu.clearbudget.app.core.AmountInput
 import eu.clearbudget.app.core.Interval
 import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.core.Today
 import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
 import eu.clearbudget.app.data.Category
@@ -93,7 +94,7 @@ class EditRecurringViewModel(private val application: Application, private val h
 
     fun save(money: MoneyFormat) {
         val state = _state.value ?: return
-        val today = LocalDate.now()
+        val today = Today.date()
         val draft = state.toDraft(money.fractionDigits, today)
         if (draft == null) {
             _missing.value = state.missing(money.fractionDigits)

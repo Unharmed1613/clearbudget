@@ -107,7 +107,7 @@ private fun CategoryRow(
     Row(
         modifier
             .fillMaxWidth()
-            .background(c.raised)
+            .background(c.card)
             .clickable(role = Role.Button, onClick = onOpen)
             .heightIn(min = 56.dp)
             .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),

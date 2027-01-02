@@ -52,8 +52,8 @@ import eu.clearbudget.app.ui.theme.clearColors
 @Composable
 fun NumberPad(money: MoneyFormat, onKey: (PadKey) -> Unit, onClear: () -> Unit, modifier: Modifier = Modifier) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        // The page colour shows through the gaps as thin lines.
-        Column(modifier.background(clearColors.page), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        // The line colour shows through the gaps as thin lines.
+        Column(modifier.background(clearColors.line), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             for (first in listOf(1, 4, 7)) {
                 PadRow(Modifier.weight(1f)) {
                     for (value in first..first + 2) DigitKey(value, money, onKey)

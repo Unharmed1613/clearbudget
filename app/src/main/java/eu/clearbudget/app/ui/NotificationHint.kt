@@ -49,7 +49,7 @@ fun NotificationHint(modifier: Modifier = Modifier) {
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(c.soft)
+            .background(c.tint)
             .clickable(role = Role.Button) {
                 context.startActivity(
                     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),

@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">Več možnosti</string>
+    <string name="back">Nazaj</string>
+    <string name="save">Shrani</string>
+    <string name="ok">V redu</string>
+    <string name="cancel">Prekliči</string>
+    <string name="delete">Izbriši</string>
+    <string name="undo">Razveljavi</string>
+    <string name="save_failed">Shranjevanje ni uspelo. Nič ni spremenjeno.</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">Dodaj</string>
+    <string name="tab_entries">Vnosi</string>
+    <string name="tab_overview">Pregled</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">Poraba ta mesec: %s</string>
+    <string name="enter_amount_first">Najprej vpiši znesek</string>
+    <string name="choose_category">Izberi kategorijo</string>
+    <string name="saved_as">Shranjeno: %1$s, %2$s</string>
+    <string name="saved_left">Shranjeno: %1$s. %2$s: ostane še %3$s</string>
+    <string name="saved_over">Shranjeno: %1$s. %2$s: %3$s nad proračunom</string>
+    <string name="save_as_spoken">Shrani %1$s v kategorijo %2$s</string>
+    <string name="today">Danes</string>
+    <string name="yesterday">Včeraj</string>
+    <string name="expense">Izdatek</string>
+    <string name="income">Prihodek</string>
+    <string name="note">Opomba</string>
+    <string name="change_date">Spremeni datum</string>
+    <string name="change_note">Spremeni opombo</string>
+    <string name="switch_to_income">Preklopi na prihodek</string>
+    <string name="switch_to_expense">Preklopi na izdatek</string>
+    <string name="key_decimal">Decimalna vejica</string>
+    <string name="key_backspace">Izbriši zadnjo števko</string>
+    <string name="key_clear">Počisti znesek</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">Živila</string>
+    <string name="category_eating_out">Restavracije</string>
+    <string name="category_housing">Stanovanje</string>
+    <string name="category_transport">Prevoz</string>
+    <string name="category_shopping">Nakupi</string>
+    <string name="category_leisure">Prosti čas</string>
+    <string name="category_health">Zdravje</string>
+    <string name="category_insurance">Zavarovanje</string>
+    <string name="category_subscriptions">Naročnine</string>
+    <string name="category_expense_other">Drugo</string>
+    <string name="category_salary">Plača</string>
+    <string name="category_gift">Darilo</string>
+    <string name="category_income_other">Drugo</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">Zelena</string>
+    <string name="color_orange">Oranžna</string>
+    <string name="color_blue">Modra</string>
+    <string name="color_teal">Turkizna</string>
+    <string name="color_violet">Vijolična</string>
+    <string name="color_pink">Rožnata</string>
+    <string name="color_red">Rdeča</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_ochre">Oker</string>
+    <string name="color_grey">Siva</string>
+    <string name="color_olive">Olivna</string>
+    <string name="color_brown">Rjava</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">Nakupovalna košara</string>
+    <string name="symbol_cutlery">Jedilni pribor</string>
+    <string name="symbol_home">Hiša</string>
+    <string name="symbol_bus">Avtobus</string>
+    <string name="symbol_bag">Nakupovalna vrečka</string>
+    <string name="symbol_ticket">Vstopnica</string>
+    <string name="symbol_heart">Srce</string>
+    <string name="symbol_umbrella">Dežnik</string>
+    <string name="symbol_cycle">Krožni puščici</string>
+    <string name="symbol_dots">Tri pike</string>
+    <string name="symbol_banknote">Bankovec</string>
+    <string name="symbol_gift">Darilo</string>
+    <string name="symbol_car">Avto</string>
+    <string name="symbol_fuel">Bencinska črpalka</string>
+    <string name="symbol_phone">Telefon</string>
+    <string name="symbol_book">Knjiga</string>
+    <string name="symbol_child">Otrok</string>
+    <string name="symbol_pet">Šapa</string>
+    <string name="symbol_plane">Letalo</string>
+    <string name="symbol_sport">Utež</string>
+    <string name="symbol_music">Nota</string>
+    <string name="symbol_tools">Ključ za vijake</string>
+    <string name="symbol_coffee">Skodelica kave</string>
+    <string name="symbol_bank">Banka</string>
+
+    <!-- Entries -->
+    <string name="no_entries">Ni še vnosov</string>
+    <string name="entry_deleted">Vnos izbrisan</string>
+    <string name="edit_entry">Uredi vnos</string>
+
+    <!-- Search and filter -->
+    <string name="search">Išči</string>
+    <string name="clear_search">Počisti iskanje</string>
+    <string name="filter">Filter</string>
+    <string name="filter_active">Filter je vklopljen</string>
+    <string name="reset">Ponastavi</string>
+    <string name="nothing_found">Ni zadetkov</string>
+    <string name="period">Obdobje</string>
+    <string name="period_all">Vse</string>
+    <string name="period_this_month">Ta mesec</string>
+    <string name="period_last_month">Prejšnji mesec</string>
+    <string name="period_range">Obdobje po meri</string>
+    <string name="sum_expenses">Izdatki: %s</string>
+    <string name="sum_income">Prihodki: %s</string>
+    <string name="done">Končano</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Prejšnji mesec</string>
+    <string name="next_month">Naslednji mesec</string>
+    <string name="no_entries_in_month">V tem mesecu ni vnosov</string>
+    <string name="show_entries">Pokaži vnose</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">Kategorije</string>
+    <string name="expenses">Izdatki</string>
+    <string name="incomes">Prihodki</string>
+    <string name="new_category">Nova kategorija</string>
+    <string name="edit_category">Uredi kategorijo</string>
+    <string name="category_name">Ime</string>
+    <string name="enter_name">Vpiši ime</string>
+    <string name="color">Barva</string>
+    <string name="symbol">Simbol</string>
+    <string name="move_up">Premakni gor: %s</string>
+    <string name="move_down">Premakni dol: %s</string>
+    <string name="move_entries_to">Premakni vnose v</string>
+    <string name="last_category">Ostati mora vsaj ena kategorija</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">Proračuni</string>
+    <string name="budget_left">Ostane še %s</string>
+    <string name="budget_over">%s nad proračunom</string>
+    <string name="budget_left_of">Ostane še %1$s od %2$s</string>
+    <string name="budget_over_of">%1$s nad proračunom %2$s</string>
+    <string name="total_budget">Skupni proračun</string>
+    <string name="no_budget">Brez proračuna</string>
+    <string name="budget_title">Proračun: %s</string>
+    <string name="delete_budget">Odstrani proračun</string>
+    <string name="budgets_from_now">Proračuni niso obvezni in veljajo od tega meseca naprej. Prejšnji meseci ostanejo, kot so bili.</string>
+    <string name="budgets_exceed_total">Proračuni kategorij skupaj znesejo %1$s, več kot skupni proračun.</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="one">%d za potrditev</item>
+        <item quantity="two">%d za potrditev</item>
+        <item quantity="few">%d za potrditev</item>
+        <item quantity="other">%d za potrditev</item>
+    </plurals>
+    <string name="show_due">Pokaži vnose za potrditev</string>
+    <string name="due_title">Za potrditev</string>
+    <string name="nothing_due">Ni ničesar za potrditev</string>
+    <string name="due_add">Dodaj</string>
+    <string name="due_change">Spremeni</string>
+    <string name="due_skip">Preskoči</string>
+    <string name="due_skipped">Preskočeno: %s</string>
+    <string name="add_due_entry">Dodaj vnos za potrditev</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">Redni vnosi</string>
+    <string name="no_recurring">Ni še rednih vnosov. Najemnino, plačo ali zavarovanje dodaj enkrat in nato ob vsakem roku samo potrdi.</string>
+    <string name="new_recurring">Nov redni vnos</string>
+    <string name="edit_recurring">Spremeni redni vnos</string>
+    <string name="recurring_deleted">Izbrisano: %s</string>
+    <string name="recurring_line">%1$s, naslednji: %2$s</string>
+    <string name="next_due">Naslednji: %s</string>
+    <string name="change_name">Spremeni ime</string>
+    <string name="change_interval">Spremeni pogostost</string>
+    <string name="interval">Pogostost</string>
+    <string name="interval_weekly">Tedensko</string>
+    <string name="interval_monthly">Mesečno</string>
+    <string name="interval_quarterly">Četrtletno</string>
+    <string name="interval_half_yearly">Polletno</string>
+    <string name="interval_yearly">Letno</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">Obvestila</string>
+    <string name="remind_when_due">Opomni me, ko kaj čaka na potrditev</string>
+    <string name="remind_detail">Okoli 9. ure zjutraj</string>
+    <string name="notifications_blocked">Android blokira obvestila aplikacije clearbudget. Tapni, da jih dovoliš.</string>
+    <string name="reminder_channel">Vnosi za potrditev</string>
+    <string name="reminder_one">Za potrditev: %s</string>
+    <plurals name="reminder_many">
+        <item quantity="one">%d vnos čaka na potrditev</item>
+        <item quantity="two">%d vnosa čakata na potrditev</item>
+        <item quantity="few">%d vnosi čakajo na potrditev</item>
+        <item quantity="other">%d vnosov čaka na potrditev</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">Nastavitve</string>
+    <string name="settings_saving">Shranjevanje vnosa</string>
+    <string name="save_on_tap">Takoj ob dotiku kategorije</string>
+    <string name="save_with_button">Izberi kategorijo, nato tapni Shrani</string>
+    <string name="settings_currency">Valuta</string>
+    <string name="currency_fixed">Ni je mogoče spremeniti, ker so zneski že shranjeni</string>
+    <string name="search_currency">Išči valuto</string>
+    <string name="settings_appearance">Tema</string>
+    <string name="appearance_system">Enako kot telefon</string>
+    <string name="appearance_light">Svetla</string>
+    <string name="appearance_dark">Temna</string>
+
+    <!-- Photos -->
+    <string name="photo">Fotografija</string>
+    <string name="photo_missing">Fotografija ni na voljo</string>
+    <string name="add_photo">Dodaj fotografijo</string>
+    <string name="show_photo">Pokaži fotografijo</string>
+    <string name="take_photo">Fotografiraj</string>
+    <string name="pick_photo">Iz galerije</string>
+    <string name="replace_photo">Zamenjaj</string>
+    <string name="remove_photo">Odstrani</string>
+    <string name="reading_photo">Priprava fotografije …</string>
+    <string name="photo_failed">Te slike ni bilo mogoče prebrati.</string>
+    <string name="settings_photos">Fotografije</string>
+    <string name="photos_in_gallery">Pokaži tudi v galeriji</string>
+    <string name="photos_in_gallery_detail">Kopije so v mapi Pictures/clearbudget. Vidijo jih lahko druge aplikacije in varnostne kopije fotografij.</string>
+    <string name="no_camera">Ni aplikacije za fotoaparat.</string>
+    <string name="close">Zapri</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">Varnostna kopija</string>
+    <string name="backup_write">Ustvari kopijo</string>
+    <string name="backup_write_detail">Vse v eni datoteki, tudi fotografije</string>
+    <string name="backup_restore">Obnovi</string>
+    <string name="backup_restore_detail">Zamenja vse v tej aplikaciji</string>
+    <string name="backup_encrypt">Šifriraj z geslom</string>
+    <string name="backup_password_hint">Brez gesla kopije ne more odpreti nihče, niti mi. Shrani ga na varno.</string>
+    <string name="backup_plain_hint">Kdor ima datoteko, lahko prebere tvoje vnose.</string>
+    <string name="password">Geslo</string>
+    <string name="password_repeat">Ponovi geslo</string>
+    <string name="password_show">Pokaži geslo</string>
+    <string name="password_hide">Skrij geslo</string>
+    <plurals name="password_short">
+        <item quantity="one">Vsaj %d znak</item>
+        <item quantity="two">Vsaj %d znaka</item>
+        <item quantity="few">Vsaj %d znaki</item>
+        <item quantity="other">Vsaj %d znakov</item>
+    </plurals>
+    <string name="password_differs">Gesli se ne ujemata</string>
+    <string name="password_wrong">Napačno geslo ali poškodovana datoteka</string>
+    <string name="backup_working">Počakaj …</string>
+    <string name="backup_written">Kopija je shranjena in preverjena: %1$s, %2$s</string>
+    <string name="backup_confirm_title">Zamenjam vse?</string>
+    <string name="backup_confirm">Vsebina kopije z dne %1$s: %2$s in %3$s. Vse, kar je zdaj v aplikaciji, bo izbrisano.</string>
+    <string name="backup_restored">Obnovljeno: %1$s in %2$s</string>
+    <string name="backup_failed">Kopije ni bilo mogoče shraniti. Je dovolj prostora?</string>
+    <string name="backup_lost_password">Aplikacija se je vmes zaprla. Še enkrat začni ustvarjati kopijo.</string>
+    <string name="restore_failed">Obnovitev ni uspela.</string>
+    <string name="restore_unfinished">Obnovitev še ni končana.</string>
+    <string name="continue_action">Nadaljuj</string>
+    <string name="no_file_dialog">Ta telefon nima aplikacije za izbiranje datotek.</string>
+    <string name="backup_damaged">Ta kopija je poškodovana. Nič ni spremenjeno.</string>
+    <string name="backup_too_new">Ta kopija je iz novejše različice aplikacije clearbudget. Posodobi aplikacijo.</string>
+    <string name="backup_unknown">To ni varnostna kopija aplikacije clearbudget.</string>
+    <string name="google_backup">Varnostna kopija Google</string>
+    <string name="google_backup_hint">Android shrani vnose in nastavitve pri Googlu, brez fotografij, če je varnostno kopiranje v telefonu vklopljeno. Izklop obstoječe kopije ne izbriše takoj.</string>
+    <string name="cloud_backup">Kopija v oblaku</string>
+    <string name="cloud_backup_hint">Po spremembah shrani kopijo v tvoj račun in hrani zadnje 3 dni. Pri veliko fotografijah enkrat na dan in samo prek Wi-Fi-ja.</string>
+    <string name="cloud_connect">Poveži %1$s</string>
+    <string name="cloud_connected">Povezano: %1$s</string>
+    <string name="cloud_encrypted">Šifrirano s tvojim geslom</string>
+    <string name="cloud_plain">Ni šifrirano</string>
+    <string name="cloud_saved_at">Zadnja kopija: %1$s</string>
+    <string name="cloud_never_saved">Ni še kopije</string>
+    <string name="cloud_failed">Zadnji poskus ni uspel. Aplikacija bo poskusila znova.</string>
+    <string name="cloud_signed_out">Povezava je potekla. Znova se prijavi.</string>
+    <string name="cloud_sign_in_again">Znova se prijavi</string>
+    <string name="cloud_save_now">Ustvari kopijo zdaj</string>
+    <string name="cloud_restore">Obnovi iz oblaka</string>
+    <string name="cloud_choose">Katera kopija?</string>
+    <string name="cloud_this_device">Ta naprava</string>
+    <string name="cloud_other_device">Druga naprava ali prejšnja namestitev</string>
+    <string name="cloud_disconnect">Prekini povezavo</string>
+    <string name="cloud_disconnect_hint">Kopije v oblaku se ohranijo</string>
+    <string name="cloud_now_connected">Povezano.</string>
+    <string name="cloud_not_connected">Povezava ni uspela.</string>
+    <string name="cloud_nothing_to_save">Ni še ničesar za shranjevanje v kopijo.</string>
+    <string name="cloud_saved">Kopija je shranjena.</string>
+    <string name="cloud_not_saved">Kopije ni bilo mogoče shraniti. Preveri internetno povezavo.</string>
+    <string name="cloud_no_backups">V oblaku še ni kopij.</string>
+    <string name="cloud_not_read">Kopij ni bilo mogoče naložiti. Preveri internetno povezavo.</string>
+    <string name="cloud_no_play_services">Google Drive potrebuje storitve Google Play.</string>
+    <plurals name="count_entries">
+        <item quantity="one">%d vnos</item>
+        <item quantity="two">%d vnosa</item>
+        <item quantity="few">%d vnosi</item>
+        <item quantity="other">%d vnosov</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="one">%d fotografija</item>
+        <item quantity="two">%d fotografiji</item>
+        <item quantity="few">%d fotografije</item>
+        <item quantity="other">%d fotografij</item>
+    </plurals>
+</resources>

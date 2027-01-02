@@ -10,7 +10,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import eu.clearbudget.app.MainActivity
 import eu.clearbudget.app.R
-import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.data.Due
 import eu.clearbudget.app.data.defaultCurrencyCode
 import eu.clearbudget.app.ui.MoneyFormat
@@ -34,8 +33,7 @@ object Notifier {
         val title = if (single != null) resources.getString(R.string.reminder_one, single.name)
         else resources.getQuantityString(R.plurals.reminder_many, due.size, due.size)
         val text = if (single != null) {
-            val amount = MoneyFormat(currencyCode ?: defaultCurrencyCode(), resources.configuration.locales[0]).format(single.amount)
-            if (single.kind == Kind.INCOME) "+$amount" else amount
+            MoneyFormat(currencyCode ?: defaultCurrencyCode(), resources.configuration.locales[0]).format(single.amount, single.kind)
         } else {
             due.map { it.name }.distinct().joinToString()
         }

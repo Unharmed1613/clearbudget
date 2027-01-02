@@ -35,6 +35,7 @@ import eu.clearbudget.app.cloud.CloudProblem
 import eu.clearbudget.app.cloud.CloudService
 import eu.clearbudget.app.cloud.SavedBackup
 import eu.clearbudget.app.ui.currentLocale
+import eu.clearbudget.app.ui.inDigitsOf
 import eu.clearbudget.app.ui.settings.Group
 import eu.clearbudget.app.ui.settings.SectionTitle
 import eu.clearbudget.app.ui.theme.clearColors
@@ -118,7 +119,7 @@ private fun Hint(text: String) {
 
 @Composable
 private fun Choice(backups: List<SavedBackup>, onChoose: (SavedBackup) -> Unit, onClose: () -> Unit) {
-    val days = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(currentLocale())
+    val days = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(currentLocale()).inDigitsOf(currentLocale())
     AlertDialog(
         onDismissRequest = onClose,
         title = { Text(stringResource(R.string.cloud_choose)) },

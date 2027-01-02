@@ -163,7 +163,7 @@ private fun CategoryForm(category: Category, onSave: (Category) -> Unit, modifie
                     val selected = option == symbol
                     Choice(selected = selected, label = symbolName(option), onClick = { symbol = option }) {
                         Box(
-                            Modifier.size(36.dp).background(if (selected) categoryColor(color) else c.raised, CircleShape),
+                            Modifier.size(36.dp).background(if (selected) categoryColor(color) else c.side, CircleShape),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(categoryIcon(option), contentDescription = null, tint = if (selected) Color.White else c.heading, modifier = Modifier.size(22.dp))

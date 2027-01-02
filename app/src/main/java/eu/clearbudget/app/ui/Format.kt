@@ -17,6 +17,8 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import eu.clearbudget.app.R
 import eu.clearbudget.app.core.AmountInput
 import eu.clearbudget.app.core.BudgetMonth
+import eu.clearbudget.app.core.Kind
+import eu.clearbudget.app.core.Today
 import eu.clearbudget.app.data.defaultCurrencyCode
 import java.math.BigDecimal
 import java.text.DecimalFormat
@@ -24,6 +26,7 @@ import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.util.Currency
 import java.util.Locale
@@ -48,6 +51,14 @@ class MoneyFormat(val currencyCode: String, private val locale: Locale) {
 
     fun format(minor: Long): String = format.format(BigDecimal.valueOf(minor, fractionDigits))
 
+    /** Money that came in has a plus. */
+    fun format(minor: Long, kind: Kind): String {
+        val amount = format(minor)
+        if (kind != Kind.INCOME) return amount
+        // Arabic amounts begin with a right-to-left mark, which would put the plus behind the digits: they need their own direction.
+        return if (amount.startsWith(RIGHT_TO_LEFT) && amount.getOrNull(1) in '0'..'9') "$RIGHT_TO_LEFT$LEFT_TO_RIGHT+${amount.drop(1)}" else "+$amount"
+    }
+
     /** An amount while it is typed: "12," stays "12, €" instead of jumping to "12,00 €". */
     fun typed(typed: AmountInput): String {
         val input = typed.fitting(fractionDigits)
@@ -67,16 +78,23 @@ class MoneyFormat(val currencyCode: String, private val locale: Locale) {
     }
 }
 
+private const val LEFT_TO_RIGHT = '\u200E'
+private const val RIGHT_TO_LEFT = '\u200F'
+
+/** Dates in the numerals the amounts use; java.time writes Latin digits everywhere, also in Egypt. */
+fun DateTimeFormatter.inDigitsOf(locale: Locale): DateTimeFormatter =
+    withDecimalStyle(DecimalStyle.STANDARD.withZeroDigit(DecimalFormatSymbols.getInstance(locale).zeroDigit))
+
 /** Date formats of the current locale. */
 class DateFormats(locale: Locale) {
     /** Day and month, for example "23.12." or "12/23". */
-    private val dayMonth = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "ddMM"), locale)
+    private val dayMonth = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "ddMM"), locale).inDigitsOf(locale)
 
     /** Day, month and short year, for dates outside the current year. */
-    private val dayMonthYear = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "ddMMyy"), locale)
+    private val dayMonthYear = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "ddMMyy"), locale).inDigitsOf(locale)
 
     /** Full date for forms, for example "21.12.2026". */
-    private val medium = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
+    private val medium = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).inDigitsOf(locale)
 
     /** Short date in lists: without year in [today]'s year. */
     fun short(date: LocalDate, today: LocalDate): String =
@@ -86,7 +104,11 @@ class DateFormats(locale: Locale) {
 }
 
 /** "December 2026", named after the day [month] begins on. */
-fun monthName(month: BudgetMonth, locale: Locale): String = DateTimeFormatter.ofPattern("LLLL y", locale).format(month.start)
+fun monthName(month: BudgetMonth, locale: Locale): String {
+    val pattern = if (locale.language == "zh") "y年M月" else "LLLL y"
+    // Stands alone as a title, also in languages that write months in small letters.
+    return DateTimeFormatter.ofPattern(pattern, locale).inDigitsOf(locale).format(month.start).replaceFirstChar { it.titlecase(locale) }
+}
 
 @Composable
 fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
@@ -130,14 +152,14 @@ fun rememberMoneyFormat(chosenCurrency: String?): MoneyFormat {
 /** Today, kept right while the app stays open past midnight or comes back the next day. */
 @Composable
 fun rememberToday(): LocalDate {
-    var today by remember { mutableStateOf(LocalDate.now()) }
+    var today by remember { mutableStateOf(Today.date()) }
     LifecycleResumeEffect(Unit) {
-        today = LocalDate.now()
+        today = Today.date()
         onPauseOrDispose { }
     }
     LaunchedEffect(today) {
-        while (LocalDate.now() == today) delay(20_000)
-        today = LocalDate.now()
+        while (Today.date() == today) delay(20_000)
+        today = Today.date()
     }
     return today
 }

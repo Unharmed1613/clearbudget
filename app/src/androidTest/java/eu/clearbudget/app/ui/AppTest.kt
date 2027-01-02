@@ -1,8 +1,11 @@
 package eu.clearbudget.app.ui
 
+import android.app.ActivityOptions
 import android.app.LocaleManager
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.activity.compose.LocalActivityResultRegistryOwner
@@ -14,21 +17,26 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.Locales
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.AndroidComposeTestRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.room.Room
+import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearbudget.app.MainActivity
 import eu.clearbudget.app.cloud.CloudBackup
@@ -42,6 +50,7 @@ import eu.clearbudget.app.data.Settings
 import eu.clearbudget.app.data.defaultCurrencyCode
 import eu.clearbudget.app.ui.theme.ClearBudgetTheme
 import java.io.File
+import java.util.Locale
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -112,7 +121,12 @@ abstract class AppTest {
         }
     }
 
-    protected val rule = createAndroidComposeRule<MainActivity>()
+    /** On a display of its own when `-e display` names one, so that other apps on the same emulator cannot cover it. */
+    private val display = InstrumentationRegistry.getArguments().getString("display")?.toInt()
+
+    protected val rule = AndroidComposeTestRule(
+        ActivityScenarioRule(MainActivity::class.java, display?.let { ActivityOptions.makeBasic().setLaunchDisplayId(it).toBundle() }),
+    ) { scenario -> lateinit var activity: MainActivity; scenario.scenario.onActivity { activity = it }; activity }
 
     @get:Rule val chain: RuleChain = RuleChain.outerRule(database).around(rule)
 
@@ -146,7 +160,14 @@ abstract class AppTest {
     }
 
     /** Turning a password into a key is slow on purpose, and takes [LONG] on a busy computer. */
-    protected fun waitFor(label: String, millis: Long = 20_000) = rule.waitUntil("\"$label\" is shown", millis) { isShown(label) }
+    protected fun waitFor(label: String, millis: Long = 20_000) = try {
+        rule.waitUntil("\"$label\" is shown", millis) { isShown(label) }
+    } catch (e: ComposeTimeoutException) {
+        throw AssertionError("${e.message}, but only ${shownTexts()}", e)
+    }
+
+    private fun shownTexts() = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text) or SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription))
+        .fetchSemanticsNodes().map { node -> node.config.getOrNull(SemanticsProperties.Text)?.joinToString() ?: node.config.getOrNull(SemanticsProperties.ContentDescription) }
 
     protected fun waitGone(label: String) = rule.waitUntil("\"$label\" is gone", 20_000) { !isShown(label) }
 
@@ -167,6 +188,10 @@ abstract class AppTest {
             .onLast().performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
     }
+
+    /** The texts of the app in another language than that of the phone. */
+    protected fun textsIn(language: String): Resources =
+        context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(language)) }).resources
 
     protected fun openMenu(item: String) {
         tap("Weitere Optionen")
@@ -198,7 +223,16 @@ abstract class AppTest {
         val dir = File(context.filesDir, "screens").apply { mkdirs() }
         // A dialog or a sheet is a window of its own, which captureToImage() misses: then the whole screen.
         val roots = rule.onAllNodes(isRoot())
-        val image = if (roots.fetchSemanticsNodes().size == 1) roots.onFirst().captureToImage().asAndroidBitmap()
+        val nodes = roots.fetchSemanticsNodes()
+        val image = if (nodes.size == 1) roots.onFirst().captureToImage().asAndroidBitmap()
+        else if (display != null) {
+            // takeScreenshot() only knows the main display: put the windows on top of each other here.
+            val pictures = nodes.indices.map { roots[it].captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false) }
+            Bitmap.createBitmap(pictures.maxOf { it.width }, pictures.maxOf { it.height }, Bitmap.Config.ARGB_8888).also { all ->
+                val canvas = Canvas(all)
+                pictures.forEachIndexed { i, picture -> nodes[i].positionOnScreen.let { canvas.drawBitmap(picture, it.x, it.y, null) } }
+            }
+        }
         else {
             // What was drawn last reaches the screen a few frames later.
             Thread.sleep(300)

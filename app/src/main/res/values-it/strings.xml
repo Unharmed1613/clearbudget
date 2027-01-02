@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">Altre opzioni</string>
+    <string name="back">Indietro</string>
+    <string name="save">Salva</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annulla</string>
+    <string name="delete">Elimina</string>
+    <string name="undo">Annulla</string>
+    <string name="save_failed">Impossibile salvare. Non è stato modificato nulla.</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">Aggiungi</string>
+    <string name="tab_entries">Movimenti</string>
+    <string name="tab_overview">Riepilogo</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">%s spesi questo mese</string>
+    <string name="enter_amount_first">Scrivi prima l’importo</string>
+    <string name="choose_category">Scegli una categoria</string>
+    <string name="saved_as">Salvato: %1$s in %2$s</string>
+    <string name="saved_left">Salvato: %1$s. %2$s: restano %3$s</string>
+    <string name="saved_over">Salvato: %1$s. %2$s: %3$s oltre il budget</string>
+    <string name="save_as_spoken">Salva %1$s in %2$s</string>
+    <string name="today">Oggi</string>
+    <string name="yesterday">Ieri</string>
+    <string name="expense">Spesa</string>
+    <string name="income">Entrata</string>
+    <string name="note">Nota</string>
+    <string name="change_date">Cambia la data</string>
+    <string name="change_note">Cambia la nota</string>
+    <string name="switch_to_income">Passa a entrata</string>
+    <string name="switch_to_expense">Passa a spesa</string>
+    <string name="key_decimal">Virgola decimale</string>
+    <string name="key_backspace">Cancella l’ultima cifra</string>
+    <string name="key_clear">Cancella l’importo</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">Alimentari</string>
+    <string name="category_eating_out">Ristoranti</string>
+    <string name="category_housing">Casa</string>
+    <string name="category_transport">Trasporti</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_leisure">Tempo libero</string>
+    <string name="category_health">Salute</string>
+    <string name="category_insurance">Assicurazioni</string>
+    <string name="category_subscriptions">Abbonamenti</string>
+    <string name="category_expense_other">Altro</string>
+    <string name="category_salary">Stipendio</string>
+    <string name="category_gift">Regalo</string>
+    <string name="category_income_other">Altro</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">Verde</string>
+    <string name="color_orange">Arancione</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_teal">Verde acqua</string>
+    <string name="color_violet">Viola</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_red">Rosso</string>
+    <string name="color_indigo">Indaco</string>
+    <string name="color_ochre">Ocra</string>
+    <string name="color_grey">Grigio</string>
+    <string name="color_olive">Verde oliva</string>
+    <string name="color_brown">Marrone</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">Cestino della spesa</string>
+    <string name="symbol_cutlery">Posate</string>
+    <string name="symbol_home">Casa</string>
+    <string name="symbol_bus">Autobus</string>
+    <string name="symbol_bag">Borsa della spesa</string>
+    <string name="symbol_ticket">Biglietto</string>
+    <string name="symbol_heart">Cuore</string>
+    <string name="symbol_umbrella">Ombrello</string>
+    <string name="symbol_cycle">Frecce in cerchio</string>
+    <string name="symbol_dots">Tre puntini</string>
+    <string name="symbol_banknote">Banconota</string>
+    <string name="symbol_gift">Regalo</string>
+    <string name="symbol_car">Auto</string>
+    <string name="symbol_fuel">Pompa di benzina</string>
+    <string name="symbol_phone">Telefono</string>
+    <string name="symbol_book">Libro</string>
+    <string name="symbol_child">Bambino</string>
+    <string name="symbol_pet">Zampa</string>
+    <string name="symbol_plane">Aereo</string>
+    <string name="symbol_sport">Manubrio da palestra</string>
+    <string name="symbol_music">Nota musicale</string>
+    <string name="symbol_tools">Chiave inglese</string>
+    <string name="symbol_coffee">Tazza di caffè</string>
+    <string name="symbol_bank">Banca</string>
+
+    <!-- Entries -->
+    <string name="no_entries">Ancora nessun movimento</string>
+    <string name="entry_deleted">Movimento eliminato</string>
+    <string name="edit_entry">Modifica movimento</string>
+
+    <!-- Search and filter -->
+    <string name="search">Cerca</string>
+    <string name="clear_search">Cancella la ricerca</string>
+    <string name="filter">Filtro</string>
+    <string name="filter_active">Filtro attivo</string>
+    <string name="reset">Reimposta</string>
+    <string name="nothing_found">Nessun risultato</string>
+    <string name="period">Periodo</string>
+    <string name="period_all">Tutto</string>
+    <string name="period_this_month">Questo mese</string>
+    <string name="period_last_month">Mese scorso</string>
+    <string name="period_range">Altro periodo</string>
+    <string name="sum_expenses">Spese: %s</string>
+    <string name="sum_income">Entrate: %s</string>
+    <string name="done">Fine</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Mese precedente</string>
+    <string name="next_month">Mese successivo</string>
+    <string name="no_entries_in_month">Nessun movimento in questo mese</string>
+    <string name="show_entries">Mostra movimenti</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">Categorie</string>
+    <string name="expenses">Spese</string>
+    <string name="incomes">Entrate</string>
+    <string name="new_category">Nuova categoria</string>
+    <string name="edit_category">Modifica categoria</string>
+    <string name="category_name">Nome</string>
+    <string name="enter_name">Scrivi un nome</string>
+    <string name="color">Colore</string>
+    <string name="symbol">Simbolo</string>
+    <string name="move_up">Sposta %s in su</string>
+    <string name="move_down">Sposta %s in giù</string>
+    <string name="move_entries_to">Sposta i suoi movimenti in</string>
+    <string name="last_category">Deve restare almeno una categoria</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">Budget</string>
+    <string name="budget_left">Restano %s</string>
+    <string name="budget_over">%s oltre il budget</string>
+    <string name="budget_left_of">Restano %1$s di %2$s</string>
+    <string name="budget_over_of">%1$s oltre il budget di %2$s</string>
+    <string name="total_budget">Budget totale</string>
+    <string name="no_budget">Nessun budget</string>
+    <string name="budget_title">Budget: %s</string>
+    <string name="delete_budget">Rimuovi budget</string>
+    <string name="budgets_from_now">I budget sono facoltativi e valgono da questo mese in poi. I mesi precedenti restano com’erano.</string>
+    <string name="budgets_exceed_total">La somma dei budget per categoria è %1$s, più del budget totale.</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="one">%d da confermare</item>
+        <item quantity="many">%d da confermare</item>
+        <item quantity="other">%d da confermare</item>
+    </plurals>
+    <string name="show_due">Mostra i movimenti da confermare</string>
+    <string name="due_title">Da confermare</string>
+    <string name="nothing_due">Niente da confermare</string>
+    <string name="due_add">Aggiungi</string>
+    <string name="due_change">Modifica</string>
+    <string name="due_skip">Salta</string>
+    <string name="due_skipped">Saltato: %s</string>
+    <string name="add_due_entry">Aggiungi movimento da confermare</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">Ricorrenti</string>
+    <string name="no_recurring">Ancora nulla di ricorrente. Inserisci una volta sola affitto, stipendio o assicurazione e conferma a ogni scadenza.</string>
+    <string name="new_recurring">Nuovo movimento ricorrente</string>
+    <string name="edit_recurring">Modifica movimento ricorrente</string>
+    <string name="recurring_deleted">Eliminato: %s</string>
+    <string name="recurring_line">%1$s, prossima volta: %2$s</string>
+    <string name="next_due">Prossima volta: %s</string>
+    <string name="change_name">Cambia nome</string>
+    <string name="change_interval">Cambia frequenza</string>
+    <string name="interval">Frequenza</string>
+    <string name="interval_weekly">Ogni settimana</string>
+    <string name="interval_monthly">Ogni mese</string>
+    <string name="interval_quarterly">Ogni tre mesi</string>
+    <string name="interval_half_yearly">Ogni sei mesi</string>
+    <string name="interval_yearly">Ogni anno</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">Notifiche</string>
+    <string name="remind_when_due">Avvisami quando c’è qualcosa da confermare</string>
+    <string name="remind_detail">Verso le 9 del mattino</string>
+    <string name="notifications_blocked">Android blocca le notifiche di clearbudget. Tocca per consentirle.</string>
+    <string name="reminder_channel">Movimenti da confermare</string>
+    <string name="reminder_one">Da confermare: %s</string>
+    <plurals name="reminder_many">
+        <item quantity="one">%d movimento da confermare</item>
+        <item quantity="many">%d di movimenti da confermare</item>
+        <item quantity="other">%d movimenti da confermare</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">Impostazioni</string>
+    <string name="settings_saving">Salvataggio di un movimento</string>
+    <string name="save_on_tap">Subito, toccando una categoria</string>
+    <string name="save_with_button">Scegli una categoria, poi tocca Salva</string>
+    <string name="settings_currency">Valuta</string>
+    <string name="currency_fixed">Fissa, perché ci sono già importi salvati</string>
+    <string name="search_currency">Cerca valuta</string>
+    <string name="settings_appearance">Aspetto</string>
+    <string name="appearance_system">Come il telefono</string>
+    <string name="appearance_light">Chiaro</string>
+    <string name="appearance_dark">Scuro</string>
+
+    <!-- Photos -->
+    <string name="photo">Foto</string>
+    <string name="photo_missing">Foto non disponibile</string>
+    <string name="add_photo">Aggiungi foto</string>
+    <string name="show_photo">Mostra foto</string>
+    <string name="take_photo">Scatta foto</string>
+    <string name="pick_photo">Dalla galleria</string>
+    <string name="replace_photo">Sostituisci</string>
+    <string name="remove_photo">Rimuovi</string>
+    <string name="reading_photo">Preparazione della foto…</string>
+    <string name="photo_failed">Impossibile leggere questa immagine.</string>
+    <string name="settings_photos">Foto</string>
+    <string name="photos_in_gallery">Mostra anche nella galleria</string>
+    <string name="photos_in_gallery_detail">Copie in Pictures/clearbudget. Altre app e i backup delle foto possono vederle.</string>
+    <string name="no_camera">Nessuna app fotocamera trovata.</string>
+    <string name="close">Chiudi</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">Backup</string>
+    <string name="backup_write">Esegui backup</string>
+    <string name="backup_write_detail">Tutto in un unico file, foto comprese</string>
+    <string name="backup_restore">Ripristina</string>
+    <string name="backup_restore_detail">Sostituisce tutto in questa app</string>
+    <string name="backup_encrypt">Cripta con una password</string>
+    <string name="backup_password_hint">Senza la password nessuno può aprire il backup, nemmeno noi. Conservala in un posto sicuro.</string>
+    <string name="backup_plain_hint">Chiunque abbia il file può leggere i tuoi movimenti.</string>
+    <string name="password">Password</string>
+    <string name="password_repeat">Ripeti password</string>
+    <string name="password_show">Mostra password</string>
+    <string name="password_hide">Nascondi password</string>
+    <plurals name="password_short">
+        <item quantity="one">Almeno %d carattere</item>
+        <item quantity="many">Almeno %d di caratteri</item>
+        <item quantity="other">Almeno %d caratteri</item>
+    </plurals>
+    <string name="password_differs">Le password non coincidono</string>
+    <string name="password_wrong">Password errata o file danneggiato</string>
+    <string name="backup_working">Attendi…</string>
+    <string name="backup_written">Backup salvato e verificato: %1$s, %2$s</string>
+    <string name="backup_confirm_title">Sostituire tutto?</string>
+    <string name="backup_confirm">Backup del giorno %1$s: contiene %2$s e %3$s. Tutto ciò che ora è nell’app verrà eliminato.</string>
+    <string name="backup_restored">Ripristinati: %1$s e %2$s</string>
+    <string name="backup_failed">Impossibile salvare il backup. C’è abbastanza spazio?</string>
+    <string name="backup_lost_password">L’app è stata chiusa prima della fine. Avvia di nuovo il backup.</string>
+    <string name="restore_failed">Il ripristino non è riuscito.</string>
+    <string name="restore_unfinished">Il ripristino non è ancora finito.</string>
+    <string name="continue_action">Continua</string>
+    <string name="no_file_dialog">Su questo telefono non c’è un’app per scegliere i file.</string>
+    <string name="backup_damaged">Questo backup è danneggiato. Non è stato modificato nulla.</string>
+    <string name="backup_too_new">Questo backup viene da una versione più recente di clearbudget. Aggiorna l’app.</string>
+    <string name="backup_unknown">Questo non è un backup di clearbudget.</string>
+    <string name="google_backup">Backup di Google</string>
+    <string name="google_backup_hint">Android salva movimenti e impostazioni su Google, senza foto, se il backup è attivo sul telefono. Se disattivi questa opzione, una copia già esistente non viene eliminata subito.</string>
+    <string name="cloud_backup">Backup nel cloud</string>
+    <string name="cloud_backup_hint">Dopo ogni modifica salva una copia nel tuo account e conserva gli ultimi 3 giorni. Con molte foto, una volta al giorno e solo tramite Wi-Fi.</string>
+    <string name="cloud_connect">Connetti %1$s</string>
+    <string name="cloud_connected">Connesso: %1$s</string>
+    <string name="cloud_encrypted">Criptato con la tua password</string>
+    <string name="cloud_plain">Non criptato</string>
+    <string name="cloud_saved_at">Ultimo backup: %1$s</string>
+    <string name="cloud_never_saved">Ancora nessun backup</string>
+    <string name="cloud_failed">L’ultimo tentativo non è riuscito. L’app riproverà.</string>
+    <string name="cloud_signed_out">La connessione è scaduta. Accedi di nuovo.</string>
+    <string name="cloud_sign_in_again">Accedi di nuovo</string>
+    <string name="cloud_save_now">Esegui backup ora</string>
+    <string name="cloud_restore">Ripristina dal cloud</string>
+    <string name="cloud_choose">Quale backup?</string>
+    <string name="cloud_this_device">Questo dispositivo</string>
+    <string name="cloud_other_device">Un altro dispositivo o un’installazione precedente</string>
+    <string name="cloud_disconnect">Disconnetti</string>
+    <string name="cloud_disconnect_hint">I backup nel cloud restano</string>
+    <string name="cloud_now_connected">Connesso.</string>
+    <string name="cloud_not_connected">Connessione non riuscita.</string>
+    <string name="cloud_nothing_to_save">Non c’è ancora nulla da salvare.</string>
+    <string name="cloud_saved">Backup salvato.</string>
+    <string name="cloud_not_saved">Impossibile salvare il backup. Controlla la connessione a internet.</string>
+    <string name="cloud_no_backups">Nel cloud non ci sono ancora backup.</string>
+    <string name="cloud_not_read">Impossibile caricare i backup. Controlla la connessione a internet.</string>
+    <string name="cloud_no_play_services">Google Drive richiede Google Play Services.</string>
+    <plurals name="count_entries">
+        <item quantity="one">%d movimento</item>
+        <item quantity="many">%d di movimenti</item>
+        <item quantity="other">%d movimenti</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="many">%d di foto</item>
+        <item quantity="other">%d foto</item>
+    </plurals>
+</resources>

@@ -149,7 +149,7 @@ internal fun SectionTitle(text: String) {
 internal fun Group(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
-        modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().clip(shape).background(clearColors.raised).padding(vertical = 4.dp),
+        modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().clip(shape).background(clearColors.card).padding(vertical = 4.dp),
         content = content,
     )
 }

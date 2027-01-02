@@ -180,7 +180,7 @@ private fun CategorySumRow(row: OverviewRow, category: Category, money: MoneyFor
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(c.raised)
+            .background(c.card)
             .clickable(role = Role.Button, onClickLabel = stringResource(R.string.show_entries), onClick = onClick)
             .heightIn(min = 60.dp)
             .padding(horizontal = 14.dp, vertical = 10.dp),

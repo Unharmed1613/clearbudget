@@ -144,7 +144,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, focus: FocusMa
         }),
         singleLine = true,
         shape = CircleShape,
-        colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = c.raised, unfocusedContainerColor = c.raised),
+        colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = c.card, unfocusedContainerColor = c.card),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
         // The placeholder is gone once something is typed; the field keeps its name.

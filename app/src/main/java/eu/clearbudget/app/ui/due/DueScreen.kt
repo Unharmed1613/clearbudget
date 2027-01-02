@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import eu.clearbudget.app.R
-import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.data.Due
 import eu.clearbudget.app.ui.BackButton
@@ -105,18 +104,17 @@ private fun DueCard(
 
     /** Tells the same buttons of several rows apart when TalkBack reads them. */
     fun spoken(action: String) = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "$action, ${due.name}, $day" }
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.raised).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 6.dp)) {
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.card).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 6.dp)) {
         Row(Modifier.semantics(mergeDescendants = true) { }, verticalAlignment = Alignment.CenterVertically) {
             if (category != null) CategoryBadge(category.color, category.symbol, 36.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                val amount = money.format(due.amount)
-                NameAndAmount(due.name, if (due.kind == Kind.INCOME) "+$amount" else amount)
+                NameAndAmount(due.name, money.format(due.amount, due.kind))
                 Text(day, style = MaterialTheme.typography.bodyMedium, color = c.body)
             }
         }
         FlowRow(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Button(onClick = onAdd, modifier = spoken(add)) { Text(add) }
+            FilledTonalButton(onClick = onAdd, modifier = spoken(add)) { Text(add) }
             TextButton(onClick = onChange, modifier = spoken(change)) { Text(change) }
             TextButton(onClick = onSkip, modifier = spoken(skip)) { Text(skip) }
         }

@@ -230,7 +230,6 @@ class ScreensTest : AppTest() {
         tap("Back")
         waitFor("2 due")
         tap("More options")
-        // The menu is a window of its own and keeps the language of the phone.
         tap(rule.activity.getString(R.string.menu_recurring))
         waitFor("New recurring entry")
         screenshot("en-recurring")
@@ -375,25 +374,68 @@ class ScreensTest : AppTest() {
     }
 
     @Test fun rightToLeftKeepsTheNumberPad() {
-        val arabic = DeviceConfigurationOverride.Locales(LocaleList("ar-EG"))
-        show(override = arabic, firstKey = "\u0661")
+        val texts = textsIn("ar-EG")
+        fun text(id: Int) = texts.getString(id)
+        show(override = DeviceConfigurationOverride.Locales(LocaleList("ar-EG")), firstKey = "\u0661")
         assertTrue("1 stands left of 3", bounds("\u0661").left < bounds("\u0663").left)
-        assertTrue("Categories run from right to left", bounds("Groceries").left > bounds("Housing").left)
-        screenshot("rtl-add")
-        tap("Entries")
+        assertTrue("Categories run from right to left", bounds(text(R.string.category_groceries)).left > bounds(text(R.string.category_housing)).left)
+        tour("rtl", "ar-EG")
+    }
+
+    /** The screens with the longest texts in every language, on a small phone. */
+    private fun tour(name: String, language: String) {
+        val texts = textsIn(language)
+        fun text(id: Int) = texts.getString(id)
+        // The menu is a window of its own, which the override does not always reach: then it speaks the language of the app.
+        val own = InstrumentationRegistry.getInstrumentation().targetContext
+        fun menu(item: Int) {
+            tap(text(R.string.menu_more))
+            val names = listOf(text(item), own.getString(item))
+            rule.waitUntil("one of $names is shown", 20_000) { names.any(::isShown) }
+            tap(names.first(::isShown))
+        }
+        val due = texts.getQuantityString(R.plurals.due_count, 2, 2)
+        waitFor(due)
+        screenshot("$name-add")
+        tap(due)
+        waitFor(text(R.string.due_title))
+        screenshot("$name-due")
+        tap(text(R.string.back))
+        tap(text(R.string.tab_entries))
         waitFor("Wochenmarkt")
-        screenshot("rtl-entries")
+        screenshot("$name-entries")
         tap("Wochenmarkt")
-        waitFor("Delete")
-        screenshot("rtl-edit")
-        tap("Back")
-        tap("Overview")
-        waitFor("Previous month")
-        waitFor("Groceries")
-        screenshot("rtl-overview")
-        tap("Add")
-        tap("\u0662 due")
-        waitFor("Skip")
-        screenshot("rtl-due")
+        waitFor(text(R.string.edit_entry))
+        screenshot("$name-edit")
+        tap(text(R.string.back))
+        tap(text(R.string.tab_overview))
+        waitFor(text(R.string.previous_month))
+        waitFor(text(R.string.category_housing))
+        screenshot("$name-overview")
+        menu(R.string.menu_budgets)
+        waitFor(text(R.string.total_budget))
+        screenshot("$name-budgets")
+        tap(text(R.string.back))
+        menu(R.string.menu_recurring)
+        waitFor(text(R.string.new_recurring))
+        screenshot("$name-recurring")
+        tap(text(R.string.back))
+        menu(R.string.menu_settings)
+        waitFor(text(R.string.settings_saving))
+        screenshot("$name-settings")
+        rule.onNode(hasText(text(R.string.backup_restore))).performScrollTo()
+        screenshot("$name-settings-end")
+        tap(text(R.string.back))
+        menu(R.string.info_page_title)
+        waitFor(text(R.string.info_page_title))
+        screenshot("$name-info")
+    }
+
+    /** One language per run, English without the argument: `-e lang pl`. */
+    @Test fun everyLanguageFitsASmallPhone() {
+        val language = InstrumentationRegistry.getArguments().getString("lang") ?: "en"
+        val money = MoneyFormat("EUR", java.util.Locale.forLanguageTag(language))
+        show(dark = false, override = DeviceConfigurationOverride.Locales(LocaleList(language)) then phone(360, 640), firstKey = money.digit(1))
+        tour("lang-$language", language)
     }
 }

@@ -9,6 +9,7 @@ import eu.clearbudget.app.core.AmountInput
 import eu.clearbudget.app.core.Budgets
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.MONTH_START
+import eu.clearbudget.app.core.Today
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
@@ -35,7 +36,7 @@ data class BudgetsData(val categories: List<Category>, val budgets: Budgets, val
 
 class BudgetsViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
-    private val today = MutableStateFlow(LocalDate.now())
+    private val today = MutableStateFlow(Today.date())
 
     /** Null until read. */
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -121,7 +122,7 @@ class EditBudgetViewModel(application: Application, private val handle: SavedSta
     /** From this month on there is no budget; earlier months keep theirs. */
     fun remove() = once { repository.setBudget(categoryId, null, currentMonth()) }
 
-    private fun currentMonth() = budgetMonthOf(LocalDate.now(), MONTH_START)
+    private fun currentMonth() = budgetMonthOf(Today.date(), MONTH_START)
 
     private fun once(block: suspend () -> Unit) {
         if (working) return

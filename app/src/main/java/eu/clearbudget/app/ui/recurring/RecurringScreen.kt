@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import eu.clearbudget.app.R
-import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.data.Recurring
 import eu.clearbudget.app.ui.BackButton
@@ -98,7 +97,7 @@ private fun RecurringRow(recurring: Recurring, category: Category?, money: Money
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(c.raised)
+            .background(c.card)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 60.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -107,8 +106,7 @@ private fun RecurringRow(recurring: Recurring, category: Category?, money: Money
         if (category != null) CategoryBadge(category.color, category.symbol, 36.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            val amount = money.format(recurring.amount)
-            NameAndAmount(recurring.name, if (recurring.kind == Kind.INCOME) "+$amount" else amount)
+            NameAndAmount(recurring.name, money.format(recurring.amount, recurring.kind))
             Text(
                 stringResource(R.string.recurring_line, intervalName(recurring.interval), rememberDateFormats().short(recurring.next, today)),
                 style = MaterialTheme.typography.bodyMedium, color = c.body,

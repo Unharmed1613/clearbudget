@@ -31,8 +31,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.ShortNavigationBarItemDefaults
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.SnackbarDefaults
@@ -260,7 +262,7 @@ fun ClearBudgetApp(
             )
         }
         if (current != null) {
-            ShortNavigationBar(containerColor = clearColors.soft) {
+            ShortNavigationBar(containerColor = clearColors.card) {
                 for (tab in tabs) {
                     ShortNavigationBarItem(
                         selected = tab == current,
@@ -272,6 +274,10 @@ fun ClearBudgetApp(
                             }
                         },
                         icon = { Icon(tab.icon, contentDescription = null) },
+                        colors = ShortNavigationBarItemDefaults.colors(
+                            selectedIndicatorColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            selectedIconColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                        ),
                         label = {
                             // A bit smaller rather than broken within the word.
                             val style = LocalTextStyle.current

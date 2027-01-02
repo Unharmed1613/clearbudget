@@ -6,6 +6,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import eu.clearbudget.app.R
+import eu.clearbudget.app.core.Today
 import eu.clearbudget.app.data.AddedDue
 import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
@@ -21,7 +22,6 @@ import eu.clearbudget.app.ui.Messages
 import eu.clearbudget.app.ui.MoneyFormat
 import eu.clearbudget.app.ui.quick.TapGuard
 import eu.clearbudget.app.ui.savedMessage
-import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.SharingStarted
@@ -82,7 +82,7 @@ internal suspend fun showAdded(
     repository: BudgetRepository, receipts: ReceiptStore, added: AddedDue, entry: Entry, category: Category?, money: MoneyFormat,
 ) {
     Messages.show(
-        savedMessage(repository, entry, category, money, LocalDate.now()) {
+        savedMessage(repository, entry, category, money, Today.date()) {
             repository.undoAddDue(added)
             // A Due entry has no photo.
             receipts.release(entry.receiptFile)

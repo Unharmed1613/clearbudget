@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">خيارات أخرى</string>
+    <string name="back">رجوع</string>
+    <string name="save">حفظ</string>
+    <string name="ok">حسنًا</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="undo">تراجع</string>
+    <string name="save_failed">تعذّر الحفظ. لم يتغيّر أي شيء.</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">إضافة</string>
+    <string name="tab_entries">المعاملات</string>
+    <string name="tab_overview">نظرة عامة</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">أنفقت %s هذا الشهر</string>
+    <string name="enter_amount_first">أدخل المبلغ أولًا</string>
+    <string name="choose_category">اختر فئة</string>
+    <string name="saved_as">تم حفظ %1$s في «%2$s»</string>
+    <string name="saved_left">تم حفظ %1$s. %2$s: المتبقي %3$s</string>
+    <string name="saved_over">تم حفظ %1$s. %2$s: تجاوز الميزانية بمقدار %3$s</string>
+    <string name="save_as_spoken">حفظ %1$s في «%2$s»</string>
+    <string name="today">اليوم</string>
+    <string name="yesterday">أمس</string>
+    <string name="expense">مصروف</string>
+    <string name="income">دخل</string>
+    <string name="note">ملاحظة</string>
+    <string name="change_date">تغيير التاريخ</string>
+    <string name="change_note">تغيير الملاحظة</string>
+    <string name="switch_to_income">التبديل إلى الدخل</string>
+    <string name="switch_to_expense">التبديل إلى المصروف</string>
+    <string name="key_decimal">الفاصلة العشرية</string>
+    <string name="key_backspace">حذف آخر رقم</string>
+    <string name="key_clear">مسح المبلغ</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">البقالة</string>
+    <string name="category_eating_out">المطاعم</string>
+    <string name="category_housing">السكن</string>
+    <string name="category_transport">المواصلات</string>
+    <string name="category_shopping">التسوق</string>
+    <string name="category_leisure">الترفيه</string>
+    <string name="category_health">الصحة</string>
+    <string name="category_insurance">التأمين</string>
+    <string name="category_subscriptions">الاشتراكات</string>
+    <string name="category_expense_other">أخرى</string>
+    <string name="category_salary">الراتب</string>
+    <string name="category_gift">هدية</string>
+    <string name="category_income_other">أخرى</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">أخضر</string>
+    <string name="color_orange">برتقالي</string>
+    <string name="color_blue">أزرق</string>
+    <string name="color_teal">فيروزي</string>
+    <string name="color_violet">بنفسجي</string>
+    <string name="color_pink">وردي</string>
+    <string name="color_red">أحمر</string>
+    <string name="color_indigo">نيلي</string>
+    <string name="color_ochre">أصفر ترابي</string>
+    <string name="color_grey">رمادي</string>
+    <string name="color_olive">زيتوني</string>
+    <string name="color_brown">بني</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">سلة تسوق</string>
+    <string name="symbol_cutlery">أدوات مائدة</string>
+    <string name="symbol_home">منزل</string>
+    <string name="symbol_bus">حافلة</string>
+    <string name="symbol_bag">حقيبة تسوق</string>
+    <string name="symbol_ticket">تذكرة</string>
+    <string name="symbol_heart">قلب</string>
+    <string name="symbol_umbrella">مظلة</string>
+    <string name="symbol_cycle">أسهم دائرية</string>
+    <string name="symbol_dots">ثلاث نقاط</string>
+    <string name="symbol_banknote">ورقة نقدية</string>
+    <string name="symbol_gift">هدية</string>
+    <string name="symbol_car">سيارة</string>
+    <string name="symbol_fuel">مضخة وقود</string>
+    <string name="symbol_phone">هاتف</string>
+    <string name="symbol_book">كتاب</string>
+    <string name="symbol_child">طفل</string>
+    <string name="symbol_pet">كفّ حيوان</string>
+    <string name="symbol_plane">طائرة</string>
+    <string name="symbol_sport">دمبل</string>
+    <string name="symbol_music">نغمة موسيقية</string>
+    <string name="symbol_tools">مفتاح ربط</string>
+    <string name="symbol_coffee">فنجان قهوة</string>
+    <string name="symbol_bank">بنك</string>
+
+    <!-- Entries -->
+    <string name="no_entries">لا توجد معاملات بعد</string>
+    <string name="entry_deleted">تم حذف المعاملة</string>
+    <string name="edit_entry">تعديل المعاملة</string>
+
+    <!-- Search and filter -->
+    <string name="search">بحث</string>
+    <string name="clear_search">مسح البحث</string>
+    <string name="filter">تصفية</string>
+    <string name="filter_active">التصفية مفعّلة</string>
+    <string name="reset">إعادة ضبط</string>
+    <string name="nothing_found">لا توجد نتائج</string>
+    <string name="period">الفترة</string>
+    <string name="period_all">كل الفترات</string>
+    <string name="period_this_month">هذا الشهر</string>
+    <string name="period_last_month">الشهر الماضي</string>
+    <string name="period_range">فترة مخصّصة</string>
+    <string name="sum_expenses">المصروفات: %s</string>
+    <string name="sum_income">الدخل: %s</string>
+    <string name="done">تم</string>
+
+    <!-- Overview -->
+    <string name="previous_month">الشهر السابق</string>
+    <string name="next_month">الشهر التالي</string>
+    <string name="no_entries_in_month">لا توجد معاملات في هذا الشهر</string>
+    <string name="show_entries">عرض المعاملات</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">الفئات</string>
+    <string name="expenses">المصروفات</string>
+    <string name="incomes">الدخل</string>
+    <string name="new_category">فئة جديدة</string>
+    <string name="edit_category">تعديل الفئة</string>
+    <string name="category_name">الاسم</string>
+    <string name="enter_name">أدخل اسمًا</string>
+    <string name="color">اللون</string>
+    <string name="symbol">الرمز</string>
+    <string name="move_up">نقل «%s» إلى الأعلى</string>
+    <string name="move_down">نقل «%s» إلى الأسفل</string>
+    <string name="move_entries_to">نقل معاملاتها إلى</string>
+    <string name="last_category">يجب أن تبقى فئة واحدة على الأقل</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">الميزانيات</string>
+    <string name="budget_left">المتبقي %s</string>
+    <string name="budget_over">تجاوز الميزانية بمقدار %s</string>
+    <string name="budget_left_of">المتبقي %1$s من %2$s</string>
+    <string name="budget_over_of">تجاوز بمقدار %1$s للميزانية البالغة %2$s</string>
+    <string name="total_budget">الميزانية الإجمالية</string>
+    <string name="no_budget">بلا ميزانية</string>
+    <string name="budget_title">الميزانية: %s</string>
+    <string name="delete_budget">إزالة الميزانية</string>
+    <string name="budgets_from_now">الميزانيات اختيارية وتسري ابتداءً من هذا الشهر. تبقى الأشهر السابقة كما كانت.</string>
+    <string name="budgets_exceed_total">مجموع ميزانيات الفئات %1$s، وهو أكثر من الميزانية الإجمالية.</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="zero">%d مستحقة</item>
+        <item quantity="one">%d مستحقة</item>
+        <item quantity="two">%d مستحقة</item>
+        <item quantity="few">%d مستحقة</item>
+        <item quantity="many">%d مستحقة</item>
+        <item quantity="other">%d مستحقة</item>
+    </plurals>
+    <string name="show_due">عرض المعاملات المستحقة</string>
+    <string name="due_title">المستحقة</string>
+    <string name="nothing_due">لا شيء مستحق</string>
+    <string name="due_add">إضافة</string>
+    <string name="due_change">تغيير</string>
+    <string name="due_skip">تخطٍّ</string>
+    <string name="due_skipped">تم تخطي %s</string>
+    <string name="add_due_entry">إضافة المعاملة المستحقة</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">المعاملات المتكررة</string>
+    <string name="no_recurring">لا توجد معاملات متكررة بعد. أضف الإيجار أو الراتب أو التأمين مرة واحدة، ثم أكّده كلما حان موعده.</string>
+    <string name="new_recurring">معاملة متكررة جديدة</string>
+    <string name="edit_recurring">تعديل المعاملة المتكررة</string>
+    <string name="recurring_deleted">تم حذف %s</string>
+    <string name="recurring_line">%1$s، الموعد التالي %2$s</string>
+    <string name="next_due">الموعد التالي: %s</string>
+    <string name="change_name">تغيير الاسم</string>
+    <string name="change_interval">تغيير التكرار</string>
+    <string name="interval">التكرار</string>
+    <string name="interval_weekly">كل أسبوع</string>
+    <string name="interval_monthly">كل شهر</string>
+    <string name="interval_quarterly">كل ثلاثة أشهر</string>
+    <string name="interval_half_yearly">كل ستة أشهر</string>
+    <string name="interval_yearly">كل سنة</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">الإشعارات</string>
+    <string name="remind_when_due">تذكيري عند حلول موعد معاملة</string>
+    <string name="remind_detail">نحو الساعة 9 صباحًا</string>
+    <string name="notifications_blocked">يحظر Android إشعارات clearbudget. انقر للسماح بها.</string>
+    <string name="reminder_channel">المعاملات المستحقة</string>
+    <string name="reminder_one">حان موعد %s</string>
+    <plurals name="reminder_many">
+        <item quantity="zero">لا توجد معاملات مستحقة</item>
+        <item quantity="one">معاملة واحدة مستحقة</item>
+        <item quantity="two">معاملتان مستحقتان</item>
+        <item quantity="few">%d معاملات مستحقة</item>
+        <item quantity="many">%d معاملة مستحقة</item>
+        <item quantity="other">%d معاملة مستحقة</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">الإعدادات</string>
+    <string name="settings_saving">حفظ المعاملة</string>
+    <string name="save_on_tap">فورًا عند النقر على الفئة</string>
+    <string name="save_with_button">بزر الحفظ بعد اختيار الفئة</string>
+    <string name="settings_currency">العملة</string>
+    <string name="currency_fixed">لا يمكن تغييرها لوجود مبالغ محفوظة</string>
+    <string name="search_currency">البحث عن عملة</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="appearance_system">مثل الهاتف</string>
+    <string name="appearance_light">فاتح</string>
+    <string name="appearance_dark">داكن</string>
+
+    <!-- Photos -->
+    <string name="photo">صورة</string>
+    <string name="photo_missing">الصورة غير متوفرة</string>
+    <string name="add_photo">إضافة صورة</string>
+    <string name="show_photo">عرض الصورة</string>
+    <string name="take_photo">التقاط صورة</string>
+    <string name="pick_photo">من المعرض</string>
+    <string name="replace_photo">استبدال</string>
+    <string name="remove_photo">إزالة</string>
+    <string name="reading_photo">جارٍ تجهيز الصورة…</string>
+    <string name="photo_failed">تعذّرت قراءة هذه الصورة.</string>
+    <string name="settings_photos">الصور</string>
+    <string name="photos_in_gallery">العرض في المعرض أيضًا</string>
+    <string name="photos_in_gallery_detail">نُسخ في المجلد Pictures/clearbudget. يمكن للتطبيقات الأخرى وخدمات النسخ الاحتياطي للصور رؤيتها.</string>
+    <string name="no_camera">لم يُعثر على تطبيق كاميرا.</string>
+    <string name="close">إغلاق</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">النسخ الاحتياطي</string>
+    <string name="backup_write">إنشاء نسخة احتياطية</string>
+    <string name="backup_write_detail">كل شيء في ملف واحد، بما في ذلك الصور</string>
+    <string name="backup_restore">استعادة</string>
+    <string name="backup_restore_detail">تستبدل كل ما في هذا التطبيق</string>
+    <string name="backup_encrypt">التشفير بكلمة مرور</string>
+    <string name="backup_password_hint">بدون كلمة المرور لا يمكن لأحد فتح النسخة الاحتياطية، ولا حتى نحن. احتفظ بها في مكان آمن.</string>
+    <string name="backup_plain_hint">يمكن لأي شخص لديه الملف قراءة معاملاتك.</string>
+    <string name="password">كلمة المرور</string>
+    <string name="password_repeat">تكرار كلمة المرور</string>
+    <string name="password_show">إظهار كلمة المرور</string>
+    <string name="password_hide">إخفاء كلمة المرور</string>
+    <plurals name="password_short">
+        <item quantity="zero">%d حرف على الأقل</item>
+        <item quantity="one">حرف واحد على الأقل</item>
+        <item quantity="two">حرفان على الأقل</item>
+        <item quantity="few">%d أحرف على الأقل</item>
+        <item quantity="many">%d حرفًا على الأقل</item>
+        <item quantity="other">%d حرف على الأقل</item>
+    </plurals>
+    <string name="password_differs">كلمتا المرور غير متطابقتين</string>
+    <string name="password_wrong">كلمة المرور خاطئة أو الملف تالف</string>
+    <string name="backup_working">يُرجى الانتظار…</string>
+    <string name="backup_written">تم حفظ النسخة الاحتياطية والتحقق منها: %1$s، %2$s</string>
+    <string name="backup_confirm_title">استبدال كل شيء؟</string>
+    <string name="backup_confirm">محتوى النسخة الاحتياطية بتاريخ %1$s: %2$s و%3$s. سيُحذف كل ما في التطبيق الآن.</string>
+    <string name="backup_restored">تمت الاستعادة: %1$s و%2$s</string>
+    <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية. هل توجد مساحة كافية؟</string>
+    <string name="backup_lost_password">أُغلق التطبيق أثناء العملية. يُرجى بدء النسخ الاحتياطي من جديد.</string>
+    <string name="restore_failed">لم تنجح الاستعادة.</string>
+    <string name="restore_unfinished">لم تكتمل الاستعادة بعد.</string>
+    <string name="continue_action">متابعة</string>
+    <string name="no_file_dialog">لا يوجد على هذا الهاتف تطبيق لاختيار الملفات.</string>
+    <string name="backup_damaged">هذه النسخة الاحتياطية تالفة. لم يتغيّر أي شيء.</string>
+    <string name="backup_too_new">هذه النسخة الاحتياطية من إصدار أحدث من clearbudget. يُرجى تحديث التطبيق.</string>
+    <string name="backup_unknown">هذه ليست نسخة احتياطية من clearbudget.</string>
+    <string name="google_backup">النسخ الاحتياطي من Google</string>
+    <string name="google_backup_hint">يحفظ Android المعاملات والإعدادات لدى Google، بدون الصور، إذا كان النسخ الاحتياطي مفعّلًا في هاتفك. إيقاف هذا الخيار لا يحذف النسخة الموجودة على الفور.</string>
+    <string name="cloud_backup">النسخ الاحتياطي السحابي</string>
+    <string name="cloud_backup_hint">يحفظ نسخة في حسابك الخاص بعد كل تغيير ويحتفظ بآخر 3 أيام. إذا كانت الصور كثيرة، فمرة واحدة في اليوم وعبر Wi-Fi فقط.</string>
+    <string name="cloud_connect">الربط مع %1$s</string>
+    <string name="cloud_connected">تم الربط: %1$s</string>
+    <string name="cloud_encrypted">مشفّرة بكلمة مرورك</string>
+    <string name="cloud_plain">غير مشفّرة</string>
+    <string name="cloud_saved_at">آخر نسخة احتياطية: %1$s</string>
+    <string name="cloud_never_saved">لا توجد نسخة احتياطية بعد</string>
+    <string name="cloud_failed">فشلت المحاولة الأخيرة. سيحاول التطبيق مرة أخرى.</string>
+    <string name="cloud_signed_out">انتهت صلاحية الربط. سجّل الدخول من جديد.</string>
+    <string name="cloud_sign_in_again">تسجيل الدخول من جديد</string>
+    <string name="cloud_save_now">إنشاء نسخة الآن</string>
+    <string name="cloud_restore">الاستعادة من السحابة</string>
+    <string name="cloud_choose">أي نسخة احتياطية؟</string>
+    <string name="cloud_this_device">هذا الجهاز</string>
+    <string name="cloud_other_device">جهاز آخر أو تثبيت سابق</string>
+    <string name="cloud_disconnect">إلغاء الربط</string>
+    <string name="cloud_disconnect_hint">تبقى النسخ الاحتياطية في السحابة محفوظة</string>
+    <string name="cloud_now_connected">تم الربط.</string>
+    <string name="cloud_not_connected">تعذّر الربط.</string>
+    <string name="cloud_nothing_to_save">لا يوجد ما يمكن نسخه بعد.</string>
+    <string name="cloud_saved">تم حفظ النسخة الاحتياطية.</string>
+    <string name="cloud_not_saved">تعذّر حفظ النسخة الاحتياطية. تحقّق من اتصالك بالإنترنت.</string>
+    <string name="cloud_no_backups">لا توجد نسخ احتياطية في السحابة بعد.</string>
+    <string name="cloud_not_read">تعذّر تحميل النسخ الاحتياطية. تحقّق من اتصالك بالإنترنت.</string>
+    <string name="cloud_no_play_services">يتطلب Google Drive خدمات Google Play.</string>
+    <plurals name="count_entries">
+        <item quantity="zero">%d معاملة</item>
+        <item quantity="one">معاملة واحدة</item>
+        <item quantity="two">معاملتان</item>
+        <item quantity="few">%d معاملات</item>
+        <item quantity="many">%d معاملة</item>
+        <item quantity="other">%d معاملة</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="zero">%d صورة</item>
+        <item quantity="one">صورة واحدة</item>
+        <item quantity="two">صورتان</item>
+        <item quantity="few">%d صور</item>
+        <item quantity="many">%d صورة</item>
+        <item quantity="other">%d صورة</item>
+    </plurals>
+</resources>

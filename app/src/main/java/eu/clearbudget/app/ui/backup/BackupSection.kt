@@ -53,6 +53,7 @@ import eu.clearbudget.app.data.BackupCrypto
 import eu.clearbudget.app.data.BackupSummary
 import eu.clearbudget.app.data.backupFileName
 import eu.clearbudget.app.ui.currentLocale
+import eu.clearbudget.app.ui.inDigitsOf
 import eu.clearbudget.app.ui.theme.clearColors
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -221,7 +222,7 @@ private fun PasswordField(
 
 @Composable
 private fun ConfirmDialog(summary: BackupSummary, onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    val day = summary.createdOn.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(currentLocale()))
+    val day = summary.createdOn.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(currentLocale()).inDigitsOf(currentLocale()))
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_confirm_title)) },

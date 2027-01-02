@@ -11,7 +11,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class LanguageTest : AppTest() {
     @Test fun anUntranslatedLanguageIsEnglishWithItsOwnAmounts() {
-        show(override = DeviceConfigurationOverride.Locales(LocaleList("fr-FR")))
+        show(override = DeviceConfigurationOverride.Locales(LocaleList("sv-SE")))
         waitFor("Groceries")
         listOf("1", "2", "Decimal point", "5", "0").forEach(::tap)
         tap("Save 12,50\u00a0€ as Groceries")

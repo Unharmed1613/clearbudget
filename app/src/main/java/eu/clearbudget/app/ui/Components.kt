@@ -96,6 +96,10 @@ fun KindSwitch(kind: Kind, onKind: (Kind) -> Unit, modifier: Modifier = Modifier
                 onClick = { onKind(option) },
                 shape = SegmentedButtonDefaults.itemShape(index, Kind.entries.size),
                 modifier = Modifier.heightIn(min = 48.dp),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    activeContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                ),
             ) { Text(stringResource(if (option == Kind.EXPENSE) R.string.expenses else R.string.incomes)) }
         }
     }

@@ -74,7 +74,7 @@ fun FilterSheet(
     val scope = rememberCoroutineScope()
     var rangeDialog by rememberSaveable { mutableStateOf(false) }
     val dates = rememberDateFormats()
-    ModalBottomSheet(onDismissRequest = onClose, sheetState = sheet, containerColor = clearColors.raised) {
+    ModalBottomSheet(onDismissRequest = onClose, sheetState = sheet) {
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
             Heading(stringResource(R.string.period))
             Column(Modifier.selectableGroup()) {

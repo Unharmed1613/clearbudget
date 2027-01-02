@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">Opsi lainnya</string>
+    <string name="back">Kembali</string>
+    <string name="save">Simpan</string>
+    <string name="ok">Oke</string>
+    <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="undo">Urungkan</string>
+    <string name="save_failed">Tidak dapat disimpan. Tidak ada yang diubah.</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">Catat</string>
+    <string name="tab_entries">Transaksi</string>
+    <string name="tab_overview">Ringkasan</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">%s dibelanjakan bulan ini</string>
+    <string name="enter_amount_first">Masukkan jumlahnya dulu</string>
+    <string name="choose_category">Pilih kategori</string>
+    <string name="saved_as">%1$s disimpan sebagai %2$s</string>
+    <string name="saved_left">%1$s disimpan. %2$s: sisa %3$s</string>
+    <string name="saved_over">%1$s disimpan. %2$s: lebih %3$s dari anggaran</string>
+    <string name="save_as_spoken">Simpan %1$s sebagai %2$s</string>
+    <string name="today">Hari ini</string>
+    <string name="yesterday">Kemarin</string>
+    <string name="expense">Pengeluaran</string>
+    <string name="income">Pemasukan</string>
+    <string name="note">Catatan</string>
+    <string name="change_date">Ubah tanggal</string>
+    <string name="change_note">Ubah catatan</string>
+    <string name="switch_to_income">Beralih ke pemasukan</string>
+    <string name="switch_to_expense">Beralih ke pengeluaran</string>
+    <string name="key_decimal">Koma desimal</string>
+    <string name="key_backspace">Hapus angka terakhir</string>
+    <string name="key_clear">Kosongkan jumlah</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">Bahan makanan</string>
+    <string name="category_eating_out">Makan di luar</string>
+    <string name="category_housing">Rumah</string>
+    <string name="category_transport">Transportasi</string>
+    <string name="category_shopping">Belanja</string>
+    <string name="category_leisure">Hiburan</string>
+    <string name="category_health">Kesehatan</string>
+    <string name="category_insurance">Asuransi</string>
+    <string name="category_subscriptions">Langganan</string>
+    <string name="category_expense_other">Lainnya</string>
+    <string name="category_salary">Gaji</string>
+    <string name="category_gift">Hadiah</string>
+    <string name="category_income_other">Lainnya</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">Hijau</string>
+    <string name="color_orange">Oranye</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_teal">Hijau kebiruan</string>
+    <string name="color_violet">Ungu</string>
+    <string name="color_pink">Merah muda</string>
+    <string name="color_red">Merah</string>
+    <string name="color_indigo">Nila</string>
+    <string name="color_ochre">Oker</string>
+    <string name="color_grey">Abu-abu</string>
+    <string name="color_olive">Hijau zaitun</string>
+    <string name="color_brown">Cokelat</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">Keranjang belanja</string>
+    <string name="symbol_cutlery">Alat makan</string>
+    <string name="symbol_home">Rumah</string>
+    <string name="symbol_bus">Bus</string>
+    <string name="symbol_bag">Tas belanja</string>
+    <string name="symbol_ticket">Tiket</string>
+    <string name="symbol_heart">Hati</string>
+    <string name="symbol_umbrella">Payung</string>
+    <string name="symbol_cycle">Panah melingkar</string>
+    <string name="symbol_dots">Tiga titik</string>
+    <string name="symbol_banknote">Uang kertas</string>
+    <string name="symbol_gift">Kado</string>
+    <string name="symbol_car">Mobil</string>
+    <string name="symbol_fuel">Pompa bensin</string>
+    <string name="symbol_phone">Ponsel</string>
+    <string name="symbol_book">Buku</string>
+    <string name="symbol_child">Anak</string>
+    <string name="symbol_pet">Jejak kaki hewan</string>
+    <string name="symbol_plane">Pesawat</string>
+    <string name="symbol_sport">Dumbel</string>
+    <string name="symbol_music">Not musik</string>
+    <string name="symbol_tools">Kunci pas</string>
+    <string name="symbol_coffee">Cangkir kopi</string>
+    <string name="symbol_bank">Bank</string>
+
+    <!-- Entries -->
+    <string name="no_entries">Belum ada transaksi</string>
+    <string name="entry_deleted">Transaksi dihapus</string>
+    <string name="edit_entry">Ubah transaksi</string>
+
+    <!-- Search and filter -->
+    <string name="search">Cari</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="filter">Filter</string>
+    <string name="filter_active">Filter aktif</string>
+    <string name="reset">Reset</string>
+    <string name="nothing_found">Tidak ada yang ditemukan</string>
+    <string name="period">Periode</string>
+    <string name="period_all">Semua</string>
+    <string name="period_this_month">Bulan ini</string>
+    <string name="period_last_month">Bulan lalu</string>
+    <string name="period_range">Pilih periode sendiri</string>
+    <string name="sum_expenses">Pengeluaran: %s</string>
+    <string name="sum_income">Pemasukan: %s</string>
+    <string name="done">Selesai</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Bulan sebelumnya</string>
+    <string name="next_month">Bulan berikutnya</string>
+    <string name="no_entries_in_month">Tidak ada transaksi di bulan ini</string>
+    <string name="show_entries">Lihat transaksi</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">Kategori</string>
+    <string name="expenses">Pengeluaran</string>
+    <string name="incomes">Pemasukan</string>
+    <string name="new_category">Kategori baru</string>
+    <string name="edit_category">Ubah kategori</string>
+    <string name="category_name">Nama</string>
+    <string name="enter_name">Masukkan nama</string>
+    <string name="color">Warna</string>
+    <string name="symbol">Simbol</string>
+    <string name="move_up">Pindahkan %s ke atas</string>
+    <string name="move_down">Pindahkan %s ke bawah</string>
+    <string name="move_entries_to">Pindahkan transaksinya ke</string>
+    <string name="last_category">Minimal satu kategori harus tetap ada</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">Anggaran</string>
+    <string name="budget_left">Sisa %s</string>
+    <string name="budget_over">Lebih %s dari anggaran</string>
+    <string name="budget_left_of">Sisa %1$s dari %2$s</string>
+    <string name="budget_over_of">Lebih %1$s dari anggaran %2$s</string>
+    <string name="total_budget">Anggaran total</string>
+    <string name="no_budget">Tanpa anggaran</string>
+    <string name="budget_title">Anggaran: %s</string>
+    <string name="delete_budget">Hapus anggaran</string>
+    <string name="budgets_from_now">Anggaran bersifat opsional dan berlaku mulai bulan ini. Bulan-bulan sebelumnya tidak berubah.</string>
+    <string name="budgets_exceed_total">Jumlah anggaran kategori %1$s, lebih besar dari anggaran total.</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="other">%d jatuh tempo</item>
+    </plurals>
+    <string name="show_due">Lihat transaksi jatuh tempo</string>
+    <string name="due_title">Jatuh tempo</string>
+    <string name="nothing_due">Tidak ada yang jatuh tempo</string>
+    <string name="due_add">Catat</string>
+    <string name="due_change">Ubah</string>
+    <string name="due_skip">Lewati</string>
+    <string name="due_skipped">%s dilewati</string>
+    <string name="add_due_entry">Catat transaksi jatuh tempo</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">Transaksi rutin</string>
+    <string name="no_recurring">Belum ada transaksi rutin. Tambahkan sewa, gaji, atau asuransi sekali saja, lalu konfirmasi setiap kali jatuh tempo.</string>
+    <string name="new_recurring">Transaksi rutin baru</string>
+    <string name="edit_recurring">Ubah transaksi rutin</string>
+    <string name="recurring_deleted">%s dihapus</string>
+    <string name="recurring_line">%1$s, berikutnya %2$s</string>
+    <string name="next_due">Berikutnya: %s</string>
+    <string name="change_name">Ubah nama</string>
+    <string name="change_interval">Ubah interval</string>
+    <string name="interval">Interval</string>
+    <string name="interval_weekly">Setiap minggu</string>
+    <string name="interval_monthly">Setiap bulan</string>
+    <string name="interval_quarterly">Setiap tiga bulan</string>
+    <string name="interval_half_yearly">Setiap enam bulan</string>
+    <string name="interval_yearly">Setiap tahun</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">Notifikasi</string>
+    <string name="remind_when_due">Ingatkan saya saat ada yang jatuh tempo</string>
+    <string name="remind_detail">Sekitar pukul 9 pagi</string>
+    <string name="notifications_blocked">Android memblokir notifikasi dari clearbudget. Ketuk untuk mengizinkannya.</string>
+    <string name="reminder_channel">Transaksi jatuh tempo</string>
+    <string name="reminder_one">%s jatuh tempo</string>
+    <plurals name="reminder_many">
+        <item quantity="other">%d transaksi jatuh tempo</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">Setelan</string>
+    <string name="settings_saving">Menyimpan transaksi</string>
+    <string name="save_on_tap">Langsung saat mengetuk kategori</string>
+    <string name="save_with_button">Pilih kategori, lalu ketuk Simpan</string>
+    <string name="settings_currency">Mata uang</string>
+    <string name="currency_fixed">Tidak bisa diubah karena sudah ada jumlah yang tersimpan</string>
+    <string name="search_currency">Cari mata uang</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="appearance_system">Sama seperti ponsel</string>
+    <string name="appearance_light">Terang</string>
+    <string name="appearance_dark">Gelap</string>
+
+    <!-- Photos -->
+    <string name="photo">Foto</string>
+    <string name="photo_missing">Foto tidak tersedia</string>
+    <string name="add_photo">Tambahkan foto</string>
+    <string name="show_photo">Lihat foto</string>
+    <string name="take_photo">Ambil foto</string>
+    <string name="pick_photo">Dari galeri</string>
+    <string name="replace_photo">Ganti</string>
+    <string name="remove_photo">Hapus</string>
+    <string name="reading_photo">Menyiapkan foto …</string>
+    <string name="photo_failed">Gambar ini tidak dapat dibaca.</string>
+    <string name="settings_photos">Foto</string>
+    <string name="photos_in_gallery">Tampilkan juga di galeri</string>
+    <string name="photos_in_gallery_detail">Salinan di Pictures/clearbudget. Aplikasi lain dan pencadangan foto dapat melihatnya.</string>
+    <string name="no_camera">Aplikasi kamera tidak ditemukan.</string>
+    <string name="close">Tutup</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">Cadangan</string>
+    <string name="backup_write">Cadangkan</string>
+    <string name="backup_write_detail">Semuanya dalam satu file, termasuk foto</string>
+    <string name="backup_restore">Pulihkan</string>
+    <string name="backup_restore_detail">Mengganti semua isi aplikasi ini</string>
+    <string name="backup_encrypt">Enkripsi dengan sandi</string>
+    <string name="backup_password_hint">Tanpa sandi, tidak ada yang bisa membuka cadangan ini, termasuk kami. Simpan sandi di tempat yang aman.</string>
+    <string name="backup_plain_hint">Siapa pun yang memiliki file ini dapat membaca transaksi Anda.</string>
+    <string name="password">Sandi</string>
+    <string name="password_repeat">Ulangi sandi</string>
+    <string name="password_show">Tampilkan sandi</string>
+    <string name="password_hide">Sembunyikan sandi</string>
+    <plurals name="password_short">
+        <item quantity="other">Minimal %d karakter</item>
+    </plurals>
+    <string name="password_differs">Sandi tidak sama</string>
+    <string name="password_wrong">Sandi salah atau file rusak</string>
+    <string name="backup_working">Harap tunggu …</string>
+    <string name="backup_written">Cadangan disimpan dan diperiksa: %1$s, %2$s</string>
+    <string name="backup_confirm_title">Ganti semuanya?</string>
+    <string name="backup_confirm">Cadangan tanggal %1$s berisi %2$s dan %3$s. Semua yang sekarang ada di aplikasi akan dihapus.</string>
+    <string name="backup_restored">%1$s dan %2$s dipulihkan</string>
+    <string name="backup_failed">Cadangan tidak dapat disimpan. Apakah ruang penyimpanan cukup?</string>
+    <string name="backup_lost_password">Aplikasi sempat ditutup. Silakan mulai pencadangan lagi.</string>
+    <string name="restore_failed">Pemulihan gagal.</string>
+    <string name="restore_unfinished">Pemulihan belum selesai.</string>
+    <string name="continue_action">Lanjutkan</string>
+    <string name="no_file_dialog">Ponsel ini tidak memiliki aplikasi untuk memilih file.</string>
+    <string name="backup_damaged">Cadangan ini rusak. Tidak ada yang diubah.</string>
+    <string name="backup_too_new">Cadangan ini berasal dari versi clearbudget yang lebih baru. Silakan perbarui aplikasi.</string>
+    <string name="backup_unknown">Ini bukan cadangan clearbudget.</string>
+    <string name="google_backup">Cadangan Google</string>
+    <string name="google_backup_hint">Android mencadangkan transaksi dan setelan ke Google, tanpa foto, jika pencadangan aktif di ponsel Anda. Menonaktifkan opsi ini tidak langsung menghapus salinan yang sudah ada.</string>
+    <string name="cloud_backup">Cadangan cloud</string>
+    <string name="cloud_backup_hint">Mencadangkan ke akun Anda sendiri setelah ada perubahan dan menyimpan 3 hari terakhir. Jika fotonya banyak, sekali sehari dan hanya lewat Wi-Fi.</string>
+    <string name="cloud_connect">Hubungkan %1$s</string>
+    <string name="cloud_connected">Terhubung: %1$s</string>
+    <string name="cloud_encrypted">Dienkripsi dengan sandi Anda</string>
+    <string name="cloud_plain">Tidak dienkripsi</string>
+    <string name="cloud_saved_at">Cadangan terakhir: %1$s</string>
+    <string name="cloud_never_saved">Belum ada cadangan</string>
+    <string name="cloud_failed">Upaya terakhir gagal. Aplikasi akan mencoba lagi.</string>
+    <string name="cloud_signed_out">Koneksi sudah berakhir. Silakan login lagi.</string>
+    <string name="cloud_sign_in_again">Login lagi</string>
+    <string name="cloud_save_now">Cadangkan sekarang</string>
+    <string name="cloud_restore">Pulihkan dari cloud</string>
+    <string name="cloud_choose">Cadangan yang mana?</string>
+    <string name="cloud_this_device">Perangkat ini</string>
+    <string name="cloud_other_device">Perangkat lain atau instalasi sebelumnya</string>
+    <string name="cloud_disconnect">Putuskan koneksi</string>
+    <string name="cloud_disconnect_hint">Cadangan di cloud tetap disimpan</string>
+    <string name="cloud_now_connected">Terhubung.</string>
+    <string name="cloud_not_connected">Tidak dapat terhubung.</string>
+    <string name="cloud_nothing_to_save">Belum ada yang perlu dicadangkan.</string>
+    <string name="cloud_saved">Cadangan disimpan.</string>
+    <string name="cloud_not_saved">Cadangan tidak dapat disimpan. Periksa koneksi internet Anda.</string>
+    <string name="cloud_no_backups">Belum ada cadangan di cloud.</string>
+    <string name="cloud_not_read">Cadangan tidak dapat dimuat. Periksa koneksi internet Anda.</string>
+    <string name="cloud_no_play_services">Google Drive memerlukan layanan Google Play.</string>
+    <plurals name="count_entries">
+        <item quantity="other">%d transaksi</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="other">%d foto</item>
+    </plurals>
+</resources>

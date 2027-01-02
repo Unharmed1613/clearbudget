@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">Більше</string>
+    <string name="back">Назад</string>
+    <string name="save">Зберегти</string>
+    <string name="ok">ОК</string>
+    <string name="cancel">Скасувати</string>
+    <string name="delete">Видалити</string>
+    <string name="undo">Відмінити</string>
+    <string name="save_failed">Не вдалося зберегти. Нічого не змінено.</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">Додати</string>
+    <string name="tab_entries">Записи</string>
+    <string name="tab_overview">Огляд</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">Цього місяця витрачено %s</string>
+    <string name="enter_amount_first">Спочатку введіть суму</string>
+    <string name="choose_category">Виберіть категорію</string>
+    <string name="saved_as">Збережено: %1$s у «%2$s»</string>
+    <string name="saved_left">Збережено: %1$s. %2$s: залишилося %3$s</string>
+    <string name="saved_over">Збережено: %1$s. %2$s: %3$s понад бюджет</string>
+    <string name="save_as_spoken">Зберегти %1$s у «%2$s»</string>
+    <string name="today">Сьогодні</string>
+    <string name="yesterday">Учора</string>
+    <string name="expense">Витрата</string>
+    <string name="income">Дохід</string>
+    <string name="note">Нотатка</string>
+    <string name="change_date">Змінити дату</string>
+    <string name="change_note">Змінити нотатку</string>
+    <string name="switch_to_income">Перемкнути на дохід</string>
+    <string name="switch_to_expense">Перемкнути на витрату</string>
+    <string name="key_decimal">Кома</string>
+    <string name="key_backspace">Видалити останню цифру</string>
+    <string name="key_clear">Очистити суму</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">Продукти</string>
+    <string name="category_eating_out">Кафе</string>
+    <string name="category_housing">Житло</string>
+    <string name="category_transport">Транспорт</string>
+    <string name="category_shopping">Покупки</string>
+    <string name="category_leisure">Дозвілля</string>
+    <string name="category_health">Здоров’я</string>
+    <string name="category_insurance">Страхування</string>
+    <string name="category_subscriptions">Підписки</string>
+    <string name="category_expense_other">Інше</string>
+    <string name="category_salary">Зарплата</string>
+    <string name="category_gift">Подарунок</string>
+    <string name="category_income_other">Інше</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">Зелений</string>
+    <string name="color_orange">Помаранчевий</string>
+    <string name="color_blue">Синій</string>
+    <string name="color_teal">Бірюзовий</string>
+    <string name="color_violet">Фіолетовий</string>
+    <string name="color_pink">Рожевий</string>
+    <string name="color_red">Червоний</string>
+    <string name="color_indigo">Індиго</string>
+    <string name="color_ochre">Вохра</string>
+    <string name="color_grey">Сірий</string>
+    <string name="color_olive">Оливковий</string>
+    <string name="color_brown">Коричневий</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">Кошик для покупок</string>
+    <string name="symbol_cutlery">Столові прибори</string>
+    <string name="symbol_home">Будинок</string>
+    <string name="symbol_bus">Автобус</string>
+    <string name="symbol_bag">Сумка для покупок</string>
+    <string name="symbol_ticket">Квиток</string>
+    <string name="symbol_heart">Серце</string>
+    <string name="symbol_umbrella">Парасолька</string>
+    <string name="symbol_cycle">Колові стрілки</string>
+    <string name="symbol_dots">Три крапки</string>
+    <string name="symbol_banknote">Банкнота</string>
+    <string name="symbol_gift">Подарунок</string>
+    <string name="symbol_car">Автомобіль</string>
+    <string name="symbol_fuel">Бензоколонка</string>
+    <string name="symbol_phone">Телефон</string>
+    <string name="symbol_book">Книга</string>
+    <string name="symbol_child">Дитина</string>
+    <string name="symbol_pet">Лапа</string>
+    <string name="symbol_plane">Літак</string>
+    <string name="symbol_sport">Гантель</string>
+    <string name="symbol_music">Нота</string>
+    <string name="symbol_tools">Гайковий ключ</string>
+    <string name="symbol_coffee">Чашка кави</string>
+    <string name="symbol_bank">Банк</string>
+
+    <!-- Entries -->
+    <string name="no_entries">Записів поки немає</string>
+    <string name="entry_deleted">Запис видалено</string>
+    <string name="edit_entry">Змінити запис</string>
+
+    <!-- Search and filter -->
+    <string name="search">Пошук</string>
+    <string name="clear_search">Очистити пошук</string>
+    <string name="filter">Фільтр</string>
+    <string name="filter_active">Фільтр увімкнено</string>
+    <string name="reset">Скинути</string>
+    <string name="nothing_found">Нічого не знайдено</string>
+    <string name="period">Період</string>
+    <string name="period_all">Увесь час</string>
+    <string name="period_this_month">Цей місяць</string>
+    <string name="period_last_month">Минулий місяць</string>
+    <string name="period_range">Власний період</string>
+    <string name="sum_expenses">Витрати: %s</string>
+    <string name="sum_income">Доходи: %s</string>
+    <string name="done">Готово</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Попередній місяць</string>
+    <string name="next_month">Наступний місяць</string>
+    <string name="no_entries_in_month">Цього місяця записів немає</string>
+    <string name="show_entries">Показати записи</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">Категорії</string>
+    <string name="expenses">Витрати</string>
+    <string name="incomes">Доходи</string>
+    <string name="new_category">Нова категорія</string>
+    <string name="edit_category">Змінити категорію</string>
+    <string name="category_name">Назва</string>
+    <string name="enter_name">Введіть назву</string>
+    <string name="color">Колір</string>
+    <string name="symbol">Значок</string>
+    <string name="move_up">Перемістити «%s» вгору</string>
+    <string name="move_down">Перемістити «%s» вниз</string>
+    <string name="move_entries_to">Куди перенести записи</string>
+    <string name="last_category">Має залишитися принаймні одна категорія</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">Бюджети</string>
+    <string name="budget_left">Залишилося %s</string>
+    <string name="budget_over">%s понад бюджет</string>
+    <string name="budget_left_of">Залишилося %1$s із %2$s</string>
+    <string name="budget_over_of">%1$s понад бюджет %2$s</string>
+    <string name="total_budget">Загальний бюджет</string>
+    <string name="no_budget">Без бюджету</string>
+    <string name="budget_title">Бюджет: %s</string>
+    <string name="delete_budget">Прибрати бюджет</string>
+    <string name="budgets_from_now">Бюджети задавати необов’язково. Вони діють від цього місяця, попередні місяці не змінюються.</string>
+    <string name="budgets_exceed_total">Бюджети категорій разом становлять %1$s, це більше за загальний бюджет.</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="one">%d очікує</item>
+        <item quantity="few">%d очікують</item>
+        <item quantity="many">%d очікують</item>
+        <item quantity="other">%d очікують</item>
+    </plurals>
+    <string name="show_due">Показати записи, що очікують</string>
+    <string name="due_title">Очікують</string>
+    <string name="nothing_due">Нічого не очікує</string>
+    <string name="due_add">Додати</string>
+    <string name="due_change">Змінити</string>
+    <string name="due_skip">Пропустити</string>
+    <string name="due_skipped">Пропущено: %s</string>
+    <string name="add_due_entry">Додати запис, що очікує</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">Регулярні записи</string>
+    <string name="no_recurring">Регулярних записів поки немає. Один раз додайте оренду, зарплату чи страхування, а потім просто підтверджуйте їх у строк.</string>
+    <string name="new_recurring">Новий регулярний запис</string>
+    <string name="edit_recurring">Змінити регулярний запис</string>
+    <string name="recurring_deleted">Видалено: %s</string>
+    <string name="recurring_line">%1$s, наступний %2$s</string>
+    <string name="next_due">Наступний: %s</string>
+    <string name="change_name">Змінити назву</string>
+    <string name="change_interval">Змінити періодичність</string>
+    <string name="interval">Періодичність</string>
+    <string name="interval_weekly">Щотижня</string>
+    <string name="interval_monthly">Щомісяця</string>
+    <string name="interval_quarterly">Щокварталу</string>
+    <string name="interval_half_yearly">Щопівроку</string>
+    <string name="interval_yearly">Щороку</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">Сповіщення</string>
+    <string name="remind_when_due">Нагадувати, коли настає строк</string>
+    <string name="remind_detail">Уранці, близько 9-ї години</string>
+    <string name="notifications_blocked">Android блокує сповіщення від clearbudget. Натисніть, щоб дозволити їх.</string>
+    <string name="reminder_channel">Записи, що очікують</string>
+    <string name="reminder_one">Час внести: %s</string>
+    <plurals name="reminder_many">
+        <item quantity="one">%d запис чекає на підтвердження</item>
+        <item quantity="few">%d записи чекають на підтвердження</item>
+        <item quantity="many">%d записів чекають на підтвердження</item>
+        <item quantity="other">%d запису чекають на підтвердження</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">Налаштування</string>
+    <string name="settings_saving">Збереження запису</string>
+    <string name="save_on_tap">Одразу після натискання на категорію</string>
+    <string name="save_with_button">Окремою кнопкою після вибору категорії</string>
+    <string name="settings_currency">Валюта</string>
+    <string name="currency_fixed">Змінити не можна: уже є збережені суми</string>
+    <string name="search_currency">Знайти валюту</string>
+    <string name="settings_appearance">Тема</string>
+    <string name="appearance_system">Як на телефоні</string>
+    <string name="appearance_light">Світла</string>
+    <string name="appearance_dark">Темна</string>
+
+    <!-- Photos -->
+    <string name="photo">Фото</string>
+    <string name="photo_missing">Фото недоступне</string>
+    <string name="add_photo">Додати фото</string>
+    <string name="show_photo">Показати фото</string>
+    <string name="take_photo">Зробити фото</string>
+    <string name="pick_photo">З галереї</string>
+    <string name="replace_photo">Замінити</string>
+    <string name="remove_photo">Прибрати</string>
+    <string name="reading_photo">Фото обробляється…</string>
+    <string name="photo_failed">Не вдалося прочитати це зображення.</string>
+    <string name="settings_photos">Фото</string>
+    <string name="photos_in_gallery">Показувати й у галереї</string>
+    <string name="photos_in_gallery_detail">Копії в папці Pictures/clearbudget. Їх бачать інші застосунки та сервіси резервного копіювання фото.</string>
+    <string name="no_camera">Застосунок камери не знайдено.</string>
+    <string name="close">Закрити</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">Резервна копія</string>
+    <string name="backup_write">Створити копію</string>
+    <string name="backup_write_detail">Усе в одному файлі, разом із фото</string>
+    <string name="backup_restore">Відновити</string>
+    <string name="backup_restore_detail">Замінить усе в цьому застосунку</string>
+    <string name="backup_encrypt">Зашифрувати паролем</string>
+    <string name="backup_password_hint">Без пароля копію не відкриє ніхто, навіть ми. Зберігайте його в надійному місці.</string>
+    <string name="backup_plain_hint">Кожен, хто має файл, зможе прочитати ваші записи.</string>
+    <string name="password">Пароль</string>
+    <string name="password_repeat">Повторіть пароль</string>
+    <string name="password_show">Показати пароль</string>
+    <string name="password_hide">Приховати пароль</string>
+    <plurals name="password_short">
+        <item quantity="one">Щонайменше %d символ</item>
+        <item quantity="few">Щонайменше %d символи</item>
+        <item quantity="many">Щонайменше %d символів</item>
+        <item quantity="other">Щонайменше %d символу</item>
+    </plurals>
+    <string name="password_differs">Паролі не збігаються</string>
+    <string name="password_wrong">Неправильний пароль або файл пошкоджено</string>
+    <string name="backup_working">Зачекайте…</string>
+    <string name="backup_written">Копію збережено й перевірено: %1$s, %2$s</string>
+    <string name="backup_confirm_title">Замінити все?</string>
+    <string name="backup_confirm">У копії від %1$s: %2$s і %3$s. Усе, що зараз є в застосунку, буде видалено.</string>
+    <string name="backup_restored">Відновлено: %1$s і %2$s</string>
+    <string name="backup_failed">Не вдалося зберегти копію. Чи достатньо місця?</string>
+    <string name="backup_lost_password">Застосунок закрився в процесі. Почніть створення копії ще раз.</string>
+    <string name="restore_failed">Не вдалося відновити дані.</string>
+    <string name="restore_unfinished">Відновлення ще не завершено.</string>
+    <string name="continue_action">Продовжити</string>
+    <string name="no_file_dialog">На цьому телефоні немає застосунку для вибору файлів.</string>
+    <string name="backup_damaged">Ця копія пошкоджена. Нічого не змінено.</string>
+    <string name="backup_too_new">Цю копію створено в новішій версії clearbudget. Оновіть застосунок.</string>
+    <string name="backup_unknown">Це не резервна копія clearbudget.</string>
+    <string name="google_backup">Резервна копія Google</string>
+    <string name="google_backup_hint">Android зберігає записи й налаштування в Google, без фото, якщо на телефоні ввімкнено резервне копіювання. Після вимкнення вже створена копія видаляється не одразу.</string>
+    <string name="cloud_backup">Копія у хмарі</string>
+    <string name="cloud_backup_hint">Після змін зберігає копію у ваш обліковий запис і тримає останні 3 дні. Якщо фото багато, то раз на день і лише через Wi-Fi.</string>
+    <string name="cloud_connect">Підключити %1$s</string>
+    <string name="cloud_connected">Підключено: %1$s</string>
+    <string name="cloud_encrypted">Зашифровано вашим паролем</string>
+    <string name="cloud_plain">Не зашифровано</string>
+    <string name="cloud_saved_at">Остання копія: %1$s</string>
+    <string name="cloud_never_saved">Копій поки немає</string>
+    <string name="cloud_failed">Остання спроба не вдалася. Застосунок спробує ще раз.</string>
+    <string name="cloud_signed_out">Термін підключення минув. Увійдіть знову.</string>
+    <string name="cloud_sign_in_again">Увійти знову</string>
+    <string name="cloud_save_now">Створити копію зараз</string>
+    <string name="cloud_restore">Відновити з хмари</string>
+    <string name="cloud_choose">Яку копію?</string>
+    <string name="cloud_this_device">Цей пристрій</string>
+    <string name="cloud_other_device">Інший пристрій або попереднє встановлення</string>
+    <string name="cloud_disconnect">Від’єднати</string>
+    <string name="cloud_disconnect_hint">Копії у хмарі збережуться</string>
+    <string name="cloud_now_connected">Підключено.</string>
+    <string name="cloud_not_connected">Не вдалося підключитися.</string>
+    <string name="cloud_nothing_to_save">Зберігати поки нічого.</string>
+    <string name="cloud_saved">Копію збережено.</string>
+    <string name="cloud_not_saved">Не вдалося зберегти копію. Перевірте підключення до інтернету.</string>
+    <string name="cloud_no_backups">У хмарі поки немає копій.</string>
+    <string name="cloud_not_read">Не вдалося завантажити копії. Перевірте підключення до інтернету.</string>
+    <string name="cloud_no_play_services">Для Google Drive потрібні сервіси Google Play.</string>
+    <plurals name="count_entries">
+        <item quantity="one">%d запис</item>
+        <item quantity="few">%d записи</item>
+        <item quantity="many">%d записів</item>
+        <item quantity="other">%d запису</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="one">%d фото</item>
+        <item quantity="few">%d фото</item>
+        <item quantity="many">%d фото</item>
+        <item quantity="other">%d фото</item>
+    </plurals>
+</resources>

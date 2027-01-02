@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Window background before Compose draws: clear-design role "page". -->
-    <color name="page">#EAF2F8</color>
+    <!-- Window background before Compose draws: background of ClearScheme.kt. -->
+    <color name="page">#F7F9FB</color>
 </resources>

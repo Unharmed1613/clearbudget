@@ -95,7 +95,7 @@ private fun BudgetRow(name: String, category: Category?, budget: Long?, money: M
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(c.raised)
+            .background(c.card)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 56.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp),

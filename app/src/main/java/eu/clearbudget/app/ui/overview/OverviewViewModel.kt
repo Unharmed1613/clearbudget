@@ -8,6 +8,7 @@ import eu.clearbudget.app.core.BudgetMonth
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.MONTH_START
 import eu.clearbudget.app.core.OverviewRow
+import eu.clearbudget.app.core.Today
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.core.next
 import eu.clearbudget.app.core.overviewRows
@@ -43,7 +44,7 @@ data class OverviewData(
 class OverviewViewModel(application: Application, private val handle: SavedStateHandle) : AndroidViewModel(application) {
     private val repository = BudgetRepository(BudgetDb.shared(application))
 
-    private val today = MutableStateFlow(LocalDate.now())
+    private val today = MutableStateFlow(Today.date())
 
     /** First day of the chosen month; null = the current one, so it stays right when a new month begins. */
     private val chosenStart = handle.getStateFlow<String?>(MONTH, null)

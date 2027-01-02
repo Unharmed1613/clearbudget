@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">更多選項</string>
+    <string name="back">返回</string>
+    <string name="save">儲存</string>
+    <string name="ok">確定</string>
+    <string name="cancel">取消</string>
+    <string name="delete">刪除</string>
+    <string name="undo">復原</string>
+    <string name="save_failed">無法儲存，未做任何變更。</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">記帳</string>
+    <string name="tab_entries">帳目</string>
+    <string name="tab_overview">總覽</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">本月已支出 %s</string>
+    <string name="enter_amount_first">請先輸入金額</string>
+    <string name="choose_category">選擇類別</string>
+    <string name="saved_as">已將 %1$s 記入「%2$s」</string>
+    <string name="saved_left">已儲存 %1$s。%2$s：剩餘 %3$s</string>
+    <string name="saved_over">已儲存 %1$s。%2$s：超出預算 %3$s</string>
+    <string name="save_as_spoken">將 %1$s 記入「%2$s」</string>
+    <string name="today">今天</string>
+    <string name="yesterday">昨天</string>
+    <string name="expense">支出</string>
+    <string name="income">收入</string>
+    <string name="note">備註</string>
+    <string name="change_date">變更日期</string>
+    <string name="change_note">變更備註</string>
+    <string name="switch_to_income">切換為收入</string>
+    <string name="switch_to_expense">切換為支出</string>
+    <string name="key_decimal">小數點</string>
+    <string name="key_backspace">刪除最後一位數</string>
+    <string name="key_clear">清除金額</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">買菜</string>
+    <string name="category_eating_out">外食</string>
+    <string name="category_housing">居住</string>
+    <string name="category_transport">交通</string>
+    <string name="category_shopping">購物</string>
+    <string name="category_leisure">休閒娛樂</string>
+    <string name="category_health">醫療保健</string>
+    <string name="category_insurance">保險</string>
+    <string name="category_subscriptions">訂閱</string>
+    <string name="category_expense_other">其他</string>
+    <string name="category_salary">薪水</string>
+    <string name="category_gift">禮金</string>
+    <string name="category_income_other">其他</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">綠色</string>
+    <string name="color_orange">橘色</string>
+    <string name="color_blue">藍色</string>
+    <string name="color_teal">藍綠色</string>
+    <string name="color_violet">紫色</string>
+    <string name="color_pink">粉紅色</string>
+    <string name="color_red">紅色</string>
+    <string name="color_indigo">靛藍色</string>
+    <string name="color_ochre">赭色</string>
+    <string name="color_grey">灰色</string>
+    <string name="color_olive">橄欖色</string>
+    <string name="color_brown">棕色</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">購物籃</string>
+    <string name="symbol_cutlery">餐具</string>
+    <string name="symbol_home">房子</string>
+    <string name="symbol_bus">公車</string>
+    <string name="symbol_bag">購物袋</string>
+    <string name="symbol_ticket">票券</string>
+    <string name="symbol_heart">愛心</string>
+    <string name="symbol_umbrella">雨傘</string>
+    <string name="symbol_cycle">循環箭頭</string>
+    <string name="symbol_dots">三個點</string>
+    <string name="symbol_banknote">鈔票</string>
+    <string name="symbol_gift">禮物</string>
+    <string name="symbol_car">汽車</string>
+    <string name="symbol_fuel">加油機</string>
+    <string name="symbol_phone">手機</string>
+    <string name="symbol_book">書本</string>
+    <string name="symbol_child">小孩</string>
+    <string name="symbol_pet">腳掌</string>
+    <string name="symbol_plane">飛機</string>
+    <string name="symbol_sport">啞鈴</string>
+    <string name="symbol_music">音符</string>
+    <string name="symbol_tools">扳手</string>
+    <string name="symbol_coffee">咖啡杯</string>
+    <string name="symbol_bank">銀行</string>
+
+    <!-- Entries -->
+    <string name="no_entries">還沒有帳目</string>
+    <string name="entry_deleted">已刪除帳目</string>
+    <string name="edit_entry">編輯帳目</string>
+
+    <!-- Search and filter -->
+    <string name="search">搜尋</string>
+    <string name="clear_search">清除搜尋</string>
+    <string name="filter">篩選</string>
+    <string name="filter_active">篩選中</string>
+    <string name="reset">重設</string>
+    <string name="nothing_found">找不到結果</string>
+    <string name="period">期間</string>
+    <string name="period_all">全部</string>
+    <string name="period_this_month">本月</string>
+    <string name="period_last_month">上個月</string>
+    <string name="period_range">自訂期間</string>
+    <string name="sum_expenses">支出：%s</string>
+    <string name="sum_income">收入：%s</string>
+    <string name="done">完成</string>
+
+    <!-- Overview -->
+    <string name="previous_month">前一個月</string>
+    <string name="next_month">下一個月</string>
+    <string name="no_entries_in_month">這個月沒有帳目</string>
+    <string name="show_entries">查看帳目</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">類別</string>
+    <string name="expenses">支出</string>
+    <string name="incomes">收入</string>
+    <string name="new_category">新增類別</string>
+    <string name="edit_category">編輯類別</string>
+    <string name="category_name">名稱</string>
+    <string name="enter_name">請輸入名稱</string>
+    <string name="color">顏色</string>
+    <string name="symbol">圖示</string>
+    <string name="move_up">將「%s」上移</string>
+    <string name="move_down">將「%s」下移</string>
+    <string name="move_entries_to">將其中的帳目移到</string>
+    <string name="last_category">至少要保留一個類別</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">預算</string>
+    <string name="budget_left">剩餘 %s</string>
+    <string name="budget_over">超出預算 %s</string>
+    <string name="budget_left_of">剩餘 %1$s，預算 %2$s</string>
+    <string name="budget_over_of">超出 %1$s，預算 %2$s</string>
+    <string name="total_budget">總預算</string>
+    <string name="no_budget">未設預算</string>
+    <string name="budget_title">預算：%s</string>
+    <string name="delete_budget">移除預算</string>
+    <string name="budgets_from_now">預算可設可不設，從本月起生效。先前的月份維持不變。</string>
+    <string name="budgets_exceed_total">各類別預算合計 %1$s，超過總預算。</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="other">%d 筆待確認</item>
+    </plurals>
+    <string name="show_due">查看待確認帳目</string>
+    <string name="due_title">待確認</string>
+    <string name="nothing_due">沒有待確認的帳目</string>
+    <string name="due_add">記帳</string>
+    <string name="due_change">修改</string>
+    <string name="due_skip">略過</string>
+    <string name="due_skipped">已略過「%s」</string>
+    <string name="add_due_entry">記入待確認帳目</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">定期帳目</string>
+    <string name="no_recurring">還沒有定期帳目。房租、薪水或保險只要新增一次，到期時確認就好。</string>
+    <string name="new_recurring">新增定期帳目</string>
+    <string name="edit_recurring">編輯定期帳目</string>
+    <string name="recurring_deleted">已刪除「%s」</string>
+    <string name="recurring_line">%1$s，下次 %2$s</string>
+    <string name="next_due">下次：%s</string>
+    <string name="change_name">變更名稱</string>
+    <string name="change_interval">變更週期</string>
+    <string name="interval">週期</string>
+    <string name="interval_weekly">每週</string>
+    <string name="interval_monthly">每月</string>
+    <string name="interval_quarterly">每季</string>
+    <string name="interval_half_yearly">每半年</string>
+    <string name="interval_yearly">每年</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">通知</string>
+    <string name="remind_when_due">有帳目到期時提醒我</string>
+    <string name="remind_detail">早上 9 點左右</string>
+    <string name="notifications_blocked">Android 已封鎖 clearbudget 的通知。輕觸即可允許。</string>
+    <string name="reminder_channel">待確認帳目</string>
+    <string name="reminder_one">「%s」待確認</string>
+    <plurals name="reminder_many">
+        <item quantity="other">%d 筆帳目待確認</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">設定</string>
+    <string name="settings_saving">儲存帳目</string>
+    <string name="save_on_tap">輕觸類別後立即儲存</string>
+    <string name="save_with_button">先選類別，再輕觸「儲存」</string>
+    <string name="settings_currency">貨幣</string>
+    <string name="currency_fixed">已有金額記錄，無法變更</string>
+    <string name="search_currency">搜尋貨幣</string>
+    <string name="settings_appearance">外觀</string>
+    <string name="appearance_system">跟隨手機</string>
+    <string name="appearance_light">淺色</string>
+    <string name="appearance_dark">深色</string>
+
+    <!-- Photos -->
+    <string name="photo">相片</string>
+    <string name="photo_missing">找不到相片</string>
+    <string name="add_photo">新增相片</string>
+    <string name="show_photo">查看相片</string>
+    <string name="take_photo">拍照</string>
+    <string name="pick_photo">從相簿選擇</string>
+    <string name="replace_photo">更換</string>
+    <string name="remove_photo">移除</string>
+    <string name="reading_photo">正在處理相片…</string>
+    <string name="photo_failed">無法讀取這張圖片。</string>
+    <string name="settings_photos">相片</string>
+    <string name="photos_in_gallery">同時顯示在相簿中</string>
+    <string name="photos_in_gallery_detail">副本存放在 Pictures/clearbudget，其他應用程式和相片備份都看得到。</string>
+    <string name="no_camera">找不到相機應用程式。</string>
+    <string name="close">關閉</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">備份</string>
+    <string name="backup_write">建立備份</string>
+    <string name="backup_write_detail">全部內容存成一個檔案，包含相片</string>
+    <string name="backup_restore">還原</string>
+    <string name="backup_restore_detail">會取代此應用程式中的所有內容</string>
+    <string name="backup_encrypt">使用密碼加密</string>
+    <string name="backup_password_hint">沒有密碼，誰都打不開備份，我們也不行。請妥善保管。</string>
+    <string name="backup_plain_hint">任何拿到這個檔案的人都能看到你的帳目。</string>
+    <string name="password">密碼</string>
+    <string name="password_repeat">再次輸入密碼</string>
+    <string name="password_show">顯示密碼</string>
+    <string name="password_hide">隱藏密碼</string>
+    <plurals name="password_short">
+        <item quantity="other">至少 %d 個字元</item>
+    </plurals>
+    <string name="password_differs">兩次輸入的密碼不一致</string>
+    <string name="password_wrong">密碼錯誤，或檔案已損毀</string>
+    <string name="backup_working">請稍候…</string>
+    <string name="backup_written">備份已儲存並通過檢查：%1$s，%2$s</string>
+    <string name="backup_confirm_title">要取代所有內容嗎？</string>
+    <string name="backup_confirm">%1$s 的備份包含 %2$s和 %3$s。應用程式中現有的所有內容都會刪除。</string>
+    <string name="backup_restored">已還原 %1$s和 %2$s</string>
+    <string name="backup_failed">無法儲存備份。儲存空間是否足夠？</string>
+    <string name="backup_lost_password">應用程式中途關閉了。請重新開始備份。</string>
+    <string name="restore_failed">還原失敗。</string>
+    <string name="restore_unfinished">還原尚未完成。</string>
+    <string name="continue_action">繼續</string>
+    <string name="no_file_dialog">這支手機沒有可以選擇檔案的應用程式。</string>
+    <string name="backup_damaged">這個備份已損毀，未做任何變更。</string>
+    <string name="backup_too_new">這個備份來自較新版本的 clearbudget。請更新應用程式。</string>
+    <string name="backup_unknown">這不是 clearbudget 的備份。</string>
+    <string name="google_backup">Google 備份</string>
+    <string name="google_backup_hint">如果手機已開啟備份，Android 會將帳目和設定備份到 Google，不含相片。關閉這個選項不會立即刪除現有的副本。</string>
+    <string name="cloud_backup">雲端備份</string>
+    <string name="cloud_backup_hint">有變更後備份到你自己的帳戶，保留最近 3 天的備份。相片較多時每天備份一次，而且只使用 Wi-Fi。</string>
+    <string name="cloud_connect">連結 %1$s</string>
+    <string name="cloud_connected">已連結：%1$s</string>
+    <string name="cloud_encrypted">已使用你的密碼加密</string>
+    <string name="cloud_plain">未加密</string>
+    <string name="cloud_saved_at">上次備份：%1$s</string>
+    <string name="cloud_never_saved">還沒有備份</string>
+    <string name="cloud_failed">上次嘗試失敗，應用程式會再試一次。</string>
+    <string name="cloud_signed_out">連結已過期，請重新登入。</string>
+    <string name="cloud_sign_in_again">重新登入</string>
+    <string name="cloud_save_now">立即備份</string>
+    <string name="cloud_restore">從雲端還原</string>
+    <string name="cloud_choose">要使用哪個備份？</string>
+    <string name="cloud_this_device">這部裝置</string>
+    <string name="cloud_other_device">其他裝置或先前的安裝</string>
+    <string name="cloud_disconnect">中斷連結</string>
+    <string name="cloud_disconnect_hint">雲端上的備份會保留</string>
+    <string name="cloud_now_connected">已連結。</string>
+    <string name="cloud_not_connected">無法連結。</string>
+    <string name="cloud_nothing_to_save">還沒有可備份的內容。</string>
+    <string name="cloud_saved">備份已儲存。</string>
+    <string name="cloud_not_saved">無法儲存備份。請檢查網路連線。</string>
+    <string name="cloud_no_backups">雲端上還沒有備份。</string>
+    <string name="cloud_not_read">無法載入備份。請檢查網路連線。</string>
+    <string name="cloud_no_play_services">Google Drive 需要 Google Play 服務。</string>
+    <plurals name="count_entries">
+        <item quantity="other">%d 筆帳目</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="other">%d 張相片</item>
+    </plurals>
+</resources>

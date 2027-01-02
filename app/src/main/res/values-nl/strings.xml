@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">Meer opties</string>
+    <string name="back">Terug</string>
+    <string name="save">Opslaan</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuleren</string>
+    <string name="delete">Verwijderen</string>
+    <string name="undo">Ongedaan maken</string>
+    <string name="save_failed">Opslaan is niet gelukt. Er is niets gewijzigd.</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">Toevoegen</string>
+    <string name="tab_entries">Transacties</string>
+    <string name="tab_overview">Overzicht</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">%s uitgegeven deze maand</string>
+    <string name="enter_amount_first">Vul eerst het bedrag in</string>
+    <string name="choose_category">Kies een categorie</string>
+    <string name="saved_as">%1$s opgeslagen als %2$s</string>
+    <string name="saved_left">%1$s opgeslagen. %2$s: nog %3$s</string>
+    <string name="saved_over">%1$s opgeslagen. %2$s: %3$s boven budget</string>
+    <string name="save_as_spoken">%1$s opslaan als %2$s</string>
+    <string name="today">Vandaag</string>
+    <string name="yesterday">Gisteren</string>
+    <string name="expense">Uitgave</string>
+    <string name="income">Inkomsten</string>
+    <string name="note">Notitie</string>
+    <string name="change_date">Datum wijzigen</string>
+    <string name="change_note">Notitie wijzigen</string>
+    <string name="switch_to_income">Overschakelen naar inkomsten</string>
+    <string name="switch_to_expense">Overschakelen naar uitgave</string>
+    <string name="key_decimal">Komma</string>
+    <string name="key_backspace">Laatste cijfer wissen</string>
+    <string name="key_clear">Bedrag wissen</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">Boodschappen</string>
+    <string name="category_eating_out">Uit eten</string>
+    <string name="category_housing">Wonen</string>
+    <string name="category_transport">Vervoer</string>
+    <string name="category_shopping">Winkelen</string>
+    <string name="category_leisure">Vrije tijd</string>
+    <string name="category_health">Gezondheid</string>
+    <string name="category_insurance">Verzekering</string>
+    <string name="category_subscriptions">Abonnementen</string>
+    <string name="category_expense_other">Overig</string>
+    <string name="category_salary">Salaris</string>
+    <string name="category_gift">Cadeau</string>
+    <string name="category_income_other">Overig</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">Groen</string>
+    <string name="color_orange">Oranje</string>
+    <string name="color_blue">Blauw</string>
+    <string name="color_teal">Blauwgroen</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_pink">Roze</string>
+    <string name="color_red">Rood</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_ochre">Oker</string>
+    <string name="color_grey">Grijs</string>
+    <string name="color_olive">Olijfgroen</string>
+    <string name="color_brown">Bruin</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">Winkelmandje</string>
+    <string name="symbol_cutlery">Bestek</string>
+    <string name="symbol_home">Huis</string>
+    <string name="symbol_bus">Bus</string>
+    <string name="symbol_bag">Boodschappentas</string>
+    <string name="symbol_ticket">Kaartje</string>
+    <string name="symbol_heart">Hart</string>
+    <string name="symbol_umbrella">Paraplu</string>
+    <string name="symbol_cycle">Ronde pijlen</string>
+    <string name="symbol_dots">Drie puntjes</string>
+    <string name="symbol_banknote">Bankbiljet</string>
+    <string name="symbol_gift">Cadeau</string>
+    <string name="symbol_car">Auto</string>
+    <string name="symbol_fuel">Benzinepomp</string>
+    <string name="symbol_phone">Telefoon</string>
+    <string name="symbol_book">Boek</string>
+    <string name="symbol_child">Kind</string>
+    <string name="symbol_pet">Poot</string>
+    <string name="symbol_plane">Vliegtuig</string>
+    <string name="symbol_sport">Halter</string>
+    <string name="symbol_music">Muzieknoot</string>
+    <string name="symbol_tools">Steeksleutel</string>
+    <string name="symbol_coffee">Koffiekopje</string>
+    <string name="symbol_bank">Bank</string>
+
+    <!-- Entries -->
+    <string name="no_entries">Nog geen transacties</string>
+    <string name="entry_deleted">Transactie verwijderd</string>
+    <string name="edit_entry">Transactie wijzigen</string>
+
+    <!-- Search and filter -->
+    <string name="search">Zoeken</string>
+    <string name="clear_search">Zoekopdracht wissen</string>
+    <string name="filter">Filter</string>
+    <string name="filter_active">Filter actief</string>
+    <string name="reset">Resetten</string>
+    <string name="nothing_found">Niets gevonden</string>
+    <string name="period">Periode</string>
+    <string name="period_all">Alles</string>
+    <string name="period_this_month">Deze maand</string>
+    <string name="period_last_month">Vorige maand</string>
+    <string name="period_range">Eigen periode</string>
+    <string name="sum_expenses">Uitgaven: %s</string>
+    <string name="sum_income">Inkomsten: %s</string>
+    <string name="done">Klaar</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Vorige maand</string>
+    <string name="next_month">Volgende maand</string>
+    <string name="no_entries_in_month">Geen transacties in deze maand</string>
+    <string name="show_entries">Transacties tonen</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">Categorieën</string>
+    <string name="expenses">Uitgaven</string>
+    <string name="incomes">Inkomsten</string>
+    <string name="new_category">Nieuwe categorie</string>
+    <string name="edit_category">Categorie wijzigen</string>
+    <string name="category_name">Naam</string>
+    <string name="enter_name">Vul een naam in</string>
+    <string name="color">Kleur</string>
+    <string name="symbol">Symbool</string>
+    <string name="move_up">%s omhoog</string>
+    <string name="move_down">%s omlaag</string>
+    <string name="move_entries_to">Transacties verplaatsen naar</string>
+    <string name="last_category">Er moet minstens één categorie overblijven</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">Budgetten</string>
+    <string name="budget_left">Nog %s</string>
+    <string name="budget_over">%s boven budget</string>
+    <string name="budget_left_of">Nog %1$s van %2$s</string>
+    <string name="budget_over_of">%1$s boven het budget van %2$s</string>
+    <string name="total_budget">Totaalbudget</string>
+    <string name="no_budget">Geen budget</string>
+    <string name="budget_title">Budget: %s</string>
+    <string name="delete_budget">Budget verwijderen</string>
+    <string name="budgets_from_now">Budgetten zijn optioneel en gelden vanaf deze maand. Eerdere maanden blijven zoals ze waren.</string>
+    <string name="budgets_exceed_total">De categoriebudgetten zijn samen %1$s, meer dan het totaalbudget.</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="one">%d te bevestigen</item>
+        <item quantity="other">%d te bevestigen</item>
+    </plurals>
+    <string name="show_due">Te bevestigen transacties tonen</string>
+    <string name="due_title">Te bevestigen</string>
+    <string name="nothing_due">Niets te bevestigen</string>
+    <string name="due_add">Toevoegen</string>
+    <string name="due_change">Wijzigen</string>
+    <string name="due_skip">Overslaan</string>
+    <string name="due_skipped">%s overgeslagen</string>
+    <string name="add_due_entry">Te bevestigen transactie toevoegen</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">Terugkerend</string>
+    <string name="no_recurring">Nog niets terugkerends. Voeg huur, salaris of verzekering één keer toe en bevestig ze telkens als het zover is.</string>
+    <string name="new_recurring">Nieuwe terugkerende transactie</string>
+    <string name="edit_recurring">Terugkerende transactie wijzigen</string>
+    <string name="recurring_deleted">%s verwijderd</string>
+    <string name="recurring_line">%1$s, volgende op %2$s</string>
+    <string name="next_due">Volgende: %s</string>
+    <string name="change_name">Naam wijzigen</string>
+    <string name="change_interval">Interval wijzigen</string>
+    <string name="interval">Interval</string>
+    <string name="interval_weekly">Wekelijks</string>
+    <string name="interval_monthly">Maandelijks</string>
+    <string name="interval_quarterly">Elk kwartaal</string>
+    <string name="interval_half_yearly">Elk halfjaar</string>
+    <string name="interval_yearly">Jaarlijks</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">Meldingen</string>
+    <string name="remind_when_due">Herinner me als er iets te bevestigen is</string>
+    <string name="remind_detail">Rond 9 uur ’s ochtends</string>
+    <string name="notifications_blocked">Android blokkeert meldingen van clearbudget. Tik om ze toe te staan.</string>
+    <string name="reminder_channel">Te bevestigen transacties</string>
+    <string name="reminder_one">Te bevestigen: %s</string>
+    <plurals name="reminder_many">
+        <item quantity="one">%d transactie te bevestigen</item>
+        <item quantity="other">%d transacties te bevestigen</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">Instellingen</string>
+    <string name="settings_saving">Transactie opslaan</string>
+    <string name="save_on_tap">Meteen als ik op een categorie tik</string>
+    <string name="save_with_button">Categorie kiezen, dan op Opslaan tikken</string>
+    <string name="settings_currency">Valuta</string>
+    <string name="currency_fixed">Ligt vast omdat er bedragen zijn opgeslagen</string>
+    <string name="search_currency">Valuta zoeken</string>
+    <string name="settings_appearance">Weergave</string>
+    <string name="appearance_system">Zoals de telefoon</string>
+    <string name="appearance_light">Licht</string>
+    <string name="appearance_dark">Donker</string>
+
+    <!-- Photos -->
+    <string name="photo">Foto</string>
+    <string name="photo_missing">Foto niet beschikbaar</string>
+    <string name="add_photo">Foto toevoegen</string>
+    <string name="show_photo">Foto tonen</string>
+    <string name="take_photo">Foto maken</string>
+    <string name="pick_photo">Uit de galerij</string>
+    <string name="replace_photo">Vervangen</string>
+    <string name="remove_photo">Verwijderen</string>
+    <string name="reading_photo">Foto voorbereiden …</string>
+    <string name="photo_failed">Deze afbeelding kan niet worden gelezen.</string>
+    <string name="settings_photos">Foto’s</string>
+    <string name="photos_in_gallery">Ook in de galerij tonen</string>
+    <string name="photos_in_gallery_detail">Kopieën in Pictures/clearbudget. Andere apps en fotoback-ups kunnen ze zien.</string>
+    <string name="no_camera">Geen camera-app gevonden.</string>
+    <string name="close">Sluiten</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">Back-up</string>
+    <string name="backup_write">Back-up maken</string>
+    <string name="backup_write_detail">Alles in één bestand, ook de foto’s</string>
+    <string name="backup_restore">Herstellen</string>
+    <string name="backup_restore_detail">Vervangt alles in deze app</string>
+    <string name="backup_encrypt">Versleutelen met een wachtwoord</string>
+    <string name="backup_password_hint">Zonder het wachtwoord kan niemand de back-up openen, ook wij niet. Bewaar het goed.</string>
+    <string name="backup_plain_hint">Iedereen die het bestand heeft, kan je transacties lezen.</string>
+    <string name="password">Wachtwoord</string>
+    <string name="password_repeat">Wachtwoord herhalen</string>
+    <string name="password_show">Wachtwoord tonen</string>
+    <string name="password_hide">Wachtwoord verbergen</string>
+    <plurals name="password_short">
+        <item quantity="one">Minstens %d teken</item>
+        <item quantity="other">Minstens %d tekens</item>
+    </plurals>
+    <string name="password_differs">De wachtwoorden zijn niet gelijk</string>
+    <string name="password_wrong">Verkeerd wachtwoord of beschadigd bestand</string>
+    <string name="backup_working">Even geduld …</string>
+    <string name="backup_written">Back-up opgeslagen en gecontroleerd: %1$s, %2$s</string>
+    <string name="backup_confirm_title">Alles vervangen?</string>
+    <string name="backup_confirm">De back-up van %1$s bevat %2$s en %3$s. Alles wat nu in de app staat, wordt verwijderd.</string>
+    <string name="backup_restored">%1$s en %2$s hersteld</string>
+    <string name="backup_failed">De back-up kon niet worden opgeslagen. Is er genoeg ruimte vrij?</string>
+    <string name="backup_lost_password">De app is tussendoor afgesloten. Start de back-up opnieuw.</string>
+    <string name="restore_failed">Herstellen is niet gelukt.</string>
+    <string name="restore_unfinished">Het herstellen is nog niet klaar.</string>
+    <string name="continue_action">Doorgaan</string>
+    <string name="no_file_dialog">Deze telefoon heeft geen app om bestanden te kiezen.</string>
+    <string name="backup_damaged">Deze back-up is beschadigd. Er is niets gewijzigd.</string>
+    <string name="backup_too_new">Deze back-up komt uit een nieuwere versie van clearbudget. Werk de app bij.</string>
+    <string name="backup_unknown">Dit is geen back-up van clearbudget.</string>
+    <string name="google_backup">Google-back-up</string>
+    <string name="google_backup_hint">Android maakt bij Google een back-up van transacties en instellingen, zonder foto’s, als back-up op je telefoon aanstaat. Uitzetten verwijdert een bestaande kopie niet meteen.</string>
+    <string name="cloud_backup">Cloudback-up</string>
+    <string name="cloud_backup_hint">Maakt na wijzigingen een back-up in je eigen account en bewaart de laatste 3 dagen. Met veel foto’s één keer per dag en alleen via wifi.</string>
+    <string name="cloud_connect">Verbinden met %1$s</string>
+    <string name="cloud_connected">Verbonden: %1$s</string>
+    <string name="cloud_encrypted">Versleuteld met je wachtwoord</string>
+    <string name="cloud_plain">Niet versleuteld</string>
+    <string name="cloud_saved_at">Laatste back-up: %1$s</string>
+    <string name="cloud_never_saved">Nog geen back-up</string>
+    <string name="cloud_failed">De laatste poging is mislukt. De app probeert het opnieuw.</string>
+    <string name="cloud_signed_out">De verbinding is verlopen. Log opnieuw in.</string>
+    <string name="cloud_sign_in_again">Opnieuw inloggen</string>
+    <string name="cloud_save_now">Nu back-up maken</string>
+    <string name="cloud_restore">Herstellen uit de cloud</string>
+    <string name="cloud_choose">Welke back-up?</string>
+    <string name="cloud_this_device">Dit apparaat</string>
+    <string name="cloud_other_device">Ander apparaat of eerdere installatie</string>
+    <string name="cloud_disconnect">Verbinding verbreken</string>
+    <string name="cloud_disconnect_hint">Back-ups in de cloud blijven bewaard</string>
+    <string name="cloud_now_connected">Verbonden.</string>
+    <string name="cloud_not_connected">Verbinden is niet gelukt.</string>
+    <string name="cloud_nothing_to_save">Er is nog niets om een back-up van te maken.</string>
+    <string name="cloud_saved">Back-up opgeslagen.</string>
+    <string name="cloud_not_saved">De back-up kon niet worden opgeslagen. Controleer je internetverbinding.</string>
+    <string name="cloud_no_backups">Er staan nog geen back-ups in de cloud.</string>
+    <string name="cloud_not_read">De back-ups konden niet worden geladen. Controleer je internetverbinding.</string>
+    <string name="cloud_no_play_services">Google Drive heeft Google Play-services nodig.</string>
+    <plurals name="count_entries">
+        <item quantity="one">%d transactie</item>
+        <item quantity="other">%d transacties</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d foto’s</item>
+    </plurals>
+</resources>

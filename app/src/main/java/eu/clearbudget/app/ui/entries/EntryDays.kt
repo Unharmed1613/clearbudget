@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.clearbudget.app.core.DayGroup
-import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.data.Category
 import eu.clearbudget.app.data.Entry
 import eu.clearbudget.app.ui.CategoryBadge
@@ -86,7 +85,7 @@ private fun EntryRow(entry: Entry, category: Category?, money: MoneyFormat, shap
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(c.raised)
+            .background(c.card)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 60.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -95,8 +94,7 @@ private fun EntryRow(entry: Entry, category: Category?, money: MoneyFormat, shap
         if (category != null) CategoryBadge(category.color, category.symbol, 36.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            val amount = money.format(entry.amount)
-            NameAndAmount(category?.let { categoryName(it) }.orEmpty(), if (entry.kind == Kind.INCOME) "+$amount" else amount)
+            NameAndAmount(category?.let { categoryName(it) }.orEmpty(), money.format(entry.amount, entry.kind))
             entry.note?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = c.body, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }

@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">ज़्यादा विकल्प</string>
+    <string name="back">वापस जाएं</string>
+    <string name="save">सेव करें</string>
+    <string name="ok">ठीक है</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="delete">मिटाएं</string>
+    <string name="undo">पहले जैसा करें</string>
+    <string name="save_failed">सेव नहीं हो पाया। कुछ भी नहीं बदला गया।</string>
+
+    <!-- Main screens -->
+    <string name="tab_add">जोड़ें</string>
+    <string name="tab_entries">एंट्री</string>
+    <string name="tab_overview">सारांश</string>
+
+    <!-- Quick entry -->
+    <string name="spent_this_month">इस महीने का खर्च: %s</string>
+    <string name="enter_amount_first">पहले रकम डालें</string>
+    <string name="choose_category">कैटगरी चुनें</string>
+    <string name="saved_as">%1$s को %2$s में सेव किया गया</string>
+    <string name="saved_left">%1$s सेव हो गया। %2$s: %3$s बाकी</string>
+    <string name="saved_over">%1$s सेव हो गया। %2$s: बजट से %3$s ज़्यादा</string>
+    <string name="save_as_spoken">%1$s को %2$s में सेव करें</string>
+    <string name="today">आज</string>
+    <string name="yesterday">कल</string>
+    <string name="expense">खर्च</string>
+    <string name="income">आय</string>
+    <string name="note">नोट</string>
+    <string name="change_date">तारीख बदलें</string>
+    <string name="change_note">नोट बदलें</string>
+    <string name="switch_to_income">आय पर जाएं</string>
+    <string name="switch_to_expense">खर्च पर जाएं</string>
+    <string name="key_decimal">दशमलव बिंदु</string>
+    <string name="key_backspace">आखिरी अंक मिटाएं</string>
+    <string name="key_clear">रकम मिटाएं</string>
+
+    <!-- Starter categories -->
+    <string name="category_groceries">किराना</string>
+    <string name="category_eating_out">बाहर खाना</string>
+    <string name="category_housing">घर</string>
+    <string name="category_transport">आना-जाना</string>
+    <string name="category_shopping">खरीदारी</string>
+    <string name="category_leisure">मनोरंजन</string>
+    <string name="category_health">सेहत</string>
+    <string name="category_insurance">बीमा</string>
+    <string name="category_subscriptions">सब्सक्रिप्शन</string>
+    <string name="category_expense_other">अन्य</string>
+    <string name="category_salary">वेतन</string>
+    <string name="category_gift">तोहफ़ा</string>
+    <string name="category_income_other">अन्य</string>
+
+    <!-- Colours, spoken by TalkBack -->
+    <string name="color_green">हरा</string>
+    <string name="color_orange">नारंगी</string>
+    <string name="color_blue">नीला</string>
+    <string name="color_teal">फ़िरोज़ी</string>
+    <string name="color_violet">बैंगनी</string>
+    <string name="color_pink">गुलाबी</string>
+    <string name="color_red">लाल</string>
+    <string name="color_indigo">गहरा नीला</string>
+    <string name="color_ochre">गेरुआ</string>
+    <string name="color_grey">स्लेटी</string>
+    <string name="color_olive">जैतूनी</string>
+    <string name="color_brown">भूरा</string>
+
+    <!-- Symbols, spoken by TalkBack -->
+    <string name="symbol_basket">खरीदारी की टोकरी</string>
+    <string name="symbol_cutlery">छुरी-कांटा</string>
+    <string name="symbol_home">घर</string>
+    <string name="symbol_bus">बस</string>
+    <string name="symbol_bag">शॉपिंग बैग</string>
+    <string name="symbol_ticket">टिकट</string>
+    <string name="symbol_heart">दिल</string>
+    <string name="symbol_umbrella">छाता</string>
+    <string name="symbol_cycle">गोल घूमते तीर</string>
+    <string name="symbol_dots">तीन बिंदु</string>
+    <string name="symbol_banknote">करेंसी नोट</string>
+    <string name="symbol_gift">तोहफ़ा</string>
+    <string name="symbol_car">कार</string>
+    <string name="symbol_fuel">पेट्रोल पंप</string>
+    <string name="symbol_phone">फ़ोन</string>
+    <string name="symbol_book">किताब</string>
+    <string name="symbol_child">बच्चा</string>
+    <string name="symbol_pet">पंजा</string>
+    <string name="symbol_plane">हवाई जहाज़</string>
+    <string name="symbol_sport">डंबल</string>
+    <string name="symbol_music">संगीत का सुर</string>
+    <string name="symbol_tools">रिंच</string>
+    <string name="symbol_coffee">कॉफ़ी कप</string>
+    <string name="symbol_bank">बैंक</string>
+
+    <!-- Entries -->
+    <string name="no_entries">अभी कोई एंट्री नहीं है</string>
+    <string name="entry_deleted">एंट्री मिटाई गई</string>
+    <string name="edit_entry">एंट्री में बदलाव करें</string>
+
+    <!-- Search and filter -->
+    <string name="search">खोजें</string>
+    <string name="clear_search">खोज मिटाएं</string>
+    <string name="filter">फ़िल्टर</string>
+    <string name="filter_active">फ़िल्टर चालू है</string>
+    <string name="reset">रीसेट करें</string>
+    <string name="nothing_found">कुछ नहीं मिला</string>
+    <string name="period">अवधि</string>
+    <string name="period_all">सभी</string>
+    <string name="period_this_month">यह महीना</string>
+    <string name="period_last_month">पिछला महीना</string>
+    <string name="period_range">अपनी पसंद की अवधि</string>
+    <string name="sum_expenses">खर्च: %s</string>
+    <string name="sum_income">आय: %s</string>
+    <string name="done">हो गया</string>
+
+    <!-- Overview -->
+    <string name="previous_month">पिछला महीना</string>
+    <string name="next_month">अगला महीना</string>
+    <string name="no_entries_in_month">इस महीने कोई एंट्री नहीं है</string>
+    <string name="show_entries">एंट्री दिखाएं</string>
+
+    <!-- Categories -->
+    <string name="menu_categories">कैटगरी</string>
+    <string name="expenses">खर्च</string>
+    <string name="incomes">आय</string>
+    <string name="new_category">नई कैटगरी</string>
+    <string name="edit_category">कैटगरी में बदलाव करें</string>
+    <string name="category_name">नाम</string>
+    <string name="enter_name">नाम डालें</string>
+    <string name="color">रंग</string>
+    <string name="symbol">निशान</string>
+    <string name="move_up">%s को ऊपर ले जाएं</string>
+    <string name="move_down">%s को नीचे ले जाएं</string>
+    <string name="move_entries_to">इसकी एंट्री यहां ले जाएं</string>
+    <string name="last_category">कम से कम एक कैटगरी रहनी ज़रूरी है</string>
+
+    <!-- Budgets -->
+    <string name="menu_budgets">बजट</string>
+    <string name="budget_left">%s बाकी</string>
+    <string name="budget_over">बजट से %s ज़्यादा</string>
+    <string name="budget_left_of">%2$s में से %1$s बाकी</string>
+    <string name="budget_over_of">%2$s के बजट से %1$s ज़्यादा</string>
+    <string name="total_budget">कुल बजट</string>
+    <string name="no_budget">कोई बजट नहीं</string>
+    <string name="budget_title">बजट: %s</string>
+    <string name="delete_budget">बजट हटाएं</string>
+    <string name="budgets_from_now">बजट रखना ज़रूरी नहीं है। बजट इस महीने से लागू होता है, पिछले महीने जैसे थे वैसे ही रहते हैं।</string>
+    <string name="budgets_exceed_total">कैटगरी के बजट का जोड़ %1$s है, जो कुल बजट से ज़्यादा है।</string>
+
+    <!-- Due entries -->
+    <plurals name="due_count">
+        <item quantity="one">%d ड्यू</item>
+        <item quantity="other">%d ड्यू</item>
+    </plurals>
+    <string name="show_due">ड्यू एंट्री दिखाएं</string>
+    <string name="due_title">ड्यू</string>
+    <string name="nothing_due">कुछ ड्यू नहीं है</string>
+    <string name="due_add">जोड़ें</string>
+    <string name="due_change">बदलें</string>
+    <string name="due_skip">छोड़ें</string>
+    <string name="due_skipped">%s को छोड़ा गया</string>
+    <string name="add_due_entry">ड्यू एंट्री जोड़ें</string>
+
+    <!-- Recurring entries -->
+    <string name="menu_recurring">नियमित एंट्री</string>
+    <string name="no_recurring">अभी कोई नियमित एंट्री नहीं है। किराया, वेतन या बीमा एक बार जोड़ें और जब भी ड्यू हो, बस पुष्टि करें।</string>
+    <string name="new_recurring">नई नियमित एंट्री</string>
+    <string name="edit_recurring">नियमित एंट्री बदलें</string>
+    <string name="recurring_deleted">%s को मिटाया गया</string>
+    <string name="recurring_line">%1$s, अगली बार %2$s को</string>
+    <string name="next_due">अगली बार: %s</string>
+    <string name="change_name">नाम बदलें</string>
+    <string name="change_interval">अंतराल बदलें</string>
+    <string name="interval">अंतराल</string>
+    <string name="interval_weekly">हर हफ़्ते</string>
+    <string name="interval_monthly">हर महीने</string>
+    <string name="interval_quarterly">हर तीन महीने</string>
+    <string name="interval_half_yearly">हर छह महीने</string>
+    <string name="interval_yearly">हर साल</string>
+
+    <!-- Notifications -->
+    <string name="settings_reminders">सूचनाएं</string>
+    <string name="remind_when_due">कुछ ड्यू होने पर याद दिलाएं</string>
+    <string name="remind_detail">सुबह करीब 9 बजे</string>
+    <string name="notifications_blocked">Android ने clearbudget की सूचनाएं रोक रखी हैं। अनुमति देने के लिए टैप करें।</string>
+    <string name="reminder_channel">ड्यू एंट्री</string>
+    <string name="reminder_one">%s ड्यू है</string>
+    <plurals name="reminder_many">
+        <item quantity="one">%d एंट्री ड्यू है</item>
+        <item quantity="other">%d एंट्री ड्यू हैं</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="menu_settings">सेटिंग</string>
+    <string name="settings_saving">एंट्री सेव करना</string>
+    <string name="save_on_tap">कैटगरी पर टैप करते ही</string>
+    <string name="save_with_button">कैटगरी चुनें, फिर “सेव करें” पर टैप करें</string>
+    <string name="settings_currency">मुद्रा</string>
+    <string name="currency_fixed">रकम सेव होने के बाद नहीं बदली जा सकती</string>
+    <string name="search_currency">मुद्रा खोजें</string>
+    <string name="settings_appearance">थीम</string>
+    <string name="appearance_system">फ़ोन जैसी</string>
+    <string name="appearance_light">हल्की</string>
+    <string name="appearance_dark">गहरी</string>
+
+    <!-- Photos -->
+    <string name="photo">फ़ोटो</string>
+    <string name="photo_missing">फ़ोटो उपलब्ध नहीं है</string>
+    <string name="add_photo">फ़ोटो जोड़ें</string>
+    <string name="show_photo">फ़ोटो दिखाएं</string>
+    <string name="take_photo">फ़ोटो लें</string>
+    <string name="pick_photo">गैलरी से चुनें</string>
+    <string name="replace_photo">बदलें</string>
+    <string name="remove_photo">हटाएं</string>
+    <string name="reading_photo">फ़ोटो तैयार हो रही है …</string>
+    <string name="photo_failed">यह फ़ोटो पढ़ी नहीं जा सकी।</string>
+    <string name="settings_photos">फ़ोटो</string>
+    <string name="photos_in_gallery">गैलरी में भी दिखाएं</string>
+    <string name="photos_in_gallery_detail">कॉपी Pictures/clearbudget में रहती हैं। दूसरे ऐप्स और फ़ोटो बैकअप इन्हें देख सकते हैं।</string>
+    <string name="no_camera">कोई कैमरा ऐप नहीं मिला।</string>
+    <string name="close">बंद करें</string>
+
+    <!-- Backup, by hand, with Google and in a cloud -->
+    <string name="settings_backup">बैकअप</string>
+    <string name="backup_write">बैकअप लें</string>
+    <string name="backup_write_detail">फ़ोटो समेत सब कुछ एक ही फ़ाइल में</string>
+    <string name="backup_restore">रीस्टोर करें</string>
+    <string name="backup_restore_detail">इस ऐप का सारा डेटा बदल जाएगा</string>
+    <string name="backup_encrypt">पासवर्ड से एन्क्रिप्ट करें</string>
+    <string name="backup_password_hint">पासवर्ड के बिना बैकअप कोई नहीं खोल सकता, हम भी नहीं। इसे संभालकर रखें।</string>
+    <string name="backup_plain_hint">जिसके पास यह फ़ाइल होगी, वह आपकी एंट्री पढ़ सकता है।</string>
+    <string name="password">पासवर्ड</string>
+    <string name="password_repeat">पासवर्ड दोबारा डालें</string>
+    <string name="password_show">पासवर्ड दिखाएं</string>
+    <string name="password_hide">पासवर्ड छिपाएं</string>
+    <plurals name="password_short">
+        <item quantity="one">कम से कम %d वर्ण</item>
+        <item quantity="other">कम से कम %d वर्ण</item>
+    </plurals>
+    <string name="password_differs">दोनों पासवर्ड एक जैसे नहीं हैं</string>
+    <string name="password_wrong">पासवर्ड गलत है या फ़ाइल खराब है</string>
+    <string name="backup_working">कृपया इंतज़ार करें …</string>
+    <string name="backup_written">बैकअप सेव हो गया और जांच लिया गया: %1$s, %2$s</string>
+    <string name="backup_confirm_title">सब कुछ बदल दें?</string>
+    <string name="backup_confirm">%1$s के बैकअप में %2$s और %3$s हैं। ऐप में अभी जो कुछ है, वह मिट जाएगा।</string>
+    <string name="backup_restored">रीस्टोर हो गया: %1$s और %2$s</string>
+    <string name="backup_failed">बैकअप सेव नहीं हो पाया। क्या फ़ोन में काफ़ी जगह है?</string>
+    <string name="backup_lost_password">इस बीच ऐप बंद हो गया था। कृपया बैकअप फिर से शुरू करें।</string>
+    <string name="restore_failed">रीस्टोर नहीं हो पाया।</string>
+    <string name="restore_unfinished">रीस्टोर अभी पूरा नहीं हुआ है।</string>
+    <string name="continue_action">जारी रखें</string>
+    <string name="no_file_dialog">इस फ़ोन में फ़ाइल चुनने वाला कोई ऐप नहीं है।</string>
+    <string name="backup_damaged">यह बैकअप खराब है। कुछ भी नहीं बदला गया।</string>
+    <string name="backup_too_new">यह बैकअप clearbudget के नए वर्शन का है। कृपया ऐप अपडेट करें।</string>
+    <string name="backup_unknown">यह clearbudget का बैकअप नहीं है।</string>
+    <string name="google_backup">Google बैकअप</string>
+    <string name="google_backup_hint">अगर आपके फ़ोन में बैकअप चालू है, तो Android आपकी एंट्री और सेटिंग का बैकअप Google पर लेता है, फ़ोटो का नहीं। इसे बंद करने पर पहले से मौजूद कॉपी तुरंत नहीं मिटती।</string>
+    <string name="cloud_backup">क्लाउड बैकअप</string>
+    <string name="cloud_backup_hint">बदलाव के बाद आपके अपने खाते में बैकअप लेता है और पिछले 3 दिन के बैकअप रखता है। फ़ोटो ज़्यादा हों तो दिन में एक बार और सिर्फ़ वाई-फ़ाई पर।</string>
+    <string name="cloud_connect">%1$s से कनेक्ट करें</string>
+    <string name="cloud_connected">कनेक्ट है: %1$s</string>
+    <string name="cloud_encrypted">आपके पासवर्ड से एन्क्रिप्ट किया गया</string>
+    <string name="cloud_plain">एन्क्रिप्ट नहीं किया गया</string>
+    <string name="cloud_saved_at">पिछला बैकअप: %1$s</string>
+    <string name="cloud_never_saved">अभी कोई बैकअप नहीं है</string>
+    <string name="cloud_failed">पिछली कोशिश नाकाम रही। ऐप फिर से कोशिश करेगा।</string>
+    <string name="cloud_signed_out">कनेक्शन की समयसीमा खत्म हो गई है। फिर से साइन इन करें।</string>
+    <string name="cloud_sign_in_again">फिर से साइन इन करें</string>
+    <string name="cloud_save_now">अभी बैकअप लें</string>
+    <string name="cloud_restore">क्लाउड से रीस्टोर करें</string>
+    <string name="cloud_choose">कौन-सा बैकअप?</string>
+    <string name="cloud_this_device">यह डिवाइस</string>
+    <string name="cloud_other_device">दूसरा डिवाइस या पहले का इंस्टॉलेशन</string>
+    <string name="cloud_disconnect">डिसकनेक्ट करें</string>
+    <string name="cloud_disconnect_hint">क्लाउड में मौजूद बैकअप बने रहेंगे</string>
+    <string name="cloud_now_connected">कनेक्ट हो गया।</string>
+    <string name="cloud_not_connected">कनेक्ट नहीं हो पाया।</string>
+    <string name="cloud_nothing_to_save">बैकअप लेने के लिए अभी कुछ नहीं है।</string>
+    <string name="cloud_saved">बैकअप सेव हो गया।</string>
+    <string name="cloud_not_saved">बैकअप सेव नहीं हो पाया। अपना इंटरनेट कनेक्शन देखें।</string>
+    <string name="cloud_no_backups">क्लाउड में अभी कोई बैकअप नहीं है।</string>
+    <string name="cloud_not_read">बैकअप लोड नहीं हो पाए। अपना इंटरनेट कनेक्शन देखें।</string>
+    <string name="cloud_no_play_services">Google Drive के लिए Google Play services ज़रूरी है।</string>
+    <plurals name="count_entries">
+        <item quantity="one">%d एंट्री</item>
+        <item quantity="other">%d एंट्री</item>
+    </plurals>
+    <plurals name="count_photos">
+        <item quantity="one">%d फ़ोटो</item>
+        <item quantity="other">%d फ़ोटो</item>
+    </plurals>
+</resources>

@@ -9,6 +9,7 @@ import eu.clearbudget.app.core.AmountInput
 import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.MONTH_START
 import eu.clearbudget.app.core.PadKey
+import eu.clearbudget.app.core.Today
 import eu.clearbudget.app.core.budgetMonthOf
 import eu.clearbudget.app.data.BudgetDb
 import eu.clearbudget.app.data.BudgetRepository
@@ -61,7 +62,7 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
     private val _missing = MutableStateFlow<Missing?>(null)
     val missing: StateFlow<Missing?> = _missing.asStateFlow()
 
-    private val today = MutableStateFlow(LocalDate.now())
+    private val today = MutableStateFlow(Today.date())
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val data: StateFlow<QuickEntryData?> = combine(
@@ -84,7 +85,7 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
     fun onClear() = change { it.copy(input = AmountInput()) }
 
     /** Today is stored as "today", not as a date, so it is still right after midnight. */
-    fun onDate(date: LocalDate) = change { it.copy(date = date.takeIf { day -> day != LocalDate.now() }) }
+    fun onDate(date: LocalDate) = change { it.copy(date = date.takeIf { day -> day != Today.date() }) }
 
     fun onKind(kind: Kind) = change { it.withKind(kind) }
 
@@ -117,7 +118,7 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
 
     private fun save(category: Category, money: MoneyFormat) {
         val typed = _state.value
-        val entry = typed.toEntry(category.id, money.fractionDigits, LocalDate.now(), System.currentTimeMillis())
+        val entry = typed.toEntry(category.id, money.fractionDigits, Today.date(), System.currentTimeMillis())
         if (entry == null) {
             _missing.value = Missing.AMOUNT
             return
@@ -133,7 +134,7 @@ class QuickEntryViewModel(application: Application, private val handle: SavedSta
                     repository.add(entry).also { receipts.stored(entry.receiptFile) }
                 }
                 Messages.show(
-                    savedMessage(repository, entry, category, money, LocalDate.now()) {
+                    savedMessage(repository, entry, category, money, Today.date()) {
                         repository.delete(id)
                         change { stateAfterUndo(it, typed) }
                         if (_state.value.receipt != typed.receipt) receipts.release(typed.receipt) else receipts.undone(typed.receipt)

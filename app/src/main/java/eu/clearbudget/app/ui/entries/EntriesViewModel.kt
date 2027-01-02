@@ -14,6 +14,7 @@ import eu.clearbudget.app.core.Kind
 import eu.clearbudget.app.core.MONTH_START
 import eu.clearbudget.app.core.MatchSums
 import eu.clearbudget.app.core.Period
+import eu.clearbudget.app.core.Today
 import eu.clearbudget.app.core.contains
 import eu.clearbudget.app.core.groupByDay
 import eu.clearbudget.app.data.BudgetDb
@@ -60,7 +61,7 @@ class EntriesViewModel(application: Application) : AndroidViewModel(application)
     private val _filter = MutableStateFlow(EntryFilter())
     val filter: StateFlow<EntryFilter> = _filter.asStateFlow()
 
-    private val today = MutableStateFlow(LocalDate.now())
+    private val today = MutableStateFlow(Today.date())
     private val texts = MutableStateFlow(SearchTexts(emptyMap(), "", 2))
 
     val data: StateFlow<EntriesData?> = combine(

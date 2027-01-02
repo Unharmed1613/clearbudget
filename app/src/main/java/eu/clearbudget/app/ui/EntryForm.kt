@@ -380,7 +380,7 @@ private fun DetailButton(
         Row(
             Modifier
                 .heightIn(min = 36.dp)
-                .background(if (filled) c.action else c.raised, CircleShape)
+                .background(if (filled) c.action else c.side, CircleShape)
                 .padding(horizontal = 14.dp, vertical = 6.dp)
                 .clearAndSetSemantics { },
             verticalAlignment = Alignment.CenterVertically,
@@ -427,7 +427,7 @@ private fun CategoryTile(category: Category, marked: Boolean, spokenAmount: Stri
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .clip(shape)
-            .background(if (marked) c.tint else c.raised)
+            .background(if (marked) c.chosen else c.card)
             .then(if (marked) Modifier.border(2.dp, c.action, shape) else Modifier)
             .clickable(onClick = onClick)
             .clearAndSetSemantics {
